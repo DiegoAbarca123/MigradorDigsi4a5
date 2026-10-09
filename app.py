@@ -106,13 +106,19 @@ def mostrar_carpeta(carpeta) -> None:
                        f"{carpeta.name}.zip", type="primary", key=f"zip_{carpeta.name}")
 
 
+@st.cache_data(show_spinner=False)
+def _modo_plantilla(data: bytes) -> tuple[str, str]:
+    from digsi_tools.teax_writer import TeaxDoc
+    return TeaxDoc(data).modo_valores()
+
+
 def ui_dex() -> None:
     st.caption("Lee el CSV exportado por DIGSI 4 (y el .dex), extrae la ingeniería de los planos con Gemini y "
                "escribe los ajustes y el enrutamiento sobre una plantilla .teax del equipo SIPROTEC 5. "
                "Opcional: compara el resultado con un .teax de referencia (prueba de aceptación). "
                "Cada migración crea su carpeta en `trabajos/migraciones/`.")
     c1, c2 = st.columns(2)
-    f_csv = c1.file_uploader("Exportación DIGSI 4 (.csv)", type=["csv", "txt"], key="d_csv")
+    f_csv = c1.file_uploader("Exportación DIGSI 4 (.csv) — obligatoria: ajustes y matriz", type=["csv", "txt"], key="d_csv")
     f_dex = c1.file_uploader(".dex del equipo (opcional: MLFB, firmware, IEC 61850)", type=["dex"], key="d_dex")
     f_tpl = c2.file_uploader("Plantilla SIPROTEC 5 (.teax)", type=["teax", "xml"], key="d_tpl")
     f_ref = c2.file_uploader("Referencia para aceptación (.teax, opcional)", type=["teax", "xml"], key="d_ref")
@@ -120,6 +126,13 @@ def ui_dex() -> None:
     f_js = st.file_uploader("…o ingeniería ya revisada (.json)", type=["json"], key="d_js")
     f_docs = st.file_uploader("Documentos de referencia (opcional: informe de homologación, etc.)",
                               type=["pdf", "docx", "xlsx"], accept_multiple_files=True, key="d_docs")
+    if f_tpl:
+        modo, evid = _modo_plantilla(f_tpl.getvalue())
+        msg = {"secundario": "Plantilla en **valores secundarios**: los ajustes del S4 se escriben tal cual.",
+               "primario": "Plantilla en **valores primarios**: cada umbral se convierte con la relación de su "
+                           "TC/TP (fases 0204/0205, tierra 0217/0218, TP 0202/0203).",
+               "desconocido": "No se pudo determinar si la plantilla está en valores primarios o secundarios."}[modo]
+        (st.warning if modo == "desconocido" else st.caption)(f"{msg} ({evid})")
     with st.expander("Opciones"):
         objetivo = st.text_input("Partida / equipo objetivo en los planos", value="")
         usar_conv = st.checkbox("Aplicar convenciones de ingeniería (convenciones/EESS_7SK82_motor*.csv)", value=True)
@@ -149,6 +162,14 @@ def ui_dex() -> None:
                            st.session_state.get("ing", "{}"), height=260)
 
     # Paso 2: generar .teax + carpeta de la migración
+    if not f_csv:
+        st.info("Para migrar falta la **exportación CSV de DIGSI 4** del equipo (ajustes de todos los grupos y la "
+                "matriz de configuración). El .dex guarda los ajustes en un formato binario cuyos decimales y textos "
+                "de opciones están en el driver del equipo de DIGSI 4, no en el archivo; por eso solo se usa para "
+                "MLFB, firmware e IEC 61850. Exporta el CSV desde DIGSI 4 con el equipo abierto, igual que "
+                "721-PP-012M.csv." + (" Ya cargaste el .dex: con el CSV se completa." if f_dex else ""))
+    elif not f_tpl:
+        st.info("Falta la plantilla SIPROTEC 5 (.teax) del equipo destino.")
     if st.button("2 · Generar .teax", type="primary", disabled=not (f_csv and f_tpl)):
         try:
             ing = json.loads(ing_txt or "{}")
@@ -158,9 +179,14 @@ def ui_dex() -> None:
         ext, stats = st.session_state.get("ing_ext", (None, None))
         f = lambda u: (u.name, u.getvalue()) if u else None
         with st.spinner("Migrando y generando informes…"):
-            st.session_state["mig_dex"] = flujos.ejecutar_migracion(
-                f(f_csv), f(f_tpl), ing, f(f_dex), f(f_ref), [f(x) for x in (f_pl or [])], ext, stats, usar_conv,
-                documentos=[f(x) for x in (f_docs or [])])
+            try:
+                st.session_state["mig_dex"] = flujos.ejecutar_migracion(
+                    f(f_csv), f(f_tpl), ing, f(f_dex), f(f_ref), [f(x) for x in (f_pl or [])], ext, stats, usar_conv,
+                    documentos=[f(x) for x in (f_docs or [])])
+            except migracion_dex.ModoValoresDesconocido as exc:
+                st.session_state.pop("mig_dex", None)
+                st.error(str(exc))
+                return
 
     if "mig_dex" in st.session_state:
         r = st.session_state["mig_dex"]
@@ -169,7 +195,7 @@ def ui_dex() -> None:
         aplic = sum(p.estado == "aplicado" for p in res.pasos)
         m = st.columns(4)
         m[0].metric("Ajustes escritos", aplic)
-        m[1].metric("No aplicados", len(res.pasos) - aplic)
+        m[1].metric("No aplicados", sum(p.estado not in ("aplicado", "no aplica") for p in res.pasos))
         m[2].metric("Rutas BI/BO/LED", sum(p.estado == "aplicado" for p in res.rutas))
         if ac is not None:
             m[3].metric("Aceptación", "APROBADA" if ac.aprobada else "NO APROBADA",

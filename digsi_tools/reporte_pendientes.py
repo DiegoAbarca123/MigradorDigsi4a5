@@ -368,7 +368,7 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, ing: dict, gen: Devi
                 s.table(["Elemento", "Generado", "Referencia", "Acción"],
                         [[i.elemento, i.generado, i.referencia, i.detalle] for i in grupos[k]])
                 s.p(f"**Cómo hacerlo:** {COMO[k]}")
-    errores = [p for p in res.pasos if p.estado != "aplicado"]
+    errores = [p for p in res.pasos if p.estado not in ("aplicado", "no aplica")]
     if errores:
         s.h3("Ajustes que no se pudieron aplicar")
         s.table(["Origen", "Valor", "Destino", "Motivo"],

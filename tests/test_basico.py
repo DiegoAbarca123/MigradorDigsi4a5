@@ -281,3 +281,72 @@ def test_auditoria_ajustes_721():
     assert v("dir_sens_GFP", "3I0> 1", "Mode") == "Off" and v("dir_sens_GFP", "3I0> 1", "Threshold") == "0.1"
     assert v("Undervoltage", "General", "Threshold I>") == "0.2"
     assert gen.validar_rutas() == []                                                   # rutas aceptadas por DIGSI 5
+
+
+DIR_724 = os.environ.get("DIGSI_724", "C:/Users/diego/Downloads/724-PP-033-M")
+
+
+@pytest.mark.skipif(not os.path.isfile(os.path.join(DIR_724, "DigsiExp.csv")), reason="Sin CSV en español de 724-PP-033-M")
+def test_csv_espanol_724():
+    """CSV de DIGSI 4 en español: secciones, grupo A, matriz ('Ordenación') y opciones traducidas (verificadas con
+    los códigos del .dex); la matriz no se mezcla con los parámetros (00203 no tapa 0203)."""
+    from digsi_tools import digsi4_csv
+    c = digsi4_csv.load_csv_bytes(open(os.path.join(DIR_724, "DigsiExp.csv"), "rb").read())
+    assert c.idioma == "es" and c.device == "724-PP-033-M"
+    assert c.value("0203") == "110" and c.value("1204") == "16.05" and c.param("1204").group == "A"
+    assert (c.value("1201"), c.value("1211"), c.value("0235A"), c.value("9012A")) == ("ON", "Very Inverse", "YES", "Winding")
+    assert c.value("0131") == "Disabled" and c.value("Flx 01:Trip Time Delay") == "3600.00"
+    assert [(r.signal, r.code) for r in c.routes_to("Binary inputs")][:2] == [("K1", "H1"), ("RCL", "H2")]
+    assert not any(p.section == "LEDs" for p in c.params)
+
+
+@pytest.mark.skipif(not (os.path.isfile(os.path.join(DIR_724, "Siprotec_7SK82.teax"))
+                         and os.path.isfile(os.path.join(EJEMPLOS, "Siprotec_721-PP-012-M.teax"))),
+                    reason="Sin plantilla limpia 7SK82 o plantilla 721")
+def test_plantilla_primaria_se_convierte():
+    """Plantilla en valores primarios: cada umbral = valor secundario × relación del TC/TP que corresponde, y
+    coincide con la misma migración sobre una plantilla en secundarios."""
+    from digsi_tools import auditoria, digsi4_csv, migracion_dex, reporte_pendientes
+    from digsi_tools.teax_writer import TeaxDoc
+    tpl_p = open(os.path.join(DIR_724, "Siprotec_7SK82.teax"), "rb").read()
+    tpl_s = open(os.path.join(EJEMPLOS, "Siprotec_721-PP-012-M.teax"), "rb").read()
+    assert TeaxDoc(tpl_p).modo_valores()[0] == "primario" and TeaxDoc(tpl_s).modo_valores()[0] == "secundario"
+    s4 = digsi4_csv.load_csv_bytes(open(os.path.join(DIR_724, "DigsiExp.csv"), "rb").read())
+    rp = migracion_dex.migrar(s4, {}, tpl_p, convenciones=None, rutas=None)
+    rs = migracion_dex.migrar(s4, {}, tpl_s, convenciones=None, rutas=None)
+    assert rp.modo_valores == "primario"
+    au = auditoria.auditar(s4, rp, tpl_p, None, {}, reporte_pendientes._origenes_mapeados())
+    assert au.resumen["Escrito ≠ recalculado"] == 0
+    gp, gs = TeaxDoc(rp.teax), TeaxDoc(rs.teax)
+    v = lambda g, fn, b, n: float(g.current(g.find_setting(fn, b, n)[0]))
+    assert v(gp, "3ph_overcurrent", "Definite-T 1", "Threshold") == 16.05 * 800 / 5          # 2568 A primarios
+    assert v(gp, "Gnd_overcurrent", "Definite-T 1", "Threshold") == 0.76 * 10                 # TC de tierra 10/1
+    assert v(gp, "MUVoltage_3ph", "VT 3-phase", "Rated secondary voltage") == 110             # datos de placa: sin convertir
+    assert v(gp, "MUCurrent_3ph", "CT 3-phase", "Rated primary current") == 800
+    sec = {(p.clave, p.origen): p for p in rs.pasos if p.estado == "aplicado"}
+    comparados = 0
+    for p in rp.pasos:
+        q = sec.get((p.clave, p.origen))
+        if p.estado == "aplicado" and q and p.factor != 1.0:
+            comparados += 1
+            assert abs(float(p.valor) / p.factor - float(q.valor)) <= 0.01 * max(1.0, abs(float(q.valor))), p.destino
+    assert comparados >= 10
+
+
+@pytest.mark.skipif(not (os.path.isfile(os.path.join(DIR_724, "DigsiExp.csv"))
+                         and os.path.isfile(os.path.join(EJEMPLOS, "Siprotec_721-PP-012-M.teax"))),
+                    reason="Sin archivos de 724-PP-033-M o plantilla 721")
+def test_migracion_espanol_724_sobre_plantilla_secundaria():
+    from digsi_tools import auditoria, digsi4_csv, migracion_dex, reporte_pendientes
+    from digsi_tools.teax_writer import TeaxDoc
+    s4 = digsi4_csv.load_csv_bytes(open(os.path.join(DIR_724, "DigsiExp.csv"), "rb").read())
+    tpl = open(os.path.join(EJEMPLOS, "Siprotec_721-PP-012-M.teax"), "rb").read()
+    res = migracion_dex.migrar(s4, {}, tpl, convenciones=None, rutas=None)
+    au = auditoria.auditar(s4, res, tpl, None, {}, reporte_pendientes._origenes_mapeados())
+    assert au.resumen["Escrito ≠ recalculado"] == 0
+    gen = TeaxDoc(res.teax)
+    v = lambda fn, b, n: gen.current(gen.find_setting(fn, b, n)[0])
+    assert v("3ph_overcurrent", "Definite-T 1", "Threshold") == "16.05"
+    assert v("TOLP", "49 Th.overl. 1", "Mode").lower() == "on"
+    assert all(v("dir_sens_GFP", b, "Mode") == "Off" for b in ("3I0> 1", "V0> 1"))   # 0131 = Disabled
+    assert any(p.estado == "no aplica" for p in res.pasos)

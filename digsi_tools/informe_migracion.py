@@ -76,7 +76,7 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
                  dt.datetime.now().strftime("%Y-%m-%d %H:%M"))
     nombres_s4 = {p.base: p.name for p in s4.params}
     aplic = [p for p in res.pasos if p.estado == "aplicado"]
-    no_aplic = [p for p in res.pasos if p.estado != "aplicado"]
+    no_aplic = [p for p in res.pasos if p.estado not in ("aplicado", "no aplica")]
     rutas = [p for p in res.rutas if p.estado == "aplicado"]
     ar = au.resumen if au is not None else {}
     h1 = au.hojas.get("Migrados vs referencia") if au is not None else None
@@ -126,7 +126,10 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
     s = rep.add("Fuentes de información")
     filas = [["Configuración DIGSI 4", "CSV de ajustes y matriz" + (" + .dex" if info.get("Firmware") else ""),
               "Fuente principal de ajustes y rutas"],
-             ["Plantilla DIGSI 5", info.get("Plantilla", ""), "Estructura del equipo SIPROTEC 5 (funciones, E/S)"]]
+             ["Plantilla DIGSI 5", info.get("Plantilla", ""),
+              f"Estructura del equipo SIPROTEC 5 (funciones, E/S). Valores {res.modo_valores}s"
+              + (" (umbrales convertidos con la relación de cada TC/TP)" if res.modo_valores == "primario" else "")
+              + (f": {res.evidencia_modo}" if res.evidencia_modo else "")]]
     if info.get("Referencia"):
         filas.append(["Referencia", info["Referencia"], "Solo para comparar; no se copian valores de ella"])
     if planos:

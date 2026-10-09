@@ -31,6 +31,7 @@ class Paso:
     detalle: str = ""
     nota: str = ""
     clave: tuple = ()  # (regex de función, bloque, ajuste, ocurrencia, regla) para auditar el destino exacto
+    factor: float = 1.0  # conversión secundario -> primario aplicada (plantilla en valores primarios)
 
 
 @dataclass
@@ -40,6 +41,8 @@ class Resultado:
     rutas: list[Paso] = field(default_factory=list)
     pendientes: list[str] = field(default_factory=list)
     escritos: set[str] = field(default_factory=set)  # visibleUniqueId de los ajustes escritos
+    modo_valores: str = "secundario"  # cómo guarda la plantilla los ajustes (los del CSV S4 son secundarios)
+    evidencia_modo: str = ""
 
 
 def _rows(path: Path) -> list[dict[str, str]]:
@@ -68,6 +71,59 @@ def _rtd_rows() -> list[dict[str, str]]:
             {**base, "origen": f"{b + 5:04d}", "regla": "directo", "s5_ajuste": "Threshold stage 2"},
         ]
     return rows
+
+
+# Alcance funcional del S4 (Device Configuration) -> funciones S5. Si el S4 la tiene "Disabled" y la plantilla
+# la trae, todas sus etapas quedan en Mode = Off (regla "deshabilitada") y sus reglas sin dato no son pendientes.
+FUNCIONES_CONFIG = [
+    ("0131", "dir_sens_GFP"),            # falla a tierra sensible (67Ns)
+    ("0140", "NSP_DefTime"),             # carga desequilibrada (46)
+    ("0154", "UFQP|FreqChgRte"),         # frecuencia (81 / 81R)
+    ("0141", "StartTimeSV"),             # tiempo de arranque (48)
+    ("0143", "Motor_RestartInhibit"),    # bloqueo de rearranque (66)
+    ("0142", "TOLP"),                    # sobrecarga térmica (49)
+    ("0182", "TCS"),                     # supervisión del circuito de disparo (74TC)
+]
+
+
+def funciones_deshabilitadas(s4: S4Csv) -> dict[str, str]:
+    """{regex de función S5: dirección de configuración S4} para las funciones 'Disabled' en el S4."""
+    return {rx: a for a, rx in FUNCIONES_CONFIG if s4.value(a) == "Disabled"}
+
+
+class ModoValoresDesconocido(ValueError):
+    """No se pudo determinar si la plantilla guarda los ajustes en valores primarios o secundarios."""
+
+
+# Direcciones S4 nominales de TC/TP y de la planta: son datos de placa, iguales en ambos modos (no se convierten).
+PRIMARIOS_S4 = {"204", "205", "217", "218", "202", "203", "1101", "1102"}
+# Ajustes S4 de corriente medidos en la entrada de tierra IE/IEE (relación 0217/0218 en vez de 0204/0205).
+TIERRA_S4 = re.compile(r"^(13\d\d|27\d\d|31\d\d)$")
+
+
+def factor_primario(origen: str, unidad: str, s4: S4Csv, ajuste: str = "") -> tuple[float | None, str]:
+    """Factor secundario -> primario para un valor del S4 que se escribe en un ajuste de unidad 'A' o 'V'.
+    (1.0, '') si el valor ya es primario o no depende de un TC/TP; (None, motivo) si no se puede convertir con
+    certeza (se deja para revisar)."""
+    if unidad not in ("A", "V") or origen.startswith(("lit:", "plano:")) or ajuste.startswith("Rated"):
+        return 1.0, ""
+    dirs = [d.lstrip("0") for d in re.findall(r"\b\d{4}\b", origen) if s4.param(d) is not None]
+    if not dirs or any(d in PRIMARIOS_S4 for d in dirs):
+        return 1.0, ""
+    unidades = {s4.param(d).unit for d in dirs}
+    f = lambda a: float(s4.value(a))
+    try:
+        if unidad == "A" and "A" in unidades:
+            if any(TIERRA_S4.match(d) for d in dirs):
+                return f("0217") / f("0218"), f"× {s4.value('0217')}/{s4.value('0218')} (TC de tierra)"
+            return f("0204") / f("0205"), f"× {s4.value('0204')}/{s4.value('0205')} (TC de fases)"
+        if unidad == "V" and "V" in unidades:
+            if any(d.startswith("31") for d in dirs):
+                return None, "tensión residual (Uen): conversión a primario no automatizada, revisar"
+            return f("0202") * 1000 / f("0203"), f"× {f('0202') * 1000:g}/{s4.value('0203')} (TP)"
+    except (TypeError, ValueError):
+        return None, "faltan datos de TC/TP para convertir a primario"
+    return 1.0, ""
 
 
 class Evaluador:
@@ -129,6 +185,8 @@ class Evaluador:
 def aplicar_regla(regla: str, v: str) -> str | None:
     if regla in ("directo", "exacto") or regla.startswith("limitar"):
         return v
+    if regla == "deshabilitada":  # función no disponible en el S4
+        return "Off"
     if regla == "inf_si":  # T = ∞ en S4 = solo aviso -> 'Operate & flt.rec. blocked'
         return "yes" if v == "∞" else "no"
     if regla == "onoff":
@@ -170,8 +228,14 @@ def _expand(path: str) -> list[str]:
 def migrar(s4: S4Csv, planos: dict, plantilla: bytes, mapping: Path = MAPPING,
            convenciones: Path | None = CONV, rutas: Path | None = CONV_RUTAS) -> Resultado:
     doc = TeaxDoc(plantilla)
+    modo, evidencia = doc.modo_valores()
+    if modo == "desconocido":
+        raise ModoValoresDesconocido(
+            "No se pudo determinar si la plantilla .teax guarda los ajustes en valores primarios o secundarios ("
+            + evidencia + "). Usa una plantilla que tenga 50/51 o 27/59 y el TC/TP de fases.")
     ev = Evaluador(s4, planos)
-    res = Resultado(b"")
+    res = Resultado(b"", modo_valores=modo, evidencia_modo=evidencia)
+    deshab = funciones_deshabilitadas(s4)
 
     filas = [(r, False) for r in _rows(mapping) + _rtd_rows()]
     if convenciones:
@@ -186,9 +250,14 @@ def migrar(s4: S4Csv, planos: dict, plantilla: bytes, mapping: Path = MAPPING,
         valor_o, fuente = ev.evaluar(r["origen"])
         if es_conv:
             fuente = "convención"
+        off = next((a for rx, a in deshab.items() if re.search(rx, r["s5_funcion"])), None)
+        if off:  # el CSV puede traer valores ocultos de funciones deshabilitadas: no se migran
+            add(Paso(fuente, r["origen"], valor_o or "", destino, "", "no aplica",
+                     f"función no disponible en S4 ({off} = Disabled)", r.get("notas", "")))
+            continue
         if valor_o is None:
             add(Paso(fuente, r["origen"], "", destino, "", "omitido",
-                                  "sin dato de origen" if fuente in ("dex", "plano") else fuente, r.get("notas", "")))
+                     "sin dato de origen" if fuente in ("dex", "plano") else fuente, r.get("notas", "")))
             continue
         try:
             v = aplicar_regla(r["regla"], valor_o)
@@ -208,19 +277,51 @@ def migrar(s4: S4Csv, planos: dict, plantilla: bytes, mapping: Path = MAPPING,
             if "max" in lim and x > float(lim["max"]):
                 x = float(lim["max"])
             v = f"{x:.10g}"
+        factor, nota_f = 1.0, ""
+        if modo == "primario" and v not in ("MAX", "∞"):
+            try:
+                float(v)
+                numerico = True
+            except ValueError:
+                numerico = False
+            if numerico:
+                n0 = 1 if r.get("n") in ("*", "", None) else int(r["n"])
+                factor, nota_f = factor_primario(r["origen"], doc.base_unit(r["s5_funcion"], r["s5_bloque"],
+                                                                            r["s5_ajuste"], n0), s4, r["s5_ajuste"])
+                if factor is None:
+                    add(Paso(fuente, r["origen"], valor_o, destino, "", "error", "REVISAR: " + nota_f,
+                             r.get("notas", "")))
+                    continue
+                # Sin redondear al paso de la plantilla: en primarios el paso depende del TC/TP de la plantilla, que
+                # cambia con la migración (DIGSI 5 lo recalcula al importar).
+                v = f"{float(v) * factor:.10g}"
         if r.get("n") == "*":  # todas las ocurrencias del nombre en el bloque
             outs = []
             for k in range(1, 20):
-                o = doc.set_setting(r["s5_funcion"], r["s5_bloque"], r["s5_ajuste"], v, k, round_step=r["regla"] != "exacto")
+                o = doc.set_setting(r["s5_funcion"], r["s5_bloque"], r["s5_ajuste"], v, k, round_step=r["regla"] != "exacto" and factor == 1.0)
                 if not o.ok:
                     break
                 outs.append(o)
             out = outs[0] if outs else o
         else:
             out = doc.set_setting(r["s5_funcion"], r["s5_bloque"], r["s5_ajuste"], v, int(r.get("n") or 1),
-                                  round_step=r["regla"] != "exacto", clamp=r["regla"] == "limitar")
-        add(Paso(fuente, r["origen"], valor_o, destino, out.valor_nuevo or v,
-                              "aplicado" if out.ok else "error", out.detalle, r.get("notas", "")))
+                                  round_step=r["regla"] != "exacto" and factor == 1.0, clamp=r["regla"] == "limitar")
+        p = Paso(fuente, r["origen"], valor_o, destino, out.valor_nuevo or v, "aplicado" if out.ok else "error",
+                 out.detalle + (f" · primario {nota_f}" if nota_f else ""), r.get("notas", ""))
+        p.factor = factor
+        add(p)
+
+    # Funciones que el S4 no tenía: si la plantilla las trae, todas sus etapas en Off.
+    for rx, a in deshab.items():
+        for f in doc.find_functions(rx):
+            for b, n, el in f.settings:
+                if n == "Mode" and el.attrib.get("isVisible") != "false":
+                    out = doc.set_setting(rx, b, "Mode", "Off")
+                    p = Paso("dex", a, "Disabled", f"{rx} > {b} > Mode", out.valor_nuevo or "Off",
+                             "aplicado" if out.ok else "error", out.detalle,
+                             f"función no disponible en S4 ({a}); la plantilla la trae: queda desactivada")
+                    p.clave = (rx, b, "Mode", "1", "deshabilitada")
+                    res.pasos.append(p)
 
     if rutas:
         sig = doc.signals()

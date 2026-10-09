@@ -17,7 +17,7 @@ def frames(res: Resultado, ac: Aceptacion | None, s4_info: dict[str, str], plano
         ("Equipo S4", s4_info.get("Equipo", "")), ("MLFB S4", s4_info.get("MLFB", "")),
         ("Firmware S4", s4_info.get("Firmware", "")),
         ("Ajustes escritos", int((pasos["estado"] == "aplicado").sum()) if not pasos.empty else 0),
-        ("Ajustes no aplicados (ver hoja Pendientes)", int((pasos["estado"] != "aplicado").sum()) if not pasos.empty else 0),
+        ("Ajustes no aplicados (ver hoja Pendientes)", int((~pasos["estado"].isin(["aplicado", "no aplica"])).sum()) if not pasos.empty else 0),
         ("Rutas escritas", int((rutas["estado"] == "aplicado").sum()) if not rutas.empty else 0),
     ]
     if not pasos.empty:
@@ -29,7 +29,8 @@ def frames(res: Resultado, ac: Aceptacion | None, s4_info: dict[str, str], plano
         resumen += [(f"  {k}", v) for k, v in ac.resumen().items()]
     sheets = {"Resumen": pd.DataFrame(resumen, columns=["Campo", "Valor"])}
     sheets["Ajustes migrados"] = pasos[pasos["estado"] == "aplicado"] if not pasos.empty else pasos
-    pend = pasos[pasos["estado"] != "aplicado"] if not pasos.empty else pasos
+    pend = pasos[~pasos["estado"].isin(["aplicado", "no aplica"])] if not pasos.empty else pasos
+    sheets["No aplica (no disponible S4)"] = pasos[pasos["estado"] == "no aplica"] if not pasos.empty else pasos
     sheets["Pendientes"] = pend
     sheets["Enrutamiento"] = rutas
     if ac is not None:

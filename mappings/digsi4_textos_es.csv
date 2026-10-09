@@ -1,0 +1,66 @@
+tipo;es;en;verificacion
+# Traducción de la exportación CSV de DIGSI 4 en español a los textos en inglés que usan las reglas de mapeo.
+# tipo: valor (texto de opción), seccion (título de sección), flx (parámetro de función flexible).
+# verificacion: cómo se comprobó la equivalencia. "código .dex" = el mismo código de opción en PARA/PAR.PDS de un
+# .dex exportado en inglés (721-PP-012-M) y otro en español (724-PP-033-M). Valores sin traducción quedan tal cual
+# y la regla que los use aparece como "REVISAR" en la auditoría (nunca se adivinan).
+valor;Activar función;ON;código .dex 0x0016
+valor;Desactivar función;OFF;código .dex 0x0017
+valor;Si;YES;código .dex 0x0019
+valor;No;NO;código .dex 0x0018
+valor;Función disponible;Enabled;mismo texto que el CSV en inglés (0104/0127/0141...)
+valor;Función no disponible;Disabled;mismo texto que el CSV en inglés (0103/0115...)
+valor;no inverso;not reversed;código .dex 0x629b
+valor;inmediato;Instantaneous;código .dex 0x32a4
+valor;Inversa alta;Very Inverse;código .dex 0x3110, inmediatamente anterior a Extremely Inverse (0x3111)
+valor;I>> sin temporización;I>> instantaneously;código .dex 0x31a2, junto a 'I> instantaneously' (0x31a3)
+valor;IE>> sin temporización;IE>> instantaneously;código .dex 0x3201
+valor;siempre;Always;código .dex 0x3252/0x7801
+valor;Valor efectivo onda fundamental;Fundamental component;código .dex 0x77f4
+valor;ON - Escalón de subfrecuencia;ON - underfrequency stage;código .dex 0x77ef
+valor;a hora completa;On the Hour;código .dex 0x32ac
+valor;Escala Standard;Standard;código .dex 0x32be
+valor;Espira;Winding;código .dex 0x761f
+valor;Soporte;Bearing;código .dex 0x7620
+valor;Otros;Other;código .dex 0x7621
+valor;Sin conexión;not connected;código .dex 0x30dc
+valor;Polaridad lado línea;towards Line;mismo parámetro 0201 en ambos CSV
+valor;Grados Celsius;Degree Celsius;mismo parámetro 0276
+valor;Memoriz. con disparo;Save with TRIP;mismo parámetro 0401
+valor;Falta en la red;Power System fault;mismo parámetro 0402
+valor;Imagen 1;image 1;mismo parámetro 0640
+valor;Medición cos phi / sin phi (estándar);cos phi / sin phi measurement (standard);mismo parámetro 0130
+valor;Sin medida de la temperatura ambiente;Without ambient temperature measurement;mismo parámetro 0142
+valor;S/I: Curva característica IEC;Time Overcurrent Curve  IEC;mismo parámetro 0112
+valor;S/I: t.def. sin t.inv.;Definite Time only;mismo parámetro 0113
+valor;Interface C;Port C;mismo parámetro 0190
+valor;sin referencia;Without Phase Reference;Flx 01 'Modo de función'
+valor;Df/dt descendente;Rate of Frequency Change (df/dt) falling;Flx 01 'Selección del valor de medida'
+flx;Función flexible;Flexible Function;mismo orden de filas en Flx 01
+flx;Modo de función;Mode of Operation;mismo orden de filas en Flx 01
+flx;Selección del valor de medida;Selection of Measured Quantity;mismo orden de filas en Flx 01
+flx;Umbral de arranque;Pickup Threshold;mismo orden de filas en Flx 01
+flx;Retardo de orden de DISPARO;Trip Time Delay;mismo orden de filas en Flx 01
+flx;Retardo de arranque;Pickup Time Delay;mismo orden de filas en Flx 01
+flx;Retardo de reposición;Dropout Time Delay;mismo orden de filas en Flx 01
+seccion;Ordenación;Masking I/O (Configuration Matrix);estructura del CSV
+seccion;Capacidad de función;Device Configuration;estructura del CSV
+seccion;Datos de la planta;Power System Data 1;estructura del CSV
+seccion;Datos Generales de planta 2;Power System Data 2;estructura del CSV
+seccion;Perturbografía;Oscillographic Fault Records;estructura del CSV
+seccion;Equipo;Device;estructura del CSV
+seccion;Interfases;Interfaces;estructura del CSV
+seccion;Otras Funciones;Additional Functions;estructura del CSV
+seccion;Sincronización de tiempo;Time Synchronization;estructura del CSV
+seccion;Protección sobreintensidad;DMT / IDMT Phase/Earth Overcurrent;estructura del CSV
+seccion;S/I t.def. monofásico;Time overcurrent 1Phase;estructura del CSV
+seccion;Protección de tensión;Over / Under Voltage;estructura del CSV
+seccion;Protección de motores;Motorprotection;estructura del CSV
+seccion;Protección de frecuencia;Frequency Protection;estructura del CSV
+seccion;Protección sobrecarga;Thermal Overload;estructura del CSV
+seccion;Control de valores de medida;Measurement Supervision;estructura del CSV
+seccion;Valores medios;Demand Measurement Setup;estructura del CSV
+seccion;Valores mínimos y máximos;Min/Max Measurement Setup;estructura del CSV
+seccion;Contador de energía;Energy;estructura del CSV
+seccion;Protección de carga desequilibrada;Unbalance Load (Negative Sequence);sin CSV en inglés de referencia
+seccion;Supervisión del circuito de disparo;Trip Circuit Supervision;sin CSV en inglés de referencia

@@ -2,6 +2,9 @@
 
 El CSV trae en texto todo lo que el .dex guarda en binario (PARA/par.psp):
 configuración de funciones, ajustes por grupo, interfaces y la matriz de asignación.
+Exportaciones en español: títulos de sección, nombres de funciones flexibles y textos de opciones se traducen
+al inglés con mappings/digsi4_textos_es.csv (equivalencias verificadas); lo que no está en el diccionario queda
+tal cual y se lista en S4Csv.sin_traducir.
 """
 from __future__ import annotations
 
@@ -9,12 +12,27 @@ import io
 import re
 import zipfile
 from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
 
 import xml.etree.ElementTree as ET
 
 from .loaders import decode_text, strip_ns
 
 MATRIX_HEADER = "Masking I/O (Configuration Matrix)"
+TEXTOS_ES = Path(__file__).resolve().parent.parent / "mappings" / "digsi4_textos_es.csv"
+
+
+@lru_cache(maxsize=1)
+def textos_es() -> dict[str, dict[str, str]]:
+    """{'valor'|'seccion'|'flx': {texto en español: texto en inglés}}."""
+    out: dict[str, dict[str, str]] = {"valor": {}, "seccion": {}, "flx": {}}
+    if TEXTOS_ES.exists():
+        for line in TEXTOS_ES.read_text(encoding="utf-8-sig").splitlines()[1:]:
+            if line.strip() and not line.startswith("#"):
+                tipo, es, en = (line.split(";") + ["", ""])[:3]
+                out.setdefault(tipo.strip(), {})[es.strip()] = en.strip()
+    return out
 
 
 @dataclass
@@ -62,9 +80,11 @@ class S4Csv:
     params: list[S4Param] = field(default_factory=list)
     routes: list[S4Route] = field(default_factory=list)
     info: dict[str, dict[str, str]] = field(default_factory=dict)  # sección -> {clave: valor} (interfaces, tiempo...)
+    idioma: str = "en"
+    sin_traducir: list[tuple[str, str]] = field(default_factory=list)  # (dirección, texto) en español sin equivalencia
 
     def param(self, address: str) -> S4Param | None:
-        base = address.lstrip("0")
+        base = re.sub(r"(?<=\d)[A-Z]$", "", address).lstrip("0")
         return next((p for p in self.params if p.base == base), None)
 
     def value(self, address: str, default: str = "") -> str:
@@ -85,14 +105,28 @@ def normalize(raw: str) -> tuple[str, str]:
     return v, ""
 
 
+_NO_TRADUCIR = re.compile(r"^(-?[\d.]+|∞|[A-Z]?\d[\w ,/()<>.-]*|U\w{1,4}(, \w+)*|L1 L2 L3|L1 L3 L2|Pt \d+ Ohm|Ni \d+ Ohm|"
+                          r"Uph-ph|Uph-e|U1|[\d\s:.]+|IL1, IL2, IL3.*)$")
+
+
 def parse_csv(text: str) -> S4Csv:
     out = S4Csv()
+    tr = textos_es()
+    if re.search(r"^(Grupo [A-D] de par|Ordenaci|Capacidad de funci)", text, re.M):
+        out.idioma = "es"
     section, group, in_matrix, expect_title = "", "", False, False
     for line in text.splitlines():
         if not line.strip() or line.startswith("%"):
             continue
         if not line.startswith(";"):
             title = line.strip()
+            if out.idioma == "es":
+                base = re.sub(r"\s*\((Secondary|Primary) Values\)$", "", title)
+                sufijo = title[len(base):]
+                title = tr["seccion"].get(base, base) + sufijo
+                m = re.fullmatch(r"Grupo ([A-D]) de parámetros", title)
+                if m:
+                    title = f"Setting Group {m.group(1)}"
             if title.startswith("Device:"):
                 out.device = title.split(";")[1].strip() if ";" in title else ""
                 continue
@@ -129,7 +163,13 @@ def parse_csv(text: str) -> S4Csv:
             if not c and section.startswith("Setting Group"):
                 continue
             val, unit = normalize(c)
+            if out.idioma == "es" and not unit:
+                if val in tr["valor"]:
+                    val = tr["valor"][val]
+                elif val and not _NO_TRADUCIR.match(val):
+                    out.sin_traducir.append((a, val))
             if a.startswith("Flx"):  # funciones flexibles: la "dirección" se repite, la clave es la descripción
+                b = tr["flx"].get(b, b) if out.idioma == "es" else b
                 a = f"{a}:{b}"
             out.params.append(S4Param(a, b, val, unit, section, g, c))
         else:

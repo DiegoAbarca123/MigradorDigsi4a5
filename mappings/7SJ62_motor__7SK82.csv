@@ -162,3 +162,15 @@ plano:tc_neutro.secundario_a;enum(5=5A|1=1A);MUCurrent_1ph;General;Rated seconda
 plano:tc_neutro.primario_a;directo;MUCurrent_1ph;CT 1;Rated primary current;1;
 plano:tc_neutro.rat;exacto;MUCurrent_1ph;CT 1;Rat;1;
 3123;limitar(min=0.15);dir_sens_GFP;3I0> cos/sinφ1;Min.polar.3I0> for dir.det.;1;0,010 A bajo el mínimo de la entrada IN de protección (0,15 A): se ajusta al mínimo (informe Tablas 3-6 y 3-20)
+# ---------------- 46 carga desequilibrada (S4 0140 = tiempo definido) -> 46 I2 (NSP_DefTime). S5 refiere I2 a la corriente nominal del motor.
+lit:Rated current;directo;NSP_DefTime;General;Reference value;1;Necesario para la conversión: umbral S5 = I2 sec / I nominal motor (4305)
+4001;onoff;NSP_DefTime;Definite-T 1;Mode;1;
+4001;onoff;NSP_DefTime;Definite-T 2;Mode;1;
+=4002/4305;directo;NSP_DefTime;Definite-T 1;Threshold;1;I2> (A sec) / I nominal motor (A sec)
+4003;directo;NSP_DefTime;Definite-T 1;Operate delay;1;
+=4004/4305;directo;NSP_DefTime;Definite-T 2;Threshold;1;I2>> (A sec) / I nominal motor (A sec)
+4005;directo;NSP_DefTime;Definite-T 2;Operate delay;1;
+4012;directo;NSP_DefTime;Definite-T 1;Dropout delay;1;S4 4012A T RR I2>(>)
+4012;directo;NSP_DefTime;Definite-T 2;Dropout delay;1;
+# ---------------- 74TC supervisión del circuito de disparo (S4 0182). En S5 hay que agregar la función y rutear sus BI.
+8201;onoff;TCS;General;Mode;1;S4 8201; 0182 indica cuántas BI usa (2 BI: >TripC1 TripRel / >TripC1 Bkr.Rel)

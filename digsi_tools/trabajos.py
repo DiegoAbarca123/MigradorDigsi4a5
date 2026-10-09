@@ -108,7 +108,7 @@ def guardar_migracion(equipo: str, entradas: dict[str, bytes], ing: dict, res, a
     resumen = {
         "Equipo": equipo, **(info or {}),
         "Ajustes escritos": sum(p.estado == "aplicado" for p in res.pasos),
-        "Ajustes no aplicados": sum(p.estado != "aplicado" for p in res.pasos),
+        "Ajustes no aplicados": sum(p.estado not in ("aplicado", "no aplica") for p in res.pasos),
         "Rutas BI/BO/LED": sum(p.estado == "aplicado" for p in res.rutas),
     }
     if ac is not None:

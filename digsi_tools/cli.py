@@ -55,8 +55,13 @@ def main(argv=None) -> int:
         ing, ext, stats = flujos.leer_planos(planos, objetivo, modo=args.modo_planos)
     else:
         ing = {}
-    r = flujos.ejecutar_migracion(csv, _f(args.plantilla), ing, _f(args.dex), _f(args.referencia), planos,
-                                  ext, stats, not args.sin_convenciones, documentos=[_f(d) for d in args.docs])
+    from .migracion_dex import ModoValoresDesconocido
+    try:
+        r = flujos.ejecutar_migracion(csv, _f(args.plantilla), ing, _f(args.dex), _f(args.referencia), planos,
+                                      ext, stats, not args.sin_convenciones, documentos=[_f(d) for d in args.docs])
+    except ModoValoresDesconocido as exc:
+        print(f"ERROR: {exc}")
+        return 2
     print(f"Migración guardada en: {r.carpeta}")
     if r.ac is not None:
         print(f"Aceptación: {'APROBADA' if r.ac.aprobada else 'NO APROBADA'} "

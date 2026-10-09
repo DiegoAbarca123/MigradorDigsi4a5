@@ -85,12 +85,16 @@ def auditar(s4: S4Csv, res: Resultado, plantilla: bytes, referencia: bytes | Non
         if p.valor_origen not in ("", None):
             try:
                 esperado = aplicar_regla(regla, p.valor_origen)
+                if p.factor != 1.0 and esperado not in (None, "MAX", "∞"):
+                    esperado = f"{float(esperado) * p.factor:.10g}"  # plantilla en valores primarios
             except Exception:
                 esperado = None
         v_gen, meta = _val(gen, p.clave)
         v_tpl, _ = _val(tpl, p.clave)
         v_ref, meta_ref = _val(ref, p.clave)
-        if p.estado != "aplicado":
+        if p.estado == "no aplica":
+            control = "no aplica: " + p.detalle
+        elif p.estado != "aplicado":
             control = "no aplicado: " + p.detalle
         elif p.fuente != "convención" and p.clave[:3] in conv_dest and not _igual(v_gen, esperado):
             control = f"sobrescrito por convención ({conv_dest[p.clave[:3]]})"

@@ -109,6 +109,56 @@ class TeaxDoc:
         return None, f"no existe '{block} > {name}' en {', '.join(f.name for f in fns)}"
 
     # ------------------------------------------------------------------ ajustes
+    def modo_valores(self) -> tuple[str, str]:
+        """('secundario' | 'primario' | 'desconocido', evidencia).
+
+        TEA-X no indica si los ajustes se exportaron en valores primarios o secundarios (depende del modo de
+        edición del proyecto DIGSI 5). Se deduce del rango del umbral de 50/51 frente al TC de la plantilla:
+        el máximo es 40 × In, en A secundarios (p. ej. 200 con 5 A) o en A primarios (p. ej. 40000 con 1000 A).
+        """
+        votos: list[tuple[str, str]] = []
+        # 1) Corriente: máximo del umbral 50/51 = 40 × In (A secundarios o primarios del TC de fases).
+        thr, _ = self.find_setting("3ph_overcurrent", "Definite-T 1", "Threshold")
+        pri, _ = self.find_setting("MUCurrent_3ph", "CT 3-phase", "Rated primary current")
+        sec, _ = self.find_setting("MUCurrent_3ph", "CT 3-phase", "Rated secondary current")
+        try:
+            vmax = float(self._meta(thr)["maxValue"])
+            i_pri = float(self.current(pri))
+            i_sec = 5.0 if "5" in self.current(sec) else 1.0
+            ev = f"máximo del umbral 50/51 = {vmax:g} A con TC {i_pri:g}/{i_sec:g} A"
+            if abs(vmax / i_sec - 40) <= 5:
+                votos.append(("secundario", ev))
+            elif abs(vmax / i_pri - 40) <= 5:
+                votos.append(("primario", ev))
+        except (TypeError, KeyError, ValueError):
+            pass
+        # 2) Tensión: máximo del umbral de 27/59 ≈ 1,75-2 × tensión nominal del TP (secundaria o primaria).
+        up, _ = self.find_setting("MUVoltage_3ph", "VT 3-phase", "Rated primary voltage")
+        us, _ = self.find_setting("MUVoltage_3ph", "VT 3-phase", "Rated secondary voltage")
+        try:
+            u_pri, u_sec = float(self.current(up)), float(self.current(us))
+            for f in self.find_functions(r"Undervoltage|Overvoltage"):
+                vth = next((el for b, n, el in f.settings if n == "Threshold" and el.attrib.get("baseUnit") == "V"
+                            and el.attrib.get("isVisible") != "false"), None)
+                if vth is None:
+                    continue
+                vmax = float(self._meta(vth)["maxValue"])
+                ev = f"máximo del umbral de {f.name} = {vmax:g} V con TP {u_pri:g}/{u_sec:g} V"
+                if 1.2 <= vmax / u_sec <= 3:
+                    votos.append(("secundario", ev))
+                elif 1.2 <= vmax / u_pri <= 3:
+                    votos.append(("primario", ev))
+                break
+        except (TypeError, KeyError, ValueError):
+            pass
+        modos = {m for m, _ in votos}
+        ev = "; ".join(e for _, e in votos) or "sin 50/51 ni 27/59 con rango en la plantilla"
+        return (modos.pop() if len(modos) == 1 else "desconocido"), ev
+
+    def base_unit(self, fn_regex: str, block: str, name: str, n: int = 1) -> str:
+        s, _ = self.find_setting(fn_regex, block, name, n)
+        return s.attrib.get("baseUnit", "") if s is not None else ""
+
     def _meta(self, s: ET.Element) -> dict[str, str]:
         m = next((c for c in s if strip_ns(c.tag) == "MetaData"), None)
         return dict(m.attrib) if m is not None else {}
