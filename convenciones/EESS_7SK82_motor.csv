@@ -1,0 +1,15 @@
+origen;regla;s5_funcion;s5_bloque;s5_ajuste;n;notas
+# Convenciones de ingeniería derivadas de EESS_Siprotec_7SK82 - 721-PP-012-M (no salen del .dex ni de los planos).
+# Se aplican DESPUÉS del mapeo y quedan marcadas como "convención" en el informe de migración.
+lit:0.3;directo;FGType_Breaker_3pol#grupo;Manual close;Action time;1;EESS usa 0.3 s; no deriva del .dex (0211A es la duración de la orden de cierre, sin equivalente en V11)
+lit:On;directo;MUCurrent_3ph;Supv. sum I;Mode;1;EESS activa la supervisión de suma de corrientes
+plano:tc_neutro.secundario_a;directo;dir_sens_GFP;General;Core balance CT- current 1;1;EESS usa I sec / I prim del toroidal como puntos de error angular
+plano:tc_neutro.primario_a;directo;dir_sens_GFP;General;Core balance CT- current 2;1;
+lit:yes;directo;dir_sens_GFP;V0> 1;Detection of faulty phase;1;
+lit:50 x IR;directo;MUCurrent_3ph;CT 3-phase;Current range;*;EESS (con TC de 5 A)
+lit:CT Protection Light;directo;MUCurrent_3ph;CT 3-phase;Internal CT type;*;EESS
+lit:None;directo;ComChannel;SUP Serial;Parity;1;EESS: puerto F hacia cajas RTD sin paridad
+lit:0;exacto;FGType_Breaker_3pol#grupo;General;Switchover voltage diff.;1;EESS
+lit:5;directo;TemperatureSup;Point 9;Operate delay of stage 1;1;EESS (punto no conectado)
+lit:5;directo;TemperatureSup;Point 10;Operate delay of stage 1;1;EESS (punto no conectado)
+lit:0;exacto;FGType_Breaker_3pol#grupo;General;Switchover voltage diff.;2;EESS

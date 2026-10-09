@@ -1,0 +1,164 @@
+origen;regla;s5_funcion;s5_bloque;s5_ajuste;n;notas
+# Origen: dirección S4 (0204), expresión (=0204*2), dato de plano (plano:tc_neutro.primario_a) o literal (lit:texto).
+# Regla: directo | onoff | kv_a_v | min_a_s | pct_a_pu | div_sqrt3 | inf_max (∞ -> máximo S5) | finito (On si no es ∞) | enum(a=b|c=d) | si_existe(texto)
+# s5_funcion: expresión regular sobre el tipo de función S5 (applicationLibItemName); s5_bloque y s5_ajuste: nombres en DIGSI 5; n: ocurrencia si el nombre se repite en el bloque.
+# ---------------- Datos del sistema / puntos de medida
+0204;directo;MUCurrent_3ph;CT 3-phase;Rated primary current;1;TC de fases (A primarios)
+0205;enum(5=5A|1=1A);MUCurrent_3ph;CT 3-phase;Rated secondary current;1;
+0204;directo;MUCurrent_3ph;CT 1;Rated primary current;1;
+0204;directo;MUCurrent_3ph;CT 2;Rated primary current;1;
+0204;directo;MUCurrent_3ph;CT 3;Rated primary current;1;
+0201;enum(towards Line=yes|towards Busbar=no);MUCurrent_3ph;CT 3-phase;Neutr.point in dir.of ref.obj;1;
+plano:tc_neutro.primario_a;si_existe(3-phase + IN-separate);MUCurrent_3ph;CT 3-phase;CT connection;1;Con TC toroidal propio el IN se mide separado
+plano:tc_neutro.primario_a;directo;MUCurrent_3ph;CT 3-phase;Rated primary current;2;TC de neutro: el plano prevalece sobre 0217
+plano:tc_neutro.secundario_a;enum(5=5A|1=1A);MUCurrent_3ph;CT 3-phase;Rated secondary current;2;
+plano:tc_neutro.primario_a;directo;MUCurrent_3ph;CT 4;Rated primary current;1;
+plano:tc_neutro.primario_a;si_existe(IN);MUCurrent_3ph;CT 4;Phase;1;
+0202;kv_a_v;MUVoltage_3ph;VT 3-phase;Rated primary voltage;1;
+0203;directo;MUVoltage_3ph;VT 3-phase;Rated secondary voltage;1;
+0213;enum(U12, U23, UE=2 ph-to-ph volt. + VN|U12, U23=2 ph-to-ph voltages|UL1E, UL2E, UL3E=3 ph-to-gnd voltages|UL1E, UL2E, UL3E, UE=3 ph-to-gnd volt. + VN);MUVoltage_3ph;VT 3-phase;VT connection;1;
+0206;directo;MUVoltage_3ph;VT 3-phase;Matching ratio Vph/VN;1;
+0209;enum(L1 L2 L3=ABC|L1 L3 L2=ACB);FGType_PowerSystem#grupo;General;Phase sequence;1;
+8101;onoff;MUCurrent_3ph;Supv. balan. I;Mode;1;
+8104;directo;MUCurrent_3ph;Supv. balan. I;Release threshold;1;
+8105;directo;MUCurrent_3ph;Supv. balan. I;Threshold min/max;1;
+8101;onoff;MUVoltage_3ph;Supv. balan. V;Mode;1;
+8102;directo;MUVoltage_3ph;Supv. balan. V;Release threshold;1;
+8103;directo;MUVoltage_3ph;Supv. balan. V;Threshold min/max;1;
+# ---------------- Interruptor
+1102;directo;FGType_Breaker_3pol#grupo;General;Rated normal current;1;S4 "Full Scale Current"
+0202;kv_a_v;FGType_Breaker_3pol#grupo;General;Rated voltage;1;
+0212;directo;FGType_Breaker_3pol#grupo;General;Current thresh. CB open;1;
+0210;directo;FGType_Breaker_3pol#grupo;Circuit break.;Output time;1;Duración mínima de orden de disparo
+# ---------------- Motor: datos generales y réplica térmica del rotor
+=4305*0204/0205;directo;FN0_FGMotor;General;Motor rated current;1;I nominal motor (A primarios) = I sec × relación TC
+0202;kv_a_v;FN0_FGMotor;General;Motor rated voltage;1;
+=sqrt3*0202*1000*4305*0204/0205;exacto;FN0_FGMotor;General;Rated apparent power;1;S = √3·U·I
+4302;directo;FN0_FGMotor;Th.repli.rotor;Start.cur./mot.rated cur.;1;
+4306;directo;FN0_FGMotor;Th.repli.rotor;Perm.no. of warm starts;1;
+=4306+4307;directo;FN0_FGMotor;Th.repli.rotor;Perm.no. of cold starts;1;S4 guarda (frío - caliente)
+4308;directo;FN0_FGMotor;Th.repli.rotor;Factor T-const. standstill;1;
+4309;directo;FN0_FGMotor;Th.repli.rotor;Factor T-const. at oper.;1;
+4303;limitar;FN0_FGMotor;Th.repli.rotor;Starting time;1;4303 = 2 s fuera de rango (3-320 s): se ajusta al mínimo (informe homologación Tabla 3-20)
+4304;directo;FN0_FGMotor;Th.repli.rotor;Equilibrium time;1;min
+4106;directo;FN0_FGMotor;Th.repli.rotor;Tempr.thres. cold motor;1;%
+0235;enum(NO=no|YES=yes);FN0_FGMotor;Th.repli.rotor;Storage of thermal replica;1;
+1107;directo;Motor_Monitor;State detect.;Curr.thres.starting;1;
+4311;onoff;FGType_Motor#grupo;49R Overl.rot.;Mode;1;
+# ---------------- 48 / 66 / bloqueo de rotor
+4101;onoff;StartTimeSV;Inverse-T 1;Mode;1;
+=4102/4305;directo;StartTimeSV;Inverse-T 1;Start.cur./mot.rated cur.;1;I arranque / I nominal motor (informe Tabla 3-8)
+4104;directo;StartTimeSV;Inverse-T 1;Locked rotor oper. delay;1;
+4103;directo;StartTimeSV;Inverse-T 1;Max.start.time,cold motor;1;
+4105;directo;StartTimeSV;Inverse-T 1;Max.str.time, warm motor;1;
+4301;onoff;Motor_RestartInhibit;Thermal stage;Mode;1;
+4310;directo;Motor_RestartInhibit;Thermal stage;Min. restart inhibit time;1;min
+4401;onoff;FGType_Motor#grupo;Load-jam prot.;Mode;1;
+4402;directo;FGType_Motor#grupo;Load-jam prot.;Threshold for operate;1;
+4403;directo;FGType_Motor#grupo;Load-jam prot.;Operate delay;1;
+4404;directo;FGType_Motor#grupo;Load-jam prot.;Threshold for warning;1;
+4405;directo;FGType_Motor#grupo;Load-jam prot.;Warning delay;1;
+4406;directo;FGType_Motor#grupo;Load-jam prot.;Release delay;1;
+# ---------------- 49 sobrecarga térmica
+4201;onoff;TOLP;49 Th.overl. 1;Mode;1;
+=4202*0205/4305;directo;TOLP;49 Th.overl. 1;K-factor;1;S4: k referido a I nominal del TC; S5: referido a I nominal del motor
+4203;min_a_s;TOLP;49 Th.overl. 1;Thermal time constant;1;
+=4203*60*4207;directo;TOLP;49 Th.overl. 1;Cooling time constant;1;τ enfriamiento = τ × Kt (motor parado)
+4204;pct_a_pu;TOLP;49 Th.overl. 1;Threshold thermal warn.;1;
+4205;directo;TOLP;49 Th.overl. 1;Threshold current warning;1;
+4208;directo;TOLP;49 Th.overl. 1;Emerg. start T overtravel;1;
+=2.5*4305;exacto;TOLP;49 Th.overl. 1;Imax thermal;1;Valor por defecto DIGSI 5: 2.5 × I nominal motor
+0235;enum(NO=no|YES=yes);TOLP;49 Th.overl. 1;Storage of thermal replica;1;
+# ---------------- 50/51 fases
+1204;finito;3ph_overcurrent;Definite-T 1;Mode;1;I> = ∞ -> etapa desactivada
+1204;directo;3ph_overcurrent;Definite-T 1;Threshold;1;
+1205;directo;3ph_overcurrent;Definite-T 1;Operate delay;1;
+1207;finito;3ph_overcurrent;Inverse-T 1;Mode;1;
+1207;directo;3ph_overcurrent;Inverse-T 1;Threshold;1;
+1208;directo;3ph_overcurrent;Inverse-T 1;Time dial;1;
+1211;enum(Normal Inverse=IEC Normal Inverse|Very Inverse=IEC Very Inverse|Extremely Inverse=IEC Extremely Inverse|Long Inverse=IEC Long Inverse);3ph_overcurrent;Inverse-T 1;Type of character. curve;1;
+# ---------------- 50N/51N: en S4 la protección "1Phase" usa la entrada IN (toroidal); en S5 va en OC-gnd con IN separado
+2701;onoff;Gnd_overcurrent;Definite-T 1;Mode;1;S4 1301 (tierra residual) está OFF; se migra la función 1 fase
+2706;directo;Gnd_overcurrent;Definite-T 1;Threshold;1;
+2707;directo;Gnd_overcurrent;Definite-T 1;Operate delay;1;
+2703;finito;Gnd_overcurrent;Definite-T 2;Mode;1;
+# ---------------- 59 sobretensión (27 desactivada en S4: 5101 OFF)
+5001;onoff;Overvoltage_3ph;Definite-T 1;Mode;1;
+5003;directo;Overvoltage_3ph;Definite-T 1;Threshold;1;
+5004;directo;Overvoltage_3ph;Definite-T 1;Operate delay;1;
+5017;directo;Overvoltage_3ph;Definite-T 1;Dropout ratio;1;
+5001;onoff;Overvoltage_3ph;Definite-T 2;Mode;1;
+5006;directo;Overvoltage_3ph;Definite-T 2;Threshold;1;
+5007;directo;Overvoltage_3ph;Definite-T 2;Operate delay;1;
+5018;directo;Overvoltage_3ph;Definite-T 2;Dropout ratio;1;
+0614;enum(Uph-ph=PhaseToPhase|Uph-e=PhaseToGround);Overvoltage_3ph;Definite-T 1;Measured value;1;
+0614;enum(Uph-ph=PhaseToPhase|Uph-e=PhaseToGround);Overvoltage_3ph;Definite-T 2;Measured value;1;
+5101;onoff;Undervoltage;Definite-T 1;Mode;1;
+5101;onoff;Undervoltage;Definite-T 2;Mode;1;
+# ---------------- 81 subfrecuencia
+5421;enum(ON - underfrequency stage=On|OFF=Off);UFQP;Stage 1;Mode;1;
+5403;directo;UFQP;Stage 1;Threshold;1;
+5405;inf_max;UFQP;Stage 1;Operate delay;1;T = ∞ -> máximo del rango S5
+5405;inf_si;UFQP;Stage 1;Operate & flt.rec. blocked;1;T = ∞ en S4 = solo aviso (informe Tabla 3-11)
+5422;enum(ON - underfrequency stage=On|ON - overfrequency stage=On|OFF=Off);UFQP;Stage 2;Mode;1;
+5423;enum(ON - underfrequency stage=On|ON - overfrequency stage=On|OFF=Off);UFQP;Stage 3;Mode;1;
+5424;enum(ON - underfrequency stage=On|ON - overfrequency stage=On|OFF=Off);UFQP;Stage 4;Mode;1;
+5402;directo;UFQP;General;Minimum voltage;1;
+5415;directo;UFQP;General;Dropout differential;1;
+# ---------------- 67Ns falla a tierra sensible
+3113;directo;dir_sens_GFP;3I0> cos/sinφ1;3I0> threshold value;1;IEE>>
+3114;directo;dir_sens_GFP;3I0> cos/sinφ1;Operate delay;1;
+3109;div_sqrt3;dir_sens_GFP;3I0> cos/sinφ1;V0> threshold value;1;Uen -> V0 = Uen/√3
+3115;enum(Forward=Forward|Reverse=Reverse|Non-Directional=Non-directional);dir_sens_GFP;3I0> cos/sinφ1;Directional mode;1;
+3125;enum(COS phi=CosPhi|SIN phi=SinPhi);dir_sens_GFP;3I0> cos/sinφ1;Dir. measuring method;1;
+3124;directo;dir_sens_GFP;3I0> cos/sinφ1;φ correction;1;
+3109;div_sqrt3;dir_sens_GFP;V0> 1;Threshold;1;
+3111;directo;dir_sens_GFP;V0> 1;Pickup delay;1;
+3112;directo;dir_sens_GFP;V0> 1;Operate delay;1;
+3106;directo;dir_sens_GFP;V0> 1;V< faulty ph-to-gnd volt.;1;
+3107;directo;dir_sens_GFP;V0> 1;V> healthy ph-to-gnd volt.;1;
+3118;finito;dir_sens_GFP;3I0> 1;Mode;1;IEE> con T = ∞ -> etapa desactivada
+# ---------------- Registro de perturbaciones
+0403;directo;RECORDER_DEF;Control;Maximum record time;1;
+0404;directo;RECORDER_DEF;Control;Pre-trigger time;1;
+0405;directo;RECORDER_DEF;Control;Post-trigger time;1;
+0406;directo;RECORDER_DEF;Control;Manual record time;1;
+# ---------------- Relaciones de transformación (DIGSI las muestra como "Rat")
+=0204/0205;exacto;MUCurrent_3ph;CT 1;Rat;1;
+=0204/0205;exacto;MUCurrent_3ph;CT 2;Rat;1;
+=0204/0205;exacto;MUCurrent_3ph;CT 3;Rat;1;
+=0202*1000/0203;exacto;MUVoltage_3ph;VT 1;Rat;1;
+=0202*1000/0203;exacto;MUVoltage_3ph;VT 2;Rat;1;
+=0202*1000/0203;exacto;MUVoltage_3ph;VT 3;Rat;1;
+plano:tc_neutro.rat;exacto;MUCurrent_3ph;CT 4;Rat;1;relación del toroidal (plano)
+# ---------------- Valores de funciones/etapas desactivadas en S4 (se migran para que al activarlas queden correctas)
+5103;directo;Undervoltage;Definite-T 1;Threshold;1;27 desactivada en S4 (5101 OFF)
+5106;directo;Undervoltage;Definite-T 1;Operate delay;1;
+5111;directo;Undervoltage;Definite-T 2;Threshold;1;
+5112;directo;Undervoltage;Definite-T 2;Operate delay;1;
+5113;directo;Undervoltage;Definite-T 1;Dropout ratio;1;
+5114;directo;Undervoltage;Definite-T 2;Dropout ratio;1;
+5406;directo;UFQP;Stage 2;Threshold;1;F2 desactivada en S4
+5408;inf_max;UFQP;Stage 2;Operate delay;1;
+5409;directo;UFQP;Stage 3;Threshold;1;F3 desactivada en S4
+5411;inf_max;UFQP;Stage 3;Operate delay;1;
+1108;enum(not reversed=not reversed|reversed=reversed);FN0_FGMotor;General;P, Q sign;1;
+1210;enum(Instantaneous=None|Disk Emulation=Disk emulation);3ph_overcurrent;Inverse-T 1;Reset;1;Característica de reposición de la etapa inversa
+# ---------------- Función flexible Flx01 (df/dt descendente) -> 81R nativa
+Flx 01:Flexible Function;onoff;FreqChgRte;df/dt falling1;Mode;1;S4 Flx01 'Rate of Frequency Change (df/dt) falling'
+Flx 01:Pickup Threshold;directo;FreqChgRte;df/dt falling1;Threshold;1;
+Flx 01:Trip Time Delay;directo;FreqChgRte;df/dt falling1;Operate delay;1;
+# ---------------- 67Ns etapa IEE> (S4 3117/3118): desactivada (T = ∞) pero con sus valores
+3117;directo;dir_sens_GFP;3I0> 1;Threshold;1;IEE> (etapa desactivada en S4: T = ∞)
+3111;directo;dir_sens_GFP;3I0> 1;Pickup delay;1;
+3118;inf_max;dir_sens_GFP;3I0> 1;Operate delay;1;
+3118;inf_si;dir_sens_GFP;3I0> 1;Operate & flt.rec. blocked;1;T = ∞ en S4 = solo aviso
+# ---------------- 27: criterio de corriente (S4 usa el umbral de interruptor cerrado)
+5120;onoff;Undervoltage;General;Current-flow criterion;1;S4 'Current Supervision'
+0212;directo;Undervoltage;General;Threshold I>;1;S4 0212 'Closed Breaker Min. Current Threshold'
+# ---------------- Punto de medida I-1ph (si se conserva en la plantilla): TC de neutro del plano
+plano:tc_neutro.primario_a;directo;MUCurrent_1ph;General;Rated primary current;1;el plano prevalece sobre 0217
+plano:tc_neutro.secundario_a;enum(5=5A|1=1A);MUCurrent_1ph;General;Rated secondary current;1;el plano prevalece sobre 0218
+plano:tc_neutro.primario_a;directo;MUCurrent_1ph;CT 1;Rated primary current;1;
+plano:tc_neutro.rat;exacto;MUCurrent_1ph;CT 1;Rat;1;
+3123;limitar(min=0.15);dir_sens_GFP;3I0> cos/sinφ1;Min.polar.3I0> for dir.det.;1;0,010 A bajo el mínimo de la entrada IN de protección (0,15 A): se ajusta al mínimo (informe Tablas 3-6 y 3-20)

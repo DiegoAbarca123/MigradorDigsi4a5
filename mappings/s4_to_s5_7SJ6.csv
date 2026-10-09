@@ -1,0 +1,30 @@
+s4_address;s4_name;ansi;s5_funcion;s5_parametro;conversion;notas
+201;CT Starpoint;;Punto de medida I-3ph;Neutro TC hacia objeto protegido;enum:towards Line=yes|towards Busbar=no;VERIFICAR sentido
+202;Vnom PRIMARY;;Punto de medida V-3ph;Tensión nominal primaria;same;kV
+203;Vnom SECONDARY;;Punto de medida V-3ph;Tensión nominal secundaria;same;V
+204;CT PRIMARY;;Punto de medida I-3ph;Corriente nominal primaria;same;A
+205;CT SECONDARY;;Punto de medida I-3ph;Corriente nominal secundaria;same;A
+209;PHASE SEQ.;;Datos del sistema / General;Secuencia de fases;same;
+214;Rated Frequency;;Datos del sistema / General;Frecuencia nominal;same;Hz
+217;Ignd-CT PRIM;;Punto de medida I-1ph (IN);Corriente nominal primaria;same;A
+218;Ignd-CT SEC;;Punto de medida I-1ph (IN);Corriente nominal secundaria;same;A
+1201;FCT 50/51;50/51;50/51 OC-3ph;Modo;onoff;
+1202;50-2 PICKUP;50/51;50/51 OC-3ph / Tiempo definido 2;Umbral;inf_off;A secundarios (∞ = etapa desactivada)
+1203;50-2 DELAY;50/51;50/51 OC-3ph / Tiempo definido 2;Retardo de disparo;inf_off;s
+1204;50-1 PICKUP;50/51;50/51 OC-3ph / Tiempo definido 1;Umbral;inf_off;A secundarios
+1205;50-1 DELAY;50/51;50/51 OC-3ph / Tiempo definido 1;Retardo de disparo;inf_off;s
+1207;51 PICKUP;50/51;50/51 OC-3ph / Tiempo inverso 1;Umbral;inf_off;A secundarios
+1208;51 TIME DIAL;50/51;50/51 OC-3ph / Tiempo inverso 1;Multiplicador de tiempo;same;Curva IEC
+1209;51 TIME DIAL;50/51;50/51 OC-3ph / Tiempo inverso 1;Multiplicador de tiempo;same;Curva ANSI
+1211;51 IEC CURVE;50/51;50/51 OC-3ph / Tiempo inverso 1;Tipo de curva;same;VERIFICAR nombre de curva en S5
+1212;51 ANSI CURVE;50/51;50/51 OC-3ph / Tiempo inverso 1;Tipo de curva;same;VERIFICAR nombre de curva en S5
+1301;FCT 50N/51N;50N/51N;50N/51N OC-tierra;Modo;onoff;
+1302;50N-2 PICKUP;50N/51N;50N/51N OC-tierra / Tiempo definido 2;Umbral;inf_off;A secundarios
+1303;50N-2 DELAY;50N/51N;50N/51N OC-tierra / Tiempo definido 2;Retardo de disparo;inf_off;s
+1304;50N-1 PICKUP;50N/51N;50N/51N OC-tierra / Tiempo definido 1;Umbral;inf_off;A secundarios
+1305;50N-1 DELAY;50N/51N;50N/51N OC-tierra / Tiempo definido 1;Retardo de disparo;inf_off;s
+1307;51N PICKUP;50N/51N;50N/51N OC-tierra / Tiempo inverso 1;Umbral;inf_off;A secundarios
+1308;51N TIME DIAL;50N/51N;50N/51N OC-tierra / Tiempo inverso 1;Multiplicador de tiempo;same;Curva IEC
+1309;51N TIME DIAL;50N/51N;50N/51N OC-tierra / Tiempo inverso 1;Multiplicador de tiempo;same;Curva ANSI
+7001;FCT 50BF;50BF;Interruptor / 50BF Falla interruptor;Modo;onoff;
+7005;TRIP-Timer;50BF;Interruptor / 50BF Falla interruptor;Retardo T2;same;s (VERIFICAR etapa equivalente)

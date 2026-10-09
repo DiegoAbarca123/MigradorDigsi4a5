@@ -1,0 +1,5 @@
+patron;motivo
+# Diferencias aceptadas frente a la referencia (EESS .teax), con su justificación. patron = expresión regular sobre
+# "grupo > función > bloque > ajuste" (o "regla > bloque > ajuste" en la auditoría).
+VT 3-phase > VT connection;El .teax de EESS usa '3 ph-to-gnd voltages', pero el .dex (0213 = U12, U23, UE) y el propio informe de homologación de EESS (26046-INF-TUN-002, Tabla 3-2: '2 fase-fase + VN, UE medida en triángulo abierto') indican '2 ph-to-ph volt. + VN'. Se sigue al .dex y al informe.
+VT [1-4] > (Rated primary voltage|Phase);Consecuencia de la conexión del TP: con '2 ph-to-ph volt. + VN' los TP son fase-fase (3300 V, VAB/VCB), no fase-tierra (1905 V, VA/VB/VC) como en el .teax de EESS.

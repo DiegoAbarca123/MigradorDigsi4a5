@@ -1,0 +1,7 @@
+[server]
+# Los .teax pueden ser muy grandes
+maxUploadSize = 2000
+headless = false
+
+[browser]
+gatherUsageStats = false

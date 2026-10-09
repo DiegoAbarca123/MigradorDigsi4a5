@@ -1,0 +1,255 @@
+"""Informe de migración (Word / HTML): qué se migró, desde dónde, cómo se verificó y qué falta.
+
+Es el documento de entrega de cada migración. Resume en lenguaje de ingeniería lo que está en detalle en
+informe_migracion.xlsx (origen de cada valor), auditoria_ajustes.xlsx (verificación) y pendientes_y_mejoras.
+"""
+from __future__ import annotations
+
+import datetime as dt
+from collections import defaultdict
+
+from .aceptacion import Aceptacion
+from .digsi4_csv import S4Csv
+from .migracion_dex import Resultado
+from .teax_report import Report
+
+# Regla de la tabla de mapeo -> descripción para el informe
+REGLAS = {
+    "directo": "copia directa", "exacto": "cálculo exacto", "enum": "equivalencia de opción",
+    "onoff": "on/off", "limitar": "ajustado al rango S5", "inf_si": "∞ → operación bloqueada",
+    "finito": "valor finito", "inf_max": "∞ → máximo del rango", "kv_a_v": "kV → V", "min_a_s": "min → s",
+    "pct_a_pu": "% → p.u.", "div_sqrt3": "÷ √3", "si_existe": "si existe en S4", "enum_rtd_mode": "tipo de RTD",
+}
+
+FUENTES = {"dex": ".dex / CSV DIGSI 4", "plano": "planos", "derivado": "derivado de otros ajustes",
+           "convención": "convención EESS"}
+
+
+def _regla(r: str) -> str:
+    base = r.split("(")[0]
+    return REGLAS.get(base, r if len(r) < 30 else base)
+
+
+def _clave_regla(p) -> str:
+    return p.clave[4] if p.clave and len(p.clave) > 4 else ""
+
+
+def _partes(destino: str) -> tuple[str, str]:
+    """'MUCurrent_3ph > CT 3-phase > Rated primary current' -> ('CT 3-phase', 'Rated primary current')."""
+    xs = [x.strip() for x in destino.split(">")]
+    return (xs[-2] if len(xs) > 2 else "", xs[-1])
+
+
+def _origen(o: str) -> str:
+    """Origen legible: 'lit:0.3' -> 'valor fijo 0.3'; '*' -> '×' (evita que se lea como cursiva)."""
+    if o.startswith("lit:"):
+        return f"valor fijo {o[4:]}"
+    return o.replace("*", "×")
+
+
+def _destino_legible(p) -> str:
+    """'Motor 1 > 49 Th.overl.-A 1 > Thermal time constant' en vez del tipo interno de la función."""
+    blk, ajuste = _partes(p.destino)
+    fn = (p.detalle or "").split(" · ")[0].strip()
+    return " > ".join(x for x in (fn, blk, ajuste) if x)
+
+
+def _ing_rows(ing: dict) -> list[list[str]]:
+    rows = []
+    nombres = {"tc_fases": "TC de fases", "tc_neutro": "TC de neutro / toroidal", "tp": "Transformadores de tensión",
+               "motor": "Motor", "contactor": "Contactor", "fusible": "Fusibles"}
+    for k, v in ing.items():
+        if k.startswith("_") or not isinstance(v, dict):
+            continue
+        datos = "; ".join(f"{a.replace('_', ' ')}: {b}" for a, b in v.items() if a != "fuente" and b not in (None, ""))
+        rows.append([nombres.get(k, k.replace("_", " ")), datos, str(v.get("fuente", ""))])
+    return rows
+
+
+def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dict, au=None, rep_pend=None,
+          gemini_stats: list[dict] | None = None, planos: list[str] | None = None,
+          documentos: list[str] | None = None, teax_name: str = "") -> Report:
+    equipo = s4.device or "equipo"
+    rep = Report(f"Informe de migración {equipo}: SIPROTEC 4 → SIPROTEC 5",
+                 f"{equipo} — {info.get('MLFB', '')} {info.get('Firmware', '')} (DIGSI 4)".strip(),
+                 f"{teax_name or 'configuración generada'} (DIGSI 5, plantilla {info.get('Plantilla', '')})",
+                 dt.datetime.now().strftime("%Y-%m-%d %H:%M"))
+    nombres_s4 = {p.base: p.name for p in s4.params}
+    aplic = [p for p in res.pasos if p.estado == "aplicado"]
+    no_aplic = [p for p in res.pasos if p.estado != "aplicado"]
+    rutas = [p for p in res.rutas if p.estado == "aplicado"]
+    ar = au.resumen if au is not None else {}
+    h1 = au.hojas.get("Migrados vs referencia") if au is not None else None
+    control = {}
+    if h1 is not None and not h1.empty:
+        for _, r in h1.iterrows():
+            control[(str(r["origen"]), str(r["destino"]))] = (str(r["control vs .dex"]), str(r["vs referencia"]))
+    hallazgos = []
+    if rep_pend is not None:
+        hallazgos = [h for sec in rep_pend.sections if sec.title.startswith("Hallazgos")
+                     for k, t in sec.blocks if k == "table" for h in t.rows]
+    criticos = [h for h in hallazgos if h[0] in ("Crítico", "Alto")]
+    estructurales = [i for i in ac.items if i.clase == "estructural"] if ac is not None else []
+    sin_motivo = ar.get("  de ellos sin motivo (revisar)", 0)
+    distintos = ar.get("Escrito ≠ recalculado", 0)
+
+    # ------------------------------------------------------------------ 1. Resumen
+    s = rep.add("Resumen ejecutivo")
+    por_fuente = defaultdict(int)
+    for p in aplic:
+        por_fuente[p.fuente] += 1
+    s.ul([
+        f"Equipo de origen: **{equipo}**, {info.get('MLFB', '')}, firmware {info.get('Firmware', '') or 'no indicado'}.",
+        f"Plantilla SIPROTEC 5: **{info.get('Plantilla', '')}**" +
+        (f"; referencia de comparación: {info.get('Referencia')}" if info.get("Referencia") else "") + ".",
+        f"Ajustes escritos: **{len(aplic)}** (" + ", ".join(f"{FUENTES.get(k, k)}: {v}" for k, v in
+                                                       sorted(por_fuente.items(), key=lambda x: -x[1])) + ").",
+        f"Rutas de entradas, salidas y LED escritas: **{len(rutas)}**.",
+        (f"Verificación: **{ar.get('OK frente al .dex (recalculado)', 0)}/{ar.get('Reglas auditadas', 0)}** ajustes "
+         f"coinciden con el valor recalculado desde el .dex; **{distintos}** distintos." if ar else
+         "Verificación: sin auditoría."),
+        *([f"Comparación con la referencia: **{'APROBADA' if ac.aprobada else 'NO APROBADA'}** "
+           f"({ac.ajustes_iguales}/{ac.ajustes_comparados} ajustes comunes iguales; las diferencias están "
+           f"clasificadas en «Comparación con la configuración de referencia»)."] if ac is not None else []),
+        f"Hallazgos críticos o altos para revisar: **{len(criticos)}**; acciones estructurales en DIGSI 5: "
+        f"**{len(estructurales)}**; parámetros del .dex sin decisión: **{sin_motivo}**.",
+    ])
+    lista = distintos == 0 and sin_motivo == 0
+    s.p("**Conclusión:** " + (
+        "los ajustes del .dex quedaron migrados y verificados. La configuración se puede importar en DIGSI 5; antes de "
+        "la puesta en servicio hay que completar las «Acciones manuales en DIGSI 5» y resolver los «Hallazgos para revisar»."
+        if lista else
+        "la migración tiene ajustes distintos del .dex o parámetros sin decisión: revisar «Ajustes migrados por función» y "
+        "«Parámetros DIGSI 4 no migrados» antes de importar."))
+
+    # ------------------------------------------------------------------ 2. Fuentes
+    s = rep.add("Fuentes de información")
+    filas = [["Configuración DIGSI 4", "CSV de ajustes y matriz" + (" + .dex" if info.get("Firmware") else ""),
+              "Fuente principal de ajustes y rutas"],
+             ["Plantilla DIGSI 5", info.get("Plantilla", ""), "Estructura del equipo SIPROTEC 5 (funciones, E/S)"]]
+    if info.get("Referencia"):
+        filas.append(["Referencia", info["Referencia"], "Solo para comparar; no se copian valores de ella"])
+    if planos:
+        filas.append(["Planos", ", ".join(planos), "TC, TP, entradas/salidas cableadas, datos del motor"])
+    if documentos:
+        filas.append(["Documentos", ", ".join(documentos), "Criterios de ingeniería usados para definir reglas"])
+    if info.get("Convenciones") == "sí":
+        filas.append(["Convenciones", "convenciones/EESS_7SK82_motor*.csv",
+                      "Decisiones que no salen del .dex (estándar de EESS); cada una queda marcada"])
+    s.table(["Fuente", "Archivo", "Uso"], filas)
+    if gemini_stats:
+        ok = [g for g in gemini_stats if g["ok"]]
+        s.p(f"Lectura de planos con IA: {len(gemini_stats)} requests, {len(ok)} correctas; modelos: "
+            f"{', '.join(sorted({g['modelo'] for g in ok})) or 'ninguno'}. El resultado está en ingenieria_planos.json.")
+
+    # ------------------------------------------------------------------ 3. Datos del sistema
+    filas = _ing_rows(ing)
+    if filas:
+        s = rep.add("Datos del sistema (planos)")
+        s.table(["Elemento", "Datos", "Fuente en planos"], filas)
+        for k, titulo in (("entradas_binarias", "Entradas binarias cableadas"), ("salidas_binarias", "Salidas binarias cableadas")):
+            if ing.get(k):
+                s.h3(titulo)
+                s.table(["N°", "Señal", "Fuente"], [[str(x.get("numero", "")), x.get("senal", ""), x.get("fuente", "")]
+                                                     for x in ing[k]])
+
+    # ------------------------------------------------------------------ 4. Ajustes migrados
+    s = rep.add("Ajustes migrados por función")
+    s.p("Cada fila indica la dirección de origen en DIGSI 4, la regla de conversión y el valor escrito. "
+        "*Control* compara lo escrito con el valor recalculado desde el .dex.")
+    grupos: dict[str, list] = defaultdict(list)
+    for p in aplic:
+        grupos[(p.detalle or p.destino.split(">")[0]).split(" · ")[0].strip()].append(p)
+    for fn in sorted(grupos):
+        s.h3(fn)
+        rows = []
+        for p in grupos[fn]:
+            blk, ajuste = _partes(p.destino)
+            orig = _origen(p.origen)
+            nombre = nombres_s4.get(p.origen.lstrip("0").rstrip("A"), "") if p.fuente == "dex" else FUENTES.get(p.fuente, p.fuente)
+            aviso = p.detalle.split(" · ", 1)[1] if " · " in p.detalle else ""
+            ctl = control.get((p.origen, p.destino), ("", ""))[0]
+            rows.append([f"{orig} {nombre}".strip(), p.valor_origen, f"{blk} > {ajuste}" if blk else ajuste, p.valor,
+                         _regla(_clave_regla(p)), ctl or "—", "; ".join(x for x in (p.nota, aviso) if x)])
+        s.table(["Origen S4", "Valor S4", "Ajuste S5", "Valor escrito", "Regla", "Control", "Nota"], rows)
+
+    # ------------------------------------------------------------------ 5. Adaptaciones
+    s = rep.add("Ajustes adaptados a SIPROTEC 5")
+    s.p("Valores que no se copian tal cual: cambios de unidad, ∞, límites de rango y equivalencias de opciones.")
+    adapt = [p for p in aplic if _clave_regla(p).split("(")[0] not in ("directo", "", "exacto", "onoff")
+             or "ajustado" in control.get((p.origen, p.destino), ("", ""))[0]]
+    s.table(["Origen S4", "Valor S4", "Ajuste S5", "Valor escrito", "Conversión"],
+            [[_origen(p.origen), p.valor_origen, _destino_legible(p), p.valor,
+              control.get((p.origen, p.destino), ("", ""))[0] if "ajustado" in
+              control.get((p.origen, p.destino), ("", ""))[0] else _regla(_clave_regla(p))] for p in adapt])
+    conv = [p for p in aplic if p.fuente == "convención"]
+    if conv:
+        s.h3("Convenciones aplicadas (no provienen del .dex)")
+        s.table(["Ajuste S5", "Valor", "Motivo"], [[p.destino, p.valor, p.nota] for p in conv])
+
+    # ------------------------------------------------------------------ 6. No migrados
+    s = rep.add("Parámetros DIGSI 4 no migrados")
+    if no_aplic:
+        s.h3("Reglas que no se pudieron aplicar")
+        s.table(["Origen", "Valor", "Destino", "Motivo"], [[p.origen, p.valor_origen, p.destino, p.detalle] for p in no_aplic])
+    sin = au.hojas.get("Parámetros S4 no migrados") if au is not None else None
+    if sin is not None and not sin.empty:
+        rev = sin[sin["motivo"].astype(str).str.startswith("REVISAR")]
+        s.p(f"{len(sin)} parámetros del .dex no tienen equivalente o no aplican en SIPROTEC 5; "
+            f"{len(rev)} quedan sin decisión.")
+        s.table(["Dirección", "Parámetro", "Valor S4", "Motivo"],
+                [[str(r["dirección"]), str(r["parámetro"]), str(r["valor S4"]), str(r["motivo"])] for _, r in sin.iterrows()])
+
+    # ------------------------------------------------------------------ 7. Rutas
+    s = rep.add("Enrutamiento de entradas, salidas y LED")
+    s.table(["Señal SIPROTEC 5", "Destino", "Fuente", "Justificación"],
+            [[p.origen, p.destino, FUENTES.get(p.fuente, p.fuente), p.nota] for p in rutas])
+    err_r = [p for p in res.rutas if p.estado != "aplicado"]
+    if err_r:
+        s.h3("Rutas no aplicadas")
+        s.table(["Señal", "Destino", "Motivo"], [[p.origen, p.destino, p.detalle] for p in err_r])
+
+    # ------------------------------------------------------------------ 8. Referencia
+    if ac is not None:
+        s = rep.add("Comparación con la configuración de referencia")
+        res_ac = ac.resumen()
+        s.ul([f"{k}: **{v}**" for k, v in res_ac.items()])
+        s.p("*calculado por DIGSI*: valores derivados de solo lectura que DIGSI recalcula al importar. "
+            "*estructural*: la función o etapa existe en un archivo y no en el otro (acción manual en DIGSI 5). "
+            "*justificada*: diferencia aceptada con su motivo.")
+        just = [i for i in ac.items if i.clase == "justificada"]
+        if just:
+            s.h3("Diferencias justificadas")
+            s.table(["Elemento", "Generado", "Referencia", "Motivo"],
+                    [[i.elemento, i.generado, i.referencia, i.detalle] for i in just])
+        noexp = ac.no_explicadas
+        if noexp:
+            s.h3("Diferencias sin explicar")
+            s.table(["Elemento", "Generado", "Referencia"], [[i.elemento, i.generado, i.referencia] for i in noexp])
+        h2 = au.hojas.get("Cambios referencia (cobertura)") if au is not None else None
+        if h2 is not None and not h2.empty:
+            nc = h2[~h2["estado"].astype(str).str.startswith("cubierto")]
+            if not nc.empty:
+                s.h3("Cambios de la referencia que la migración no reproduce")
+                s.table(list(map(str, h2.columns)), [[str(x) for x in r] for _, r in nc.iterrows()])
+
+    # ------------------------------------------------------------------ 9. Acciones y pendientes
+    s = rep.add("Acciones manuales en DIGSI 5")
+    if estructurales:
+        s.table(["Elemento", "Generado", "Referencia", "Acción"],
+                [[i.elemento, i.generado, i.referencia, i.detalle] for i in estructurales])
+    else:
+        s.p("Sin acciones estructurales detectadas.")
+    s = rep.add("Hallazgos para revisar")
+    if hallazgos:
+        s.table(["Severidad", "Tema", "Hallazgo", "Recomendación"], [[h[0], h[1], h[2], h[4]] for h in hallazgos])
+        s.p("El procedimiento de cada punto, las mejoras y las normas aplicables están en *pendientes_y_mejoras*.")
+    else:
+        s.p("Sin hallazgos.")
+
+    s = rep.add("Verificación antes de la puesta en servicio")
+    s.ul(["Importar el .teax en DIGSI 5 y ejecutar *Check consistency*; no deben quedar errores ni advertencias de rutas.",
+          "Completar las acciones manuales y la lógica CFC indicadas.",
+          "Confirmar en terreno los datos marcados en los hallazgos (cableado de TP/TC, entradas sin uso).",
+          "Prueba con inyección secundaria de todas las funciones activas y de la matriz BI/BO/LED contra los planos."])
+    return rep
