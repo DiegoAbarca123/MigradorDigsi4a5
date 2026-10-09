@@ -42,6 +42,9 @@ class Resultado:
     pendientes: list[str] = field(default_factory=list)
     escritos: set[str] = field(default_factory=set)  # visibleUniqueId de los ajustes escritos
     modo_valores: str = "secundario"  # cómo guarda la plantilla los ajustes (los del CSV S4 son secundarios)
+    funciones_agregadas: list = field(default_factory=list)  # funciones.FuncionAgregada (experimental)
+    fuera_s4: list[tuple[str, str, str]] = field(default_factory=list)  # (función, etapa, Mode antes) apagadas
+    errores_funciones: list[str] = field(default_factory=list)
     evidencia_modo: str = ""
 
 
@@ -185,7 +188,7 @@ class Evaluador:
 def aplicar_regla(regla: str, v: str) -> str | None:
     if regla in ("directo", "exacto") or regla.startswith("limitar"):
         return v
-    if regla == "deshabilitada":  # función no disponible en el S4
+    if regla in ("deshabilitada", "fuera_s4"):  # función no disponible en el S4 / etapa que el S4 no tiene
         return "Off"
     if regla == "inf_si":  # T = ∞ en S4 = solo aviso -> 'Operate & flt.rec. blocked'
         return "yes" if v == "∞" else "no"
@@ -322,6 +325,33 @@ def migrar(s4: S4Csv, planos: dict, plantilla: bytes, mapping: Path = MAPPING,
                              f"función no disponible en S4 ({a}); la plantilla la trae: queda desactivada")
                     p.clave = (rx, b, "Mode", "1", "deshabilitada")
                     res.pasos.append(p)
+
+    # Lo que manda es el .dex + CSV: etapas de protección de la plantilla que la migración no tocó (ningún ajuste
+    # de la etapa vino del S4) quedan en Off. Solo funciones que disparan al interruptor; registros, mediciones y
+    # supervisiones se mantienen. Si se escribió algún ajuste de la etapa, no se apaga (el S4 la tiene).
+    con_disparo = doc.funciones_con_disparo()
+    tipos = [f.type for f in doc.functions]
+    for f in doc.functions:
+        if f.el.attrib.get("id") not in con_disparo:
+            continue
+        bloques: dict[str, list] = {}
+        for b, n, el in f.settings:
+            bloques.setdefault(b, []).append((n, el))
+        for b, items in bloques.items():
+            modo = next((el for n, el in items if n == "Mode" and el.attrib.get("isVisible") != "false"), None)
+            if modo is None or any(el.attrib.get("visibleUniqueId") in doc.escritos for _, el in items):
+                continue
+            antes = doc.current(modo)
+            where = f"{f.fg} > {f.name}"
+            out = doc.set_element(modo, where, "Off")
+            p = Paso("dex", "no está en el S4", antes, f"{f.type} > {b} > Mode", out.valor_nuevo or "Off",
+                     "aplicado" if out.ok else "error", where,
+                     f"Etapa de la plantilla sin equivalente en el S4 (estaba en '{antes}'): queda desactivada. "
+                     "Borrarla en DIGSI 5 si no se usa.")
+            if tipos.count(f.type) == 1:  # auditable solo si el tipo de función es único en la plantilla
+                p.clave = (f"^{re.escape(f.type)}$", b, "Mode", "1", "fuera_s4")
+            res.pasos.append(p)
+            res.fuera_s4.append((where, b, antes))
 
     if rutas:
         sig = doc.signals()

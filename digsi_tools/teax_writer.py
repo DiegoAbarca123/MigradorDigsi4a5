@@ -36,6 +36,17 @@ class Result:
     valor_nuevo: str = ""
 
 
+def _mas_cercano(rel_sec: float, rel_pri: float, objetivo: float) -> str | None:
+    """'secundario' o 'primario' según qué relación (máximo del rango / nominal) queda más cerca del objetivo, con
+    margen ×2: tolera rangos desactualizados (la plantilla conserva los del TC/TP anterior hasta que DIGSI 5 los
+    recalcula al importar un TC/TP migrado)."""
+    import math
+    d_sec, d_pri = abs(math.log(rel_sec / objetivo)), abs(math.log(rel_pri / objetivo))
+    if min(d_sec, d_pri) > math.log(2):
+        return None
+    return "secundario" if d_sec < d_pri else "primario"
+
+
 class TeaxDoc:
     def __init__(self, data: bytes):
         for _, (prefix, uri) in ET.iterparse(io.BytesIO(data), events=("start-ns",)):
@@ -126,10 +137,9 @@ class TeaxDoc:
             i_pri = float(self.current(pri))
             i_sec = 5.0 if "5" in self.current(sec) else 1.0
             ev = f"máximo del umbral 50/51 = {vmax:g} A con TC {i_pri:g}/{i_sec:g} A"
-            if abs(vmax / i_sec - 40) <= 5:
-                votos.append(("secundario", ev))
-            elif abs(vmax / i_pri - 40) <= 5:
-                votos.append(("primario", ev))
+            m = _mas_cercano(vmax / i_sec, vmax / i_pri, 40)
+            if m:
+                votos.append((m, ev))
         except (TypeError, KeyError, ValueError):
             pass
         # 2) Tensión: máximo del umbral de 27/59 ≈ 1,75-2 × tensión nominal del TP (secundaria o primaria).
@@ -144,10 +154,9 @@ class TeaxDoc:
                     continue
                 vmax = float(self._meta(vth)["maxValue"])
                 ev = f"máximo del umbral de {f.name} = {vmax:g} V con TP {u_pri:g}/{u_sec:g} V"
-                if 1.2 <= vmax / u_sec <= 3:
-                    votos.append(("secundario", ev))
-                elif 1.2 <= vmax / u_pri <= 3:
-                    votos.append(("primario", ev))
+                m = _mas_cercano(vmax / u_sec, vmax / u_pri, 2)
+                if m:
+                    votos.append((m, ev))
                 break
         except (TypeError, KeyError, ValueError):
             pass
@@ -172,6 +181,16 @@ class TeaxDoc:
         s, where = self.find_setting(fn_regex, block, name, n)
         if s is None:
             return Result(False, where)
+        return self.set_element(s, where, value, round_step, clamp)
+
+    def funciones_con_disparo(self) -> set[str]:
+        """id de las funciones conectadas a la lógica de disparo del interruptor (InteractionMatrix)."""
+        return {e.attrib["fnRef"] for e in self.root.iter()
+                if strip_ns(e.tag) == "InteractionFunctionRef" and e.attrib.get("fnRef")}
+
+    def set_element(self, s: ET.Element, where: str, value: str, round_step: bool = True,
+                    clamp: bool = False) -> Result:
+        """Escribe un ajuste ya localizado (mismas reglas que set_setting)."""
         meta = self._meta(s)
         before = self.current(s)
         enum = meta.get("enumName")

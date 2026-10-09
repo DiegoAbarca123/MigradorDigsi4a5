@@ -350,3 +350,22 @@ def test_migracion_espanol_724_sobre_plantilla_secundaria():
     assert v("TOLP", "49 Th.overl. 1", "Mode").lower() == "on"
     assert all(v("dir_sens_GFP", b, "Mode") == "Off" for b in ("3I0> 1", "V0> 1"))   # 0131 = Disabled
     assert any(p.estado == "no aplica" for p in res.pasos)
+
+
+@pytest.mark.skipif(not (os.path.isfile(os.path.join(DIR_724, "DigsiExp.csv"))
+                         and os.path.isfile("C:/Users/diego/Downloads/Siprotec_724-PP-033-M/Siprotec_724-PP-033-M.teax")),
+                    reason="Sin archivos de 724-PP-033-M")
+def test_protecciones_fuera_del_s4_quedan_off():
+    """Lo que manda es el .dex + CSV: la 50N monofásica del VI 1ph que trae la ingeniería existente (activa) no
+    está en el S4 (la 50N 1f del S4 se migra a 50N/51N OC-gnd del motor) y queda en Off; lo migrado no se toca."""
+    from digsi_tools import digsi4_csv, migracion_dex
+    from digsi_tools.teax_writer import TeaxDoc
+    s4 = digsi4_csv.load_csv_bytes(open(os.path.join(DIR_724, "DigsiExp.csv"), "rb").read())
+    tpl = open("C:/Users/diego/Downloads/Siprotec_724-PP-033-M/Siprotec_724-PP-033-M.teax", "rb").read()
+    res = migracion_dex.migrar(s4, {}, tpl, convenciones=None, rutas=None)
+    assert ("VI 1ph 1 > 50N/51N OC-1ph-A1", "Definite-T 1", "On") in res.fuera_s4
+    g = TeaxDoc(res.teax)
+    v = lambda fn, b, n: g.current(g.find_setting(fn, b, n)[0])
+    assert v("^FNType_1ph_overcurrent$", "Definite-T 1", "Mode") == "Off"
+    assert v("Gnd_overcurrent", "Definite-T 1", "Mode").lower() == "on"          # 2701 = ON en el S4
+    assert v("3ph_overcurrent", "Definite-T 1", "Mode").lower() == "on"

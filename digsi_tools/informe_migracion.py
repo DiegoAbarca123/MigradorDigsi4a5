@@ -145,6 +145,29 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
         s.p(f"Lectura de planos con IA: {len(gemini_stats)} requests, {len(ok)} correctas; modelos: "
             f"{', '.join(sorted({g['modelo'] for g in ok})) or 'ninguno'}. El resultado está en ingenieria_planos.json.")
 
+    # ------------------------------------------------------------------ funciones copiadas (experimental)
+    if getattr(res, "funciones_agregadas", None) or getattr(res, "errores_funciones", None):
+        s = rep.add("Funciones agregadas desde otros .teax (EXPERIMENTAL)")
+        s.p("La plantilla no tenía estas funciones. Se copiaron de otro .teax real con sus interacciones (disparo), "
+            "menú del display y bloque LLN0, con identificadores nuevos. **Antes de usar el archivo:** importarlo en "
+            "DIGSI 5, ejecutar *Check consistency* y verificar que cada función aparezca y que su *Operate* esté "
+            "conectado a la lógica de disparo del interruptor.")
+        for fa in res.funciones_agregadas:
+            s.h3(f"{fa.nombre} (desde {fa.origen})")
+            s.ul([f"Copiado: {c}" for c in fa.copiado] + [f"**Revisar:** {w}" for w in fa.avisos])
+        if res.errores_funciones:
+            s.h3("No agregadas")
+            s.ul(res.errores_funciones)
+
+    # ------------------------------------------------------------------ etapas de la plantilla fuera del S4
+    if getattr(res, "fuera_s4", None):
+        s = rep.add("Protecciones de la plantilla que no están en el S4")
+        s.p("Lo que manda es la configuración del equipo en servicio (.dex + CSV). Estas etapas de protección venían "
+            "en la plantilla pero no tienen equivalente en el S4 (la migración no escribió ningún ajuste de ellas): "
+            "quedan en **Off**. Si no se van a usar, borrarlas en DIGSI 5.")
+        s.table(["Función", "Etapa", "Mode en la plantilla", "Mode migrado"],
+                [[fn, b, antes, "Off"] for fn, b, antes in res.fuera_s4])
+
     # ------------------------------------------------------------------ 3. Datos del sistema
     filas = _ing_rows(ing)
     if filas:

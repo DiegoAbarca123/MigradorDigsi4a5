@@ -34,6 +34,10 @@ def main(argv=None) -> int:
     m.add_argument("--modo-planos", default="fusionado", choices=["fusionado", "dos_pasos"])
     m.add_argument("--sin-convenciones", action="store_true")
     m.add_argument("--docs", nargs="*", default=[], help="documentos de referencia (p. ej. informe de homologación)")
+    m.add_argument("--fuentes-funciones", nargs="*", default=[],
+                   help="EXPERIMENTAL: .teax de donde copiar funciones que la plantilla no tiene")
+    m.add_argument("--funciones", nargs="*", default=[],
+                   help="tipos de función a copiar (applicationLibItemName, p. ej. FNType_Overvoltage_3ph)")
     c = sub.add_parser("comparar", help="comparar dos archivos DIGSI 5")
     c.add_argument("a")
     c.add_argument("b")
@@ -58,11 +62,17 @@ def main(argv=None) -> int:
     from .migracion_dex import ModoValoresDesconocido
     try:
         r = flujos.ejecutar_migracion(csv, _f(args.plantilla), ing, _f(args.dex), _f(args.referencia), planos,
-                                      ext, stats, not args.sin_convenciones, documentos=[_f(d) for d in args.docs])
+                                      ext, stats, not args.sin_convenciones, documentos=[_f(d) for d in args.docs],
+                                      fuentes_funciones=[_f(x) for x in args.fuentes_funciones],
+                                      funciones_agregar=args.funciones)
     except ModoValoresDesconocido as exc:
         print(f"ERROR: {exc}")
         return 2
     print(f"Migración guardada en: {r.carpeta}")
+    for fa in r.res.funciones_agregadas:
+        print(f"  [EXPERIMENTAL] agregada {fa.nombre} desde {fa.origen}")
+    for e in r.res.errores_funciones:
+        print(f"  [EXPERIMENTAL] no agregada: {e}")
     if r.ac is not None:
         print(f"Aceptación: {'APROBADA' if r.ac.aprobada else 'NO APROBADA'} "
               f"({r.ac.ajustes_iguales}/{r.ac.ajustes_comparados} ajustes iguales)")

@@ -40,12 +40,20 @@ def ejecutar_migracion(csv: Archivo, plantilla: Archivo, ing: dict, dex: Archivo
                        referencia: Archivo | None = None, planos: list[Archivo] | None = None,
                        extracciones: list[dict] | None = None, gemini_stats: list[dict] | None = None,
                        usar_convenciones: bool = True, estado_planos: str = "",
-                       documentos: list[Archivo] | None = None) -> Migracion:
+                       documentos: list[Archivo] | None = None,
+                       fuentes_funciones: list[Archivo] | None = None,
+                       funciones_agregar: list[str] | None = None) -> Migracion:
     s4 = digsi4_csv.load_csv_bytes(csv[1])
     dx = digsi4_csv.parse_dex(dex[1]) if dex else None
     conv = migracion_dex.CONV if usar_convenciones else None
     rutas = migracion_dex.CONV_RUTAS if usar_convenciones else None
-    res = migracion_dex.migrar(s4, ing, plantilla[1], convenciones=conv, rutas=rutas)
+    agregadas, errores_fn = [], []
+    tpl_bytes = plantilla[1]
+    if fuentes_funciones and funciones_agregar:  # EXPERIMENTAL: funciones copiadas de otros .teax
+        from . import funciones
+        tpl_bytes, agregadas, errores_fn = funciones.agregar_funciones(tpl_bytes, fuentes_funciones, funciones_agregar)
+    res = migracion_dex.migrar(s4, ing, tpl_bytes, convenciones=conv, rutas=rutas)
+    res.funciones_agregadas, res.errores_funciones = agregadas, errores_fn
     equipo = s4.device or Path(csv[0]).stem
     gen = teax_model.build(load_bytes(f"{equipo}_migrado.teax", res.teax))
     ac = rep_comp = None
@@ -74,6 +82,8 @@ def ejecutar_migracion(csv: Archivo, plantilla: Archivo, ing: dict, dex: Archivo
         entradas[f"planos/{n}"] = b
     for n, b in documentos or []:  # p. ej. informe de homologación de la referencia
         entradas[f"documentos/{n}"] = b
+    for n, b in fuentes_funciones or []:
+        entradas[f"fuentes_funciones/{n}"] = b
     reglas = [migracion_dex.MAPPING, migracion_dex.MAPPING.with_name(migracion_dex.MAPPING.stem + "_descartes.csv")]
     if usar_convenciones:
         reglas += [migracion_dex.CONV, migracion_dex.CONV_RUTAS,
