@@ -121,7 +121,9 @@ def ui_dex() -> None:
     f_csv = c1.file_uploader("Exportación DIGSI 4 (.csv) — obligatoria: ajustes y matriz", type=["csv", "txt"], key="d_csv")
     f_dex = c1.file_uploader(".dex del equipo (opcional: MLFB, firmware, IEC 61850)", type=["dex"], key="d_dex")
     f_tpl = c2.file_uploader("Plantilla SIPROTEC 5 (.teax)", type=["teax", "xml"], key="d_tpl")
-    f_ref = c2.file_uploader("Referencia para aceptación (.teax, opcional)", type=["teax", "xml"], key="d_ref")
+    f_ref = c2.file_uploader("Referencia terminada: estructura y comparación (.teax, opcional)", type=["teax", "xml"], key="d_ref")
+    st.caption("Con una referencia, se incorporan automáticamente las funciones ausentes que necesitan los "
+               "ajustes de origen. Las etapas o variantes que aún no pueden incorporarse se detallan en el informe.")
     f_pl = st.file_uploader("Planos (PDF)", type=["pdf"], accept_multiple_files=True, key="d_pl")
     f_js = st.file_uploader("…o ingeniería ya revisada (.json)", type=["json"], key="d_js")
     f_docs = st.file_uploader("Documentos de referencia (opcional: informe de homologación, etc.)",
@@ -135,7 +137,9 @@ def ui_dex() -> None:
         (st.warning if modo == "desconocido" else st.caption)(f"{msg} ({evid})")
     with st.expander("Opciones"):
         objetivo = st.text_input("Partida / equipo objetivo en los planos", value="")
-        usar_conv = st.checkbox("Aplicar convenciones de ingeniería (convenciones/EESS_7SK82_motor*.csv)", value=True)
+        usar_conv = st.checkbox("Aplicar convenciones EESS (solo para ese caso de ingeniería)", value=False)
+        st.caption("Por defecto se conservan los valores de DIGSI 4. Las diferencias con los planos se registran "
+                   "en el informe. Activar convenciones EESS puede sustituir valores de origen.")
 
     # Paso 1: ingeniería de planos (Gemini o JSON) -> revisable
     if st.button("1 · Leer planos", disabled=not (f_pl or f_js)):
@@ -183,7 +187,7 @@ def ui_dex() -> None:
                 st.session_state["mig_dex"] = flujos.ejecutar_migracion(
                     f(f_csv), f(f_tpl), ing, f(f_dex), f(f_ref), [f(x) for x in (f_pl or [])], ext, stats, usar_conv,
                     documentos=[f(x) for x in (f_docs or [])])
-            except migracion_dex.ModoValoresDesconocido as exc:
+            except (migracion_dex.ModoValoresDesconocido, migracion_dex.EntradaNoCompatible) as exc:
                 st.session_state.pop("mig_dex", None)
                 st.error(str(exc))
                 return
@@ -192,6 +196,11 @@ def ui_dex() -> None:
         r = st.session_state["mig_dex"]
         res, ac = r.res, r.ac
         mostrar_carpeta(r.carpeta)
+        if res.funciones_agregadas:
+            st.info("Funciones incorporadas desde la referencia: "
+                    + ", ".join(a.nombre for a in res.funciones_agregadas))
+        for error in res.errores_funciones:
+            st.error("No se pudo completar la estructura: " + error)
         aplic = sum(p.estado == "aplicado" for p in res.pasos)
         m = st.columns(4)
         m[0].metric("Ajustes escritos", aplic)
@@ -200,6 +209,9 @@ def ui_dex() -> None:
         if ac is not None:
             m[3].metric("Aceptación", "APROBADA" if ac.aprobada else "NO APROBADA",
                         f"{ac.ajustes_iguales}/{ac.ajustes_comparados} ajustes iguales")
+            for item in ac.items:
+                if item.clase == "no comparable":
+                    st.warning(item.detalle)
         d0, d1, d2, d3 = st.columns(4)
         d0.download_button("⬇ Informe de migración (Word)", report_render.to_docx(r.rep_mig),
                            f"informe_migracion_{r.equipo}.docx", type="primary")

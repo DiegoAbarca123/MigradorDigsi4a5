@@ -5,3 +5,4 @@ salidas/
 cache/
 trabajos/
 .pytest_cache/
+tmp/

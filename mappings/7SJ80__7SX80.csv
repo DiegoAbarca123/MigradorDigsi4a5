@@ -1,0 +1,65 @@
+origen;regla;s5_funcion;s5_bloque;s5_ajuste;n;notas
+0103;grupo_unico;AppType_SP11#aplicacion;General;Activat. of settings group;1;
+0104;enum(Enabled=on|Disabled=off);RECORDER_DEF;General;Mode;1;
+0204;directo;^FNType_MUCurrent_3ph$;CT 3-phase;Rated primary current;1;
+0205;enum(5=5A|1=1A);^FNType_MUCurrent_3ph$;CT 3-phase;Rated secondary current;1;
+0201;enum(towards Line=yes|towards Busbar=no);^FNType_MUCurrent_3ph$;CT 3-phase;Neutr.point in dir.of ref.obj;1;
+0202;kv_a_v;^FNType_MUVoltage_3ph$;VT 3-phase;Rated primary voltage;1;
+0203;directo;^FNType_MUVoltage_3ph$;VT 3-phase;Rated secondary voltage;1;
+0213;enum(U12, U23=2 ph-to-ph voltages|U1E, U2E, U3E=3 ph-to-gnd voltages);^FNType_MUVoltage_3ph$;VT 3-phase;VT connection;1;Comprobar conexiones físicas en DIGSI 5
+0209;enum(L1 L2 L3=ABC|L1 L3 L2=ACB);FGType_PowerSystem#grupo;General;Phase sequence;1;
+0210;directo;FGType_Breaker_3pol#grupo;Circuit break.;Output time;1;
+0212;directo;FGType_Breaker_3pol#grupo;General;Current thresh. CB open;1;
+estado:0112&1201&1204;habilitar_finito;^FNType_3ph_overcurrent_3pol$;Definite-T 1;Mode;1;
+1204;umbral_etapa;^FNType_3ph_overcurrent_3pol$;Definite-T 1;Threshold;1;
+1205;directo;^FNType_3ph_overcurrent_3pol$;Definite-T 1;Operate delay;1;
+1221;enum(Fundamental component=Fundcomp|True RMS=TrueRMS);^FNType_3ph_overcurrent_3pol$;Definite-T 1;Method of measurement;1;
+estado:0112&1201&1207;habilitar_inversa_iec;^FNType_3ph_overcurrent_3pol$;Inverse-T 1;Mode;1;
+1207;umbral_etapa;^FNType_3ph_overcurrent_3pol$;Inverse-T 1;Threshold;1;
+1208;directo;^FNType_3ph_overcurrent_3pol$;Inverse-T 1;Time dial;1;
+estado:0112&1211;curva_iec;^FNType_3ph_overcurrent_3pol$;Inverse-T 1;Type of character. curve;1;
+1210;enum(Instantaneous=None);^FNType_3ph_overcurrent_3pol$;Inverse-T 1;Reset;1;
+1222;enum(Fundamental component=Fundcomp|True RMS=TrueRMS);^FNType_3ph_overcurrent_3pol$;Inverse-T 1;Method of measurement;1;
+1304;solo_inactivo;^FNType_Gnd_overcurrent_Bas$;Definite-T 1;Mode;1;Solo se admite infinito. No se infiere conexión IE medida
+1305;directo;^FNType_Gnd_overcurrent_Bas$;Definite-T 1;Operate delay;1;Tiempo latente
+1321;enum(Fundamental component=Fundcomp|True RMS=TrueRMS);^FNType_Gnd_overcurrent_Bas$;Definite-T 1;Method of measurement;1;
+1302;solo_inactivo;^FNType_Gnd_overcurrent_Bas$;Definite-T 2;Mode;1;Solo se admite infinito. No se infiere conexión IE medida
+0113;enum(Definite Time only=Off);^FNType_Gnd_overcurrent_Bas$;Inverse-T 1;Mode;1;La configuración S4 solo de tiempo definido excluye etapa inversa de tierra
+1303;directo;^FNType_Gnd_overcurrent_Bas$;Definite-T 2;Operate delay;1;Tiempo latente
+1320;enum(Fundamental component=Fundcomp|True RMS=TrueRMS);^FNType_Gnd_overcurrent_Bas$;Definite-T 2;Method of measurement;1;
+0401;enum(Save with TRIP=Store with trip|Save with Pickup=Store without release);RECORDER_DEF;Control;Storage;1;La opción con arranque requiere además inicio por pickup
+0401;enum(Save with Pickup=Start with pickup);RECORDER_DEF;Control;Fault recording;1;Solo para la opción Save with Pickup
+0403;directo;RECORDER_DEF;Control;Maximum record time;1;
+0404;directo;RECORDER_DEF;Control;Pre-trigger time;1;
+0405;directo;RECORDER_DEF;Control;Post-trigger time;1;
+0406;directo;RECORDER_DEF;Control;Manual record time;1;
+4201;solo_off;^FNType_TOLP_3ph_Adv$;49 Th.overl. 1;Mode;1;No activar hasta comprobar réplica térmica y dependencias
+4202;directo;^FNType_TOLP_3ph_Adv$;49 Th.overl. 1;K-factor;1;Ajuste latente
+4203;min_a_s;^FNType_TOLP_3ph_Adv$;49 Th.overl. 1;Thermal time constant;1;Minutos a segundos
+4204;pct_a_pu;^FNType_TOLP_3ph_Adv$;49 Th.overl. 1;Threshold thermal warn.;1;
+4204;pct_a_pu;^FNType_TOLP_3ph_Adv$;49 Th.overl. 1;Dropout threshold operate;1;S4 usa la alarma térmica también como umbral de reposición de disparo
+4205;directo;^FNType_TOLP_3ph_Adv$;49 Th.overl. 1;Threshold current warning;1;
+=4207*4203*60;directo;^FNType_TOLP_3ph_Adv$;49 Th.overl. 1;Cooling time constant;1;Factor de enfriamiento por constante térmica en segundos
+0212;directo;^FNType_TOLP_3ph_Adv$;49 Th.overl. 1;Imin cooling;1;Umbral de detección de parada del origen, verificar su aplicación al objeto
+4208;directo;^FNType_TOLP_3ph_Adv$;49 Th.overl. 1;Emerg. start T overtravel;1;Retención tras señal de arranque de emergencia
+0235;enum(YES=yes|NO=no);^FNType_TOLP_3ph_Adv$;49 Th.overl. 1;Storage of thermal replica;1;Comprobar duración de conservación después de pérdida de alimentación
+8101;onoff;^FNType_MUCurrent_3ph$;Supv. balan. I;Mode;1;
+8101;onoff;^FNType_MUVoltage_3ph$;Supv. balan. V;Mode;1;
+8104;directo;^FNType_MUCurrent_3ph$;Supv. balan. I;Release threshold;1;
+8105;directo;^FNType_MUCurrent_3ph$;Supv. balan. I;Threshold min/max;1;
+8111;directo;^FNType_MUCurrent_3ph$;Supv. balan. I;Delay failure indication;1;
+8102;directo;^FNType_MUVoltage_3ph$;Supv. balan. V;Release threshold;1;
+8103;directo;^FNType_MUVoltage_3ph$;Supv. balan. V;Threshold min/max;1;
+8110;directo;^FNType_MUVoltage_3ph$;Supv. balan. V;Delay failure indication;1;
+8301;demanda_periodo;AppType_SP11#aplicacion;General;Average calc. interval;1;Solo un subperiodo
+8301;demanda_actualizacion;AppType_SP11#aplicacion;General;Average update interval;1;Solo un subperiodo
+0610;enum(Display Targets on every Pickup=Start with pickup);AppType_SP11#aplicacion;General;Fault-display;1;
+0669;enum(OFF=false);AppType_SP11#aplicacion;Time managem.;Switch daylight sav. time;1;ON requiere además traducir fechas de cambio
+0670;directo;AppType_SP11#aplicacion;Time managem.;Time zone offset to UTC;1;Minutos respecto de UTC
+0671;directo;AppType_SP11#aplicacion;Time managem.;Offset daylight sav. time;1;Minutos de horario de verano
+8302;enum(On the Hour=hh:00|15 Min. after Hour=hh:15|30 Min. after Hour=hh:30|15 Min. before Hour=hh:45);AppType_SP11#aplicacion;General;Average synchroniz. time;1;
+8311;enum(YES=yes|NO=no);AppType_SP11#aplicacion;General;Min/Max cyclic reset;1;
+8312;directo;AppType_SP11#aplicacion;General;Min/Max reset minute;1;
+8313;directo;AppType_SP11#aplicacion;General;Min/Max reset each;1;
+8314;directo;AppType_SP11#aplicacion;General;Min/Max days until start;1;
+0280;enum(NO=Off);^FNType_MUCurrent_3ph$;Supv. sum I;Mode;1;YES requiere comprobar conexiones y umbrales de vigilancia

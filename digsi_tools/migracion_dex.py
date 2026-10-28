@@ -16,6 +16,12 @@ from .teax_writer import TeaxDoc
 
 ROOT = Path(__file__).resolve().parent.parent
 MAPPING = ROOT / "mappings" / "7SJ62_motor__7SK82.csv"
+PERFILES = {
+    "7SJ62": ("7SK82", MAPPING),
+    "7SJ64": ("7SJ85", ROOT / "mappings" / "7SJ64__7SJ85.csv"),
+    "7SJ80": ("7SX80", ROOT / "mappings" / "7SJ80__7SX80.csv"),
+    "7UT63": ("7UT86", ROOT / "mappings" / "7UT63__7UT86.csv"),
+}
 CONV = ROOT / "convenciones" / "EESS_7SK82_motor.csv"
 CONV_RUTAS = ROOT / "convenciones" / "EESS_7SK82_motor_rutas.csv"
 
@@ -46,6 +52,8 @@ class Resultado:
     fuera_s4: list[tuple[str, str, str]] = field(default_factory=list)  # (función, etapa, Mode antes) apagadas
     errores_funciones: list[str] = field(default_factory=list)
     evidencia_modo: str = ""
+    perfil: str = "7SJ62→7SK82"
+    archivo_mapeo: str = ""
 
 
 def _rows(path: Path) -> list[dict[str, str]]:
@@ -81,7 +89,7 @@ def _rtd_rows() -> list[dict[str, str]]:
 FUNCIONES_CONFIG = [
     ("0131", "dir_sens_GFP"),            # falla a tierra sensible (67Ns)
     ("0140", "NSP_DefTime"),             # carga desequilibrada (46)
-    ("0154", "UFQP|FreqChgRte"),         # frecuencia (81 / 81R)
+    ("0154", "UFQP|OFQP|FreqChgRte"),    # frecuencia (81 / 81R)
     ("0141", "StartTimeSV"),             # tiempo de arranque (48)
     ("0143", "Motor_RestartInhibit"),    # bloqueo de rearranque (66)
     ("0142", "TOLP"),                    # sobrecarga térmica (49)
@@ -96,6 +104,10 @@ def funciones_deshabilitadas(s4: S4Csv) -> dict[str, str]:
 
 class ModoValoresDesconocido(ValueError):
     """No se pudo determinar si la plantilla guarda los ajustes en valores primarios o secundarios."""
+
+
+class EntradaNoCompatible(ValueError):
+    """La entrada requiere un perfil o un tratamiento aún no implementado."""
 
 
 # Direcciones S4 nominales de TC/TP y de la planta: son datos de placa, iguales en ambos modos (no se convierten).
@@ -121,8 +133,8 @@ def factor_primario(origen: str, unidad: str, s4: S4Csv, ajuste: str = "") -> tu
                 return f("0217") / f("0218"), f"× {s4.value('0217')}/{s4.value('0218')} (TC de tierra)"
             return f("0204") / f("0205"), f"× {s4.value('0204')}/{s4.value('0205')} (TC de fases)"
         if unidad == "V" and "V" in unidades:
-            if any(d.startswith("31") for d in dirs):
-                return None, "tensión residual (Uen): conversión a primario no automatizada, revisar"
+            if any(d.startswith("31") and d not in {"3106", "3107", "3109"} for d in dirs):
+                return None, "magnitud de tensión de tierra sin conversión definida"
             return f("0202") * 1000 / f("0203"), f"× {f('0202') * 1000:g}/{s4.value('0203')} (TP)"
     except (TypeError, ValueError):
         return None, "faltan datos de TC/TP para convertir a primario"
@@ -155,6 +167,25 @@ class Evaluador:
 
     def evaluar(self, origen: str) -> tuple[str | None, str]:
         """Devuelve (valor, fuente)."""
+        if origen.startswith("texto:"):
+            direccion = origen[6:]
+            if not re.fullmatch(r"\d{4}", direccion):
+                return None, "dirección de texto no válida"
+            parametro = self.s4.param(direccion)
+            return (parametro.raw if parametro and parametro.raw else None), "dex"
+        if origen.startswith("ciclos:"):
+            direcciones = origen[7:].split("&")
+            if len(direcciones) != 2 or not all(re.fullmatch(r"\d{4}", a) for a in direcciones):
+                return None, "dependencia de frecuencia no válida"
+            valores = [self.s4.value(a) for a in direcciones]
+            return (" | ".join(valores) if all(valores) else None), "dex"
+        if origen.startswith("estado:"):
+            direcciones = origen[7:].split("&")
+            if not all(re.fullmatch(r"\d{4}", a) or
+                       (a.startswith("Flx ") and self.s4.param(a) is not None) for a in direcciones):
+                return None, "combinación de habilitadores no válida"
+            valores = [self.s4.value(a) for a in direcciones]
+            return (" | ".join(valores) if all(valores) else None), "dex"
         if origen.startswith("lit:"):
             return origen[4:], "convención"
         if origen.startswith("plano:"):
@@ -186,6 +217,98 @@ class Evaluador:
 
 
 def aplicar_regla(regla: str, v: str) -> str | None:
+    if regla == "ambas_deshabilitadas":
+        valores = [x.strip() for x in v.split("|")]
+        return "Off" if valores == ["Disabled", "Disabled"] else None
+    if regla in ("demanda_ventana_raw", "demanda_paso_raw"):
+        m = re.fullmatch(r"\s*(\d+)\s+Min per\.,\s*(\d+)\s+Subs?\.?\s*", v, re.I)
+        if not m:
+            return None
+        ventana, subperiodos = map(int, m.groups())
+        if not (1 <= ventana <= 60 and subperiodos > 0 and ventana % subperiodos == 0):
+            return None
+        return str(ventana) if regla == "demanda_ventana_raw" else f"{ventana // subperiodos} min"
+    if regla == "ciclos_a_s_cent":
+        try:
+            ciclos, frecuencia = (float(x.strip()) for x in v.split("|"))
+            if not math.isfinite(ciclos) or not math.isfinite(frecuencia) or ciclos < 0 or frecuencia <= 0:
+                return None
+            segundos = ciclos / frecuencia
+            if abs(segundos * 100 - round(segundos * 100)) > 1e-8:
+                return None  # paso del campo S5: 0,01 s; no redondear silenciosamente
+            return f"{segundos:.10g}"
+        except (ValueError, OverflowError):
+            return None
+    if regla == "solo_off":
+        valores = [x.strip() for x in v.split("|")]
+        return "Off" if valores and valores[-1] == "OFF" else None
+    if regla == "mva_a_va":
+        return f"{float(v) * 1000000:.10g}"
+    if regla == "habilitar_inversa_iec":
+        valores = [x.strip() for x in v.split("|")]
+        if len(valores) != 3:
+            return None
+        if valores[0] == "Definite Time only" and valores[1] in {"ON", "OFF"}:
+            return "Off"
+        if valores[0] != "Time Overcurrent Curve  IEC":
+            return None
+        return aplicar_regla("habilitar_finito", v)
+    if regla == "habilitar_subfrecuencia":
+        valores = [x.strip() for x in v.split("|")]
+        if len(valores) != 3:
+            return None
+        if valores[-1] == "ON - overfrequency stage":
+            valores[-1] = "OFF"
+        return aplicar_regla("habilitar", " | ".join(valores))
+    if regla == "umbral_etapa":
+        return None if v == "∞" else v
+    if regla == "habilitar_sobrefrecuencia":
+        valores = [x.strip() for x in v.split("|")]
+        if len(valores) != 3 or any(x not in {"Enabled", "Disabled", "ON", "OFF"} for x in valores[:-1]):
+            return None
+        if any(x in {"Disabled", "OFF"} for x in valores[:-1]):
+            return "Off"
+        return {"OFF": "Off", "ON - overfrequency stage": "On"}.get(valores[-1])
+    if regla == "grupo_unico":
+        return "settingsGroup1" if v == "Disabled" else None
+    if regla == "celsius_si":
+        return "UnitSI" if v == "Degree Celsius" else None
+    if regla == "dfdt_descendente":
+        valores = [x.strip() for x in v.split("|")]
+        if len(valores) != 2 or valores[1] != "Rate of Frequency Change (df/dt) falling":
+            return None
+        return {"ON": "On", "OFF": "Off"}.get(valores[0])
+    if regla == "curva_iec":
+        valores = [x.strip() for x in v.split("|")]
+        if len(valores) != 2 or valores[0] != "Time Overcurrent Curve  IEC":
+            return None
+        return {"Normal Inverse": "IEC Normal Inverse", "Very Inverse": "IEC Very Inverse",
+                "Extremely Inverse": "IEC Extremely Inverse", "Long Inverse": "IEC Long Inverse"}.get(valores[1])
+    if regla in ("habilitar", "habilitar_finito", "metodo_direccional"):
+        valores = [x.strip() for x in v.split("|")]
+        if len(valores) < 2:
+            return None
+        if regla == "metodo_direccional":
+            if valores[0] != "cos phi / sin phi measurement (standard)":
+                return None
+            return {"COS phi": "CosPhi", "SIN phi": "SinPhi"}.get(valores[1])
+        activos = {"ON", "Enabled", "Time Overcurrent Curve  IEC", "Definite Time only",
+                   "Without ambient temperature measurement"}
+        inactivos = {"OFF", "Disabled"}
+        # No interpretar opciones desconocidas como Enabled.
+        if any(x not in activos | inactivos for x in valores[:-1]):
+            return None
+        if any(x in inactivos for x in valores[:-1]):
+            return "Off"
+        ultimo = valores[-1]
+        if regla == "habilitar_finito":
+            if ultimo == "∞":
+                return "Off"
+            try:
+                return "On" if math.isfinite(float(ultimo)) else None
+            except ValueError:
+                return None
+        return {"ON": "On", "OFF": "Off", "ON - underfrequency stage": "On"}.get(ultimo)
     if regla in ("directo", "exacto") or regla.startswith("limitar"):
         return v
     if regla in ("deshabilitada", "fuera_s4"):  # función no disponible en el S4 / etapa que el S4 no tiene
@@ -196,6 +319,8 @@ def aplicar_regla(regla: str, v: str) -> str | None:
         return {"ON": "On", "OFF": "Off"}.get(v.upper(), v)
     if regla == "finito":
         return "Off" if v == "∞" else "On"
+    if regla == "solo_inactivo":
+        return "Off" if v == "∞" else None
     if regla == "inf_max":
         return "MAX" if v == "∞" else v
     if regla == "enum_rtd_mode":
@@ -210,6 +335,13 @@ def aplicar_regla(regla: str, v: str) -> str | None:
         return f"{float(v) / 100:.10g}"
     if regla == "div_sqrt3":
         return f"{float(v) / math.sqrt(3):.10g}"
+    if regla in ("demanda_periodo", "demanda_actualizacion"):
+        # Solo está verificada la ventana con un subperiodo; no inferir
+        # otras ventanas a partir del número normalizado por el lector CSV.
+        m = re.fullmatch(r"([\d.]+)\s+Min per\.,\s*1 Sub\.", v)
+        if not m:
+            return None
+        return m[1] if regla == "demanda_periodo" else f"{float(m[1]):g} min"
     m = re.fullmatch(r"si_existe\((.*)\)", regla)
     if m:
         return m.group(1)
@@ -228,22 +360,141 @@ def _expand(path: str) -> list[str]:
     return [path[:m.start()] + str(i) + path[m.end():] for i in range(int(m.group(1)), int(m.group(2)) + 1)]
 
 
+def _restriccion_contexto(regla: str, doc: TeaxDoc) -> str:
+    """Limita equivalencias de alcance global al contexto que está demostrado."""
+    if regla == "grupo_unico":
+        el, _ = doc.find_setting("AppType_SP11#aplicacion", "General", "Number settings groups")
+        if el is None or doc.current(el) != "1":
+            return "Se requiere una plantilla con un único grupo de ajustes; no se reducen ni descartan grupos."
+    if regla == "celsius_si":
+        el, _ = doc.find_setting("AppType_SP11#aplicacion", "Localization", "Unit system")
+        if el is None or doc.current(el) != "UnitSI":
+            return "El destino no está en SI; cambiar el sistema global requiere revisar las demás magnitudes."
+    return ""
+
+
+def _restriccion_7ut(s4, doc: TeaxDoc, fila: dict) -> str:
+    """Evita asignar valores a otro lado o punto de medida por semejanza de nombres."""
+    if not s4.mlfb.startswith("7UT63"):
+        return ""
+    fn, origen = fila.get("s5_funcion", ""), fila.get("origen", "")
+    if "FNType_3ph_overcurrent_3pol" in fn and "Transformer side 2" in fn:
+        if s4.value("0420") != "Measuring location 2" or re.sub(r"\s+", "", s4.value("0220")) != "S1:M1,S2:M2":
+            return "La sobrecorriente de fase no está demostrada en M2/lado 2 para este origen."
+    if "FNType_1ph_overcurrent" in fn or ("FNType_MUCurrent_1ph" in fn and origen in {"0712", "0713"}):
+        if s4.value("0251") != "Side 2 earth" or s4.value("0424") != "Auxiliary CT IX1":
+            return "IX1 no está declarado como tierra del lado 2 y entrada de la sobrecorriente en el origen."
+        a, _ = doc.find_setting(r"^FNType_MUCurrent_1ph$@@^Power system$@@^Meas.point I-1ph 1$",
+                                "General", "Measuring-point ID")
+        b, _ = doc.find_setting(r"^FGType_PowerTransformerStarpoint#grupo$@@^Transform\. neut\.p 1$",
+                                "General", "M I-1ph uses MeasP with ID")
+        if a is None or b is None or doc.current(a) != doc.current(b):
+            return "La función de neutro no está vinculada inequívocamente al punto de medida I-1ph 1."
+    return ""
+
+
 def migrar(s4: S4Csv, planos: dict, plantilla: bytes, mapping: Path = MAPPING,
-           convenciones: Path | None = CONV, rutas: Path | None = CONV_RUTAS) -> Resultado:
+           convenciones: Path | None = None, rutas: Path | None = None) -> Resultado:
+    perfil = next(((origen, destino, archivo) for origen, (destino, archivo) in PERFILES.items()
+                   if s4.mlfb.startswith(origen)), None)
+    if mapping == MAPPING and perfil is None:
+        raise EntradaNoCompatible(
+            f"No hay perfil para MLFB {s4.mlfb or 'desconocido'}. "
+            "Se requiere un mapeo específico y validado para este equipo.")
+    if mapping == MAPPING and perfil:
+        mapping = perfil[2]
+    motor = perfil is not None and perfil[0] == "7SJ62"
+    grupos = {p.group for p in s4.params if p.group}
+    if grupos - {"A"}:
+        raise EntradaNoCompatible(
+            "La migración actual solo admite el grupo A. Se detectaron grupos "
+            + ", ".join(sorted(grupos)) + "; no se genera el archivo para evitar sobrescribir grupos distintos.")
     doc = TeaxDoc(plantilla)
+    if perfil is not None:
+        products = [e.get("productCode", "") for e in doc.root.iter()
+                    if e.tag.split("}")[-1] == "HardwareUnit" and e.get("productCode")]
+        if not any(p.startswith(perfil[1]) for p in products):
+            raise EntradaNoCompatible(
+                f"El perfil {perfil[0]} requiere una plantilla {perfil[1]} con identificación de hardware.")
     modo, evidencia = doc.modo_valores()
     if modo == "desconocido":
         raise ModoValoresDesconocido(
             "No se pudo determinar si la plantilla .teax guarda los ajustes en valores primarios o secundarios ("
             + evidencia + "). Usa una plantilla que tenga 50/51 o 27/59 y el TC/TP de fases.")
+    if not motor and modo != "secundario":
+        raise ModoValoresDesconocido("Este perfil en desarrollo solo admite plantillas en valores secundarios; "
+                                     "faltan reglas verificadas de conversión por lado y TC/TP.")
+    if not motor and (convenciones or rutas):
+        raise EntradaNoCompatible("Las convenciones EESS del motor no se aplican a otros perfiles.")
     ev = Evaluador(s4, planos)
-    res = Resultado(b"", modo_valores=modo, evidencia_modo=evidencia)
-    deshab = funciones_deshabilitadas(s4)
+    res = Resultado(b"", modo_valores=modo, evidencia_modo=evidencia,
+                    perfil=f"{perfil[0]}→{perfil[1]}" if perfil else "personalizado",
+                    archivo_mapeo=str(mapping))
+    deshab = funciones_deshabilitadas(s4) if motor else {}
+    if not motor:
+        res.pendientes.append("Perfil en desarrollo: solo se escriben correspondencias específicas comprobadas; "
+                              "los ajustes, rutas, funciones y lógica no cubiertos permanecen sin validar.")
+        if s4.mlfb.startswith("7SJ64") and s4.value("0170") == "Enabled" and s4.value("7001") == "ON":
+            res.pendientes.append("La protección de fallo de interruptor está habilitada en S4 (0170/7001). "
+                                  "Se han identificado parámetros del bloque 50BF, pero deben verificarse "
+                                  "la activación, los contactos, las señales de arranque y el disparo.")
+        seleccion_tierra = s4.param("0613")
+        if (s4.mlfb.startswith("7SJ64") and seleccion_tierra is not None
+                and "calculated" in seleccion_tierra.raw.lower()):
+            res.pendientes.append("La sobrecorriente de tierra usa 3I0 calculado en S4; el manual 7SJ82-85 V07, "
+                                  "páginas 379-380, indica que la función básica no ofrece el selector IN/3I0. "
+                                  "Verificar la fuente efectiva y sustituir o configurar la función adecuada en DIGSI 5 "
+                                  "antes de habilitarla. No se trasladan automáticamente sus umbrales.")
+        elif s4.mlfb.startswith("7SJ64"):
+            res.pendientes.append("No se trasladan los umbrales de sobrecorriente de tierra hasta verificar "
+                                  "la fuente de medida y la función S5 compatible para este equipo.")
+        if s4.mlfb.startswith("7SJ80") and s4.value("4201") == "ON":
+            res.pendientes.append("La protección térmica está ON en S4 (4201). Su réplica y habilitación "
+                                  "aún no se han traducido ni verificado en el destino.")
+        if (s4.mlfb.startswith("7SJ80") and seleccion_tierra is not None
+                and "measured" in seleccion_tierra.raw.lower()):
+            el_ct, _ = doc.find_setting(r"^FNType_MUCurrent_3ph$", "CT 3-phase", "CT connection")
+            tipo_ct = doc.current(el_ct) if el_ct is not None else "no identificado"
+            res.pendientes.append("El origen selecciona IE medida (0613); el punto de corriente S5 declara "
+                                  f"{tipo_ct}. Comprobar entrada de neutro, relación TC 0217/0218 y cableado "
+                                  "antes de validar la sobrecorriente de tierra, incluso si las etapas están OFF.")
+        if s4.mlfb.startswith("7SJ80") and s4.value("0235") == "YES":
+            res.pendientes.append("La conservación de la imagen térmica S5 tiene un límite documentado de 500 minutos "
+                                  "sin alimentación (manual 7SX800 V08.70, p. 698). Verificar su equivalencia "
+                                  "con la memoria no volátil del origen y la versión real del equipo.")
+        if s4.mlfb.startswith("7UT63"):
+            res.pendientes.append("La protección diferencial y sus lados requieren validar toda la característica, "
+                                  "las conexiones, las relaciones de TC y los límites de estabilización.")
+            res.pendientes.append("Los ajustes monofásicos de tierra requieren verificar el canal IX1, su lado y "
+                                  "la asignación física en DIGSI 5; un ID coincidente dentro del TEA-X no prueba "
+                                  "el cableado. La habilitación y el bloqueo inrush no se consideran migrados.")
+    etapas_s4: set[tuple[str, str]] = set()
 
-    filas = [(r, False) for r in _rows(mapping) + _rtd_rows()]
+    filas = [(r, False) for r in _rows(mapping) + (_rtd_rows() if motor else [])]
     if convenciones:
         filas += [(r, True) for r in _rows(convenciones)]
+    # Perfil motor: S4 270x es sobrecorriente monofásica. Si el destino
+    # instancia un punto I-1ph y una única protección 1ph, conservar esa
+    # arquitectura en lugar de duplicar el toroidal en el punto trifásico.
+    monofasicas = [f for f in doc.find_functions(r"^FNType_1ph_overcurrent")
+                  if doc.parent[f.el].get("applicationLibItemName") == "FGType_StandardUI_1ph"]
+    entrada_1ph = doc.find_functions(r"^FNType_MUCurrent_1ph$")
+    topologia_1ph = motor and len(monofasicas) == 1 and len(entrada_1ph) == 1
     for r, es_conv in filas:
+        r = dict(r)
+        if not es_conv and r["s5_funcion"] == "Undervoltage" and doc.find_functions(r"^FNType_Undervoltage_3ph_3pol$"):
+            r["s5_funcion"] = r"^FNType_Undervoltage_3ph_3pol$"
+        if not es_conv and r["s5_funcion"] == "3ph_overcurrent" and doc.find_functions(r"^FNType_3ph_overcurrent_3pol$"):
+            r["s5_funcion"] = r"^FNType_3ph_overcurrent_3pol$"
+        if (topologia_1ph and not es_conv and r["s5_funcion"] == "Gnd_overcurrent"
+                and re.search(r"\b27\d\d\b", r["origen"])):
+            r["s5_funcion"] = "^" + re.escape(monofasicas[0].type) + "$"
+            r["notas"] = r.get("notas", "") + " · S4 monofásico → función 1ph del destino con punto I-1ph independiente"
+        elif (motor and not es_conv and r["s5_funcion"] == "Gnd_overcurrent"
+              and re.search(r"\b27\d\d\b", r["origen"])
+              and doc.find_functions(r"^FNType_Gnd_overcurrent$")):
+            r["s5_funcion"] = r"^FNType_Gnd_overcurrent_Bas$"
+            r["notas"] = r.get("notas", "") + " · 270x conserva función básica independiente; 130x usa función de tierra ampliada"
         clave = (r["s5_funcion"], r["s5_bloque"], r["s5_ajuste"], r.get("n") or "1", r["regla"])
 
         def add(p, clave=clave):
@@ -251,6 +502,14 @@ def migrar(s4: S4Csv, planos: dict, plantilla: bytes, mapping: Path = MAPPING,
             res.pasos.append(p)
         destino = f"{r['s5_funcion']} > {r['s5_bloque']} > {r['s5_ajuste']}" + (f" [{r['n']}]" if r.get("n") not in ("1", "", None) else "")
         valor_o, fuente = ev.evaluar(r["origen"])
+        if r["regla"] in ("demanda_periodo", "demanda_actualizacion") and s4.param(r["origen"]):
+            param = s4.param(r["origen"])
+            valor_o = f"{param.value} {param.unit}"
+        if (topologia_1ph and not es_conv and r["origen"] in ("0217", "0218", "=0217/0218", "0251")
+                and r["s5_funcion"] == "MUCurrent_3ph"):
+            add(Paso(fuente, r["origen"], valor_o or "", destino, "", "no aplica",
+                     "El toroidal se migra al punto I-1ph independiente; no se duplica en I-3ph."))
+            continue
         if es_conv:
             fuente = "convención"
         off = next((a for rx, a in deshab.items() if re.search(rx, r["s5_funcion"])), None)
@@ -262,14 +521,25 @@ def migrar(s4: S4Csv, planos: dict, plantilla: bytes, mapping: Path = MAPPING,
             add(Paso(fuente, r["origen"], "", destino, "", "omitido",
                      "sin dato de origen" if fuente in ("dex", "plano") else fuente, r.get("notas", "")))
             continue
+        if not es_conv:
+            for fn in doc.find_functions(r["s5_funcion"]):
+                etapas_s4.add((fn.el.get("id", ""), r["s5_bloque"]))
         try:
             v = aplicar_regla(r["regla"], valor_o)
         except (ValueError, TypeError) as exc:
             add(Paso(fuente, r["origen"], valor_o, destino, "", "error", str(exc), r.get("notas", "")))
             continue
         if v is None:
+            if r["regla"] == "umbral_etapa" and valor_o == "∞":
+                add(Paso(fuente, r["origen"], valor_o, destino, "", "no aplica",
+                         "Umbral infinito representado mediante Mode Off; no se escribe un infinito numérico."))
+                continue
             add(Paso(fuente, r["origen"], valor_o, destino, "", "omitido",
                                   "∞ o valor sin equivalencia", r.get("notas", "")))
+            continue
+        restriccion = _restriccion_contexto(r["regla"], doc) or _restriccion_7ut(s4, doc, r)
+        if restriccion:
+            add(Paso(fuente, r["origen"], valor_o, destino, "", "error", restriccion, r.get("notas", "")))
             continue
         if r["regla"].startswith("limitar") and v not in (None, "∞"):
             # Ajuste al rango: límites explícitos en la regla (limitar(min=..,max=..)) o el rango de la plantilla.
@@ -301,25 +571,51 @@ def migrar(s4: S4Csv, planos: dict, plantilla: bytes, mapping: Path = MAPPING,
         if r.get("n") == "*":  # todas las ocurrencias del nombre en el bloque
             outs = []
             for k in range(1, 20):
-                o = doc.set_setting(r["s5_funcion"], r["s5_bloque"], r["s5_ajuste"], v, k, round_step=r["regla"] != "exacto" and factor == 1.0)
+                o = doc.set_setting(r["s5_funcion"], r["s5_bloque"], r["s5_ajuste"], v, k, round_step=False)
                 if not o.ok:
                     break
                 outs.append(o)
             out = outs[0] if outs else o
         else:
             out = doc.set_setting(r["s5_funcion"], r["s5_bloque"], r["s5_ajuste"], v, int(r.get("n") or 1),
-                                  round_step=r["regla"] != "exacto" and factor == 1.0, clamp=r["regla"] == "limitar")
+                                  round_step=False, clamp=False)
+        if (not out.ok and r["s5_ajuste"] == "Mode" and v.lower() == "off" and valor_o.split(" | ")[-1] == "∞"
+                and doc.find_functions(r["s5_funcion"])
+                and not any(b == r["s5_bloque"] for f in doc.find_functions(r["s5_funcion"])
+                            for b, _, _ in f.settings)):
+            add(Paso(fuente, r["origen"], valor_o, destino, v, "no aplica",
+                     "Etapa deshabilitada en S4 (∞) y no instanciada en destino."))
+            continue
         p = Paso(fuente, r["origen"], valor_o, destino, out.valor_nuevo or v, "aplicado" if out.ok else "error",
                  out.detalle + (f" · primario {nota_f}" if nota_f else ""), r.get("notas", ""))
         p.factor = factor
         add(p)
+        if out.ok and "fuera del rango" in out.detalle:
+            res.pendientes.append(
+                f"{r['origen']} → {destino}: se conservó el valor de origen ({v}) "
+                f"sin limitarlo. {out.detalle}. Su admisibilidad en DIGSI 5 queda pendiente.")
+
+    # No conservar activas las variantes sustituidas por funciones más completas.
+    from .funciones import VARIANTES
+    for antigua, nueva in (VARIANTES.items() if motor else []):
+        if not doc.find_functions("^" + nueva + "$"):
+            continue
+        for f in doc.find_functions("^" + antigua + "$"):
+            for b, n, el in f.settings:
+                if n == "Mode" and el.get("isVisible") != "false":
+                    out = doc.set_element(el, f.name, "Off")
+                    p = Paso("dex", "variante sustituida", "", f"{f.type} > {b} > Mode", "Off",
+                             "aplicado" if out.ok else "error", out.detalle,
+                             f"Los ajustes S4 se aplican a la variante {nueva} incorporada.")
+                    p.clave = ("^" + f.type + "$", b, n, "1", "fuera_s4")
+                    res.pasos.append(p)
 
     # Funciones que el S4 no tenía: si la plantilla las trae, todas sus etapas en Off.
     for rx, a in deshab.items():
         for f in doc.find_functions(rx):
             for b, n, el in f.settings:
                 if n == "Mode" and el.attrib.get("isVisible") != "false":
-                    out = doc.set_setting(rx, b, "Mode", "Off")
+                    out = doc.set_element(el, f"{f.fg} > {f.name}", "Off")
                     p = Paso("dex", a, "Disabled", f"{rx} > {b} > Mode", out.valor_nuevo or "Off",
                              "aplicado" if out.ok else "error", out.detalle,
                              f"función no disponible en S4 ({a}); la plantilla la trae: queda desactivada")
@@ -329,7 +625,7 @@ def migrar(s4: S4Csv, planos: dict, plantilla: bytes, mapping: Path = MAPPING,
     # Lo que manda es el .dex + CSV: etapas de protección de la plantilla que la migración no tocó (ningún ajuste
     # de la etapa vino del S4) quedan en Off. Solo funciones que disparan al interruptor; registros, mediciones y
     # supervisiones se mantienen. Si se escribió algún ajuste de la etapa, no se apaga (el S4 la tiene).
-    con_disparo = doc.funciones_con_disparo()
+    con_disparo = doc.funciones_con_disparo() if motor else set()
     tipos = [f.type for f in doc.functions]
     for f in doc.functions:
         if f.el.attrib.get("id") not in con_disparo:
@@ -340,6 +636,11 @@ def migrar(s4: S4Csv, planos: dict, plantilla: bytes, mapping: Path = MAPPING,
         for b, items in bloques.items():
             modo = next((el for n, el in items if n == "Mode" and el.attrib.get("isVisible") != "false"), None)
             if modo is None or any(el.attrib.get("visibleUniqueId") in doc.escritos for _, el in items):
+                continue
+            if (f.el.get("id", ""), b) in etapas_s4:
+                res.pendientes.append(
+                    f"{f.fg} > {f.name} > {b}: existe en S4 pero no se pudo migrar; "
+                    "se conserva el modo de la plantilla y requiere revisión.")
                 continue
             antes = doc.current(modo)
             where = f"{f.fg} > {f.name}"
@@ -372,6 +673,14 @@ def migrar(s4: S4Csv, planos: dict, plantilla: bytes, mapping: Path = MAPPING,
             res.rutas.append(Paso("validación", problema.split(":")[0], "", "", "", "error", problema,
                                   "DIGSI 5 lo informaría como 'Routing … not supported for signal …'"))
 
+    if s4.routes and not rutas:
+        res.pendientes.append(
+            f"El CSV contiene {len(s4.routes)} asignaciones de señales. No se ha ejecutado una traducción "
+            "individual de la matriz S4 a S5; las rutas heredadas de la plantilla no acreditan su migración.")
+    if any("CFC" in r.target.upper() for r in s4.routes):
+        res.pendientes.append(
+            "El CSV contiene señales CFC, pero sus asignaciones no describen los bloques, conexiones internas "
+            "ni orden de ejecución del programa. La lógica CFC no está traducida desde el origen.")
     res.teax = doc.to_bytes()
     res.escritos = set(doc.escritos)
     return res

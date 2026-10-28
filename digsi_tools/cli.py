@@ -33,6 +33,8 @@ def main(argv=None) -> int:
     m.add_argument("--objetivo", default="", help="tag de la partida en los planos (por defecto, el del .dex)")
     m.add_argument("--modo-planos", default="fusionado", choices=["fusionado", "dos_pasos"])
     m.add_argument("--sin-convenciones", action="store_true")
+    m.add_argument("--convenciones-eess", action="store_true",
+                   help="Aplicar explícitamente las convenciones del caso EESS")
     m.add_argument("--docs", nargs="*", default=[], help="documentos de referencia (p. ej. informe de homologación)")
     m.add_argument("--fuentes-funciones", nargs="*", default=[],
                    help="EXPERIMENTAL: .teax de donde copiar funciones que la plantilla no tiene")
@@ -62,10 +64,11 @@ def main(argv=None) -> int:
     from .migracion_dex import ModoValoresDesconocido
     try:
         r = flujos.ejecutar_migracion(csv, _f(args.plantilla), ing, _f(args.dex), _f(args.referencia), planos,
-                                      ext, stats, not args.sin_convenciones, documentos=[_f(d) for d in args.docs],
+                                      ext, stats, args.convenciones_eess and not args.sin_convenciones,
+                                      documentos=[_f(d) for d in args.docs],
                                       fuentes_funciones=[_f(x) for x in args.fuentes_funciones],
                                       funciones_agregar=args.funciones)
-    except ModoValoresDesconocido as exc:
+    except (ModoValoresDesconocido, flujos.migracion_dex.EntradaNoCompatible) as exc:
         print(f"ERROR: {exc}")
         return 2
     print(f"Migración guardada en: {r.carpeta}")
@@ -78,7 +81,8 @@ def main(argv=None) -> int:
               f"({r.ac.ajustes_iguales}/{r.ac.ajustes_comparados} ajustes iguales)")
     for h in r.hallazgos_altos:
         print(f"  [{h[0]}] {h[1]}: {h[2]}")
-    return 0
+    return 1 if r.res.errores_funciones or r.res.pendientes or (r.ac is not None and not r.ac.aprobada) or any(
+        p.estado == "error" for p in r.res.pasos + r.res.rutas) else 0
 
 
 if __name__ == "__main__":

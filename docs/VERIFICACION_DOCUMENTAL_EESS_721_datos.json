@@ -1,0 +1,3058 @@
+[
+  {
+    "pagina": 22,
+    "id": "91.101",
+    "printout": "50 Hz",
+    "teax": "50 Hz",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 22,
+    "id": "91.102",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 22,
+    "id": "91.115",
+    "printout": "Kr, Kx",
+    "teax": "RERL_XEXL",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.168",
+    "printout": "secundario",
+    "teax": "secondary",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.138",
+    "printout": "off",
+    "teax": "off",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 22,
+    "id": "91.169",
+    "printout": "off",
+    "teax": "off",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 22,
+    "id": "91.164",
+    "printout": "EB1 - 721-PP-010-M",
+    "teax": "EB1 -  721-PP-010-M",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.123",
+    "printout": "0",
+    "teax": "0",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 22,
+    "id": "91.127",
+    "printout": "1 s",
+    "teax": "1",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 22,
+    "id": "91.124",
+    "printout": "0",
+    "teax": "0",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 22,
+    "id": "91.125",
+    "printout": "1 min",
+    "teax": "1",
+    "unidad_teax": "min",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 22,
+    "id": "91.137",
+    "printout": "2 s",
+    "teax": "2",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 22,
+    "id": "91.162",
+    "printout": "falso",
+    "teax": "false",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.163",
+    "printout": "120 s",
+    "teax": "120",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 22,
+    "id": "91.111",
+    "printout": "10 min",
+    "teax": "10",
+    "unidad_teax": "min",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 22,
+    "id": "91.112",
+    "printout": "sin",
+    "teax": "--",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.120",
+    "printout": "Valor actual",
+    "teax": "latest value",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.121",
+    "printout": "falso",
+    "teax": "false",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.118",
+    "printout": "falso",
+    "teax": "false",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.119",
+    "printout": "falso",
+    "teax": "false",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.152",
+    "printout": "falso",
+    "teax": "false",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.166",
+    "printout": "falso",
+    "teax": "false",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.139",
+    "printout": "con arranque",
+    "teax": "Start with pickup",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 22,
+    "id": "91.161",
+    "printout": "Manual",
+    "teax": "Manual",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 23,
+    "id": "91.150",
+    "printout": "falso",
+    "teax": "false",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "91.151",
+    "printout": "falso",
+    "teax": "false",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "6211.139",
+    "printout": "SI",
+    "teax": "UnitSI",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "4171.102",
+    "printout": "verdadero",
+    "teax": "true",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "4171.103",
+    "printout": "falso",
+    "teax": "false",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.106",
+    "printout": "DD.MM.AAAA",
+    "teax": "DD.MM.YYYY",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.101",
+    "printout": "60 min",
+    "teax": "60",
+    "unidad_teax": "min",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.103",
+    "printout": "verdadero",
+    "teax": "true",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.102",
+    "printout": "60 min",
+    "teax": "60",
+    "unidad_teax": "min",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.107",
+    "printout": "Último",
+    "teax": null,
+    "unidad_teax": null,
+    "estado": "id ausente en TEAX"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.108",
+    "printout": "Domingo",
+    "teax": null,
+    "unidad_teax": null,
+    "estado": "id ausente en TEAX"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.109",
+    "printout": "Marzo",
+    "teax": null,
+    "unidad_teax": null,
+    "estado": "id ausente en TEAX"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.110",
+    "printout": "2",
+    "teax": null,
+    "unidad_teax": null,
+    "estado": "id ausente en TEAX"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.111",
+    "printout": "0",
+    "teax": null,
+    "unidad_teax": null,
+    "estado": "id ausente en TEAX"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.112",
+    "printout": "Último",
+    "teax": null,
+    "unidad_teax": null,
+    "estado": "id ausente en TEAX"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.113",
+    "printout": "Domingo",
+    "teax": null,
+    "unidad_teax": null,
+    "estado": "id ausente en TEAX"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.114",
+    "printout": "Octubre",
+    "teax": null,
+    "unidad_teax": null,
+    "estado": "id ausente en TEAX"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.115",
+    "printout": "3",
+    "teax": null,
+    "unidad_teax": null,
+    "estado": "id ausente en TEAX"
+  },
+  {
+    "pagina": 23,
+    "id": "8821.116",
+    "printout": "0",
+    "teax": null,
+    "unidad_teax": null,
+    "estado": "id ausente en TEAX"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.101",
+    "printout": "600 s",
+    "teax": "600",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.102",
+    "printout": "ninguna",
+    "teax": "none",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.108",
+    "printout": "local",
+    "teax": "local",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.116",
+    "printout": "0 µs",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.137",
+    "printout": "Always",
+    "teax": null,
+    "unidad_teax": null,
+    "estado": "id ausente en TEAX"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.105",
+    "printout": "ninguna",
+    "teax": "none",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.109",
+    "printout": "local",
+    "teax": "local",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.117",
+    "printout": "0 µs",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.115",
+    "printout": "0 µs",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.132",
+    "printout": "global",
+    "teax": "global",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.133",
+    "printout": "Activar",
+    "teax": "enable",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "28231.134",
+    "printout": "Automát. por prioridad",
+    "teax": "Standard",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "11.2311.101",
+    "printout": "L1 L2 L3",
+    "teax": "ABC",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 23,
+    "id": "11.931.8881.115",
+    "printout": "trifásico + IN separada",
+    "teax": "3-phase + IN-separate",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.127",
+    "printout": "activo",
+    "teax": "active",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.130",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.101",
+    "printout": "600 A",
+    "teax": "600",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.102",
+    "printout": "5 A",
+    "teax": "5A",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.117",
+    "printout": "50 x Inom",
+    "teax": "50 x IR",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.118",
+    "printout": "Transf. intens., prot.",
+    "teax": "CT Protection Light",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.116",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.114",
+    "printout": "ninguna",
+    "teax": "None",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.104",
+    "printout": "50 A",
+    "teax": "50",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.105",
+    "printout": "5 A",
+    "teax": "5A",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.119",
+    "printout": "50 x Inom",
+    "teax": "50 x IR",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.120",
+    "printout": "Transf. intens., prot.",
+    "teax": "CT Protection Light",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.173",
+    "printout": "activo",
+    "teax": "active",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.8881.112",
+    "printout": "0,50 A",
+    "teax": "0.500000001666665",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.3841.103",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.3841.117",
+    "printout": "I L1",
+    "teax": "IA",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.3842.103",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.3842.117",
+    "printout": "I L2",
+    "teax": "IB",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.3843.103",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.3843.117",
+    "printout": "I L3",
+    "teax": "IC",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.3844.103",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.3844.117",
+    "printout": "IN",
+    "teax": "IN",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.5581.1",
+    "printout": "off",
+    "teax": "Off",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.5581.101",
+    "printout": "Bloqueo",
+    "teax": "Blocking",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.2491.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.2491.101",
+    "printout": "2,50 A",
+    "teax": "2.49999985",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.2491.102",
+    "printout": "0,5",
+    "teax": "0.5",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.2491.6",
+    "printout": "5 s",
+    "teax": "5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.2551.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.2551.6",
+    "printout": "5 s",
+    "teax": "5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.2551.102",
+    "printout": "2,50 A",
+    "teax": "2.49999985",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.2431.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.2431.102",
+    "printout": "0,50 A",
+    "teax": "0.500000001666665",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.2431.101",
+    "printout": "0,1",
+    "teax": "0.1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 24,
+    "id": "11.931.2431.6",
+    "printout": "5 s",
+    "teax": "5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.8911.101",
+    "printout": "3,3 kV",
+    "teax": "3300",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.8911.102",
+    "printout": "110 V",
+    "teax": "110",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.8911.104",
+    "printout": "3 tens. fase-tierra",
+    "teax": "3 ph-to-gnd voltages",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.8911.106",
+    "printout": "ninguna",
+    "teax": "None",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.8911.111",
+    "printout": "activo",
+    "teax": "active",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.8911.130",
+    "printout": "2",
+    "teax": "2",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.8911.136",
+    "printout": "Transformador tensión",
+    "teax": "Voltage transformer",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.3811.103",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.3811.108",
+    "printout": "U L1",
+    "teax": "VA",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.3812.103",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.3812.108",
+    "printout": "U L2",
+    "teax": "VB",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.3813.103",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.3813.108",
+    "printout": "U L3",
+    "teax": "VC",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.2521.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.2521.101",
+    "printout": "50,0 V",
+    "teax": "50",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.2521.102",
+    "printout": "0,75",
+    "teax": "0.75",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.2521.6",
+    "printout": "5 s",
+    "teax": "5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.2581.1",
+    "printout": "off",
+    "teax": "Off",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.2581.6",
+    "printout": "5 s",
+    "teax": "5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.2461.1",
+    "printout": "off",
+    "teax": "Off",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.2461.3",
+    "printout": "27,5 V",
+    "teax": "27.5",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.2461.6",
+    "printout": "5 s",
+    "teax": "5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "11.941.2641.101",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "81.2701.175",
+    "printout": "Valores secund.",
+    "teax": "Secondary values",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "81.2701.176",
+    "printout": "COMTRADE 1999",
+    "teax": "Comtrade 1999",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "81.2701.1",
+    "printout": "on",
+    "teax": "on",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 25,
+    "id": "81.791.2761.130",
+    "printout": "con arranque",
+    "teax": "Start with pickup",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "81.791.2761.131",
+    "printout": "con orden disparo",
+    "teax": "Store with trip",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "81.791.2761.111",
+    "printout": "5 s",
+    "teax": "5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "81.791.2761.112",
+    "printout": "0,25 s",
+    "teax": "0.25",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "81.791.2761.113",
+    "printout": "0,1 s",
+    "teax": "0.1",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "81.791.2761.116",
+    "printout": "0,5 s",
+    "teax": "0.5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 25,
+    "id": "81.791.2761.140",
+    "printout": "2 kHz",
+    "teax": "2 kHz",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 25,
+    "id": "81.791.2761.141",
+    "printout": "1 kHz",
+    "teax": "1 kHz",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 25,
+    "id": "81.791.2761.129",
+    "printout": "no",
+    "teax": "No",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 25,
+    "id": "81.791.2761.132",
+    "printout": "no",
+    "teax": "No",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 26,
+    "id": "81.1591.2731.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 26,
+    "id": "81.1591.10081.161",
+    "printout": "10 MB",
+    "teax": "10",
+    "unidad_teax": "MB",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "81.1591.10081.102",
+    "printout": "41 KB",
+    "teax": "41",
+    "unidad_teax": "KB",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "81.1591.10081.103",
+    "printout": "224",
+    "teax": "224",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "81.1591.10081.111",
+    "printout": "1 min",
+    "teax": "1",
+    "unidad_teax": "min",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "81.1591.10081.112",
+    "printout": "1 s",
+    "teax": "1",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "81.1591.10081.113",
+    "printout": "0,3 min",
+    "teax": "0.3",
+    "unidad_teax": "min",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "81.1591.10081.116",
+    "printout": "0,3 min",
+    "teax": "0.3",
+    "unidad_teax": "min",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "81.1591.10081.139",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "81.1591.10081.140",
+    "printout": "5 Períodos",
+    "teax": "5",
+    "unidad_teax": "cycles",
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 26,
+    "id": "81.1591.10081.166",
+    "printout": "1 min",
+    "teax": "1",
+    "unidad_teax": "min",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.9451.101",
+    "printout": "361,2 A",
+    "teax": "361.2",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.9451.102",
+    "printout": "3,3 kV",
+    "teax": "3300",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.9451.103",
+    "printout": "2,06 MVA",
+    "teax": "2064535.14",
+    "unidad_teax": "VA",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.9451.149",
+    "printout": "compensado",
+    "teax": "ptcoil",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.9451.158",
+    "printout": "no invertido",
+    "teax": "not reversed",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.11161.104",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.11161.105",
+    "printout": "2",
+    "teax": "2",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.11161.106",
+    "printout": "2",
+    "teax": "2",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.11161.107",
+    "printout": "5",
+    "teax": "5",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.11161.108",
+    "printout": "3 s",
+    "teax": "3",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.11161.109",
+    "printout": "1 min",
+    "teax": "1",
+    "unidad_teax": "min",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.11161.110",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.11161.111",
+    "printout": "50 %",
+    "teax": "50",
+    "unidad_teax": "%",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1781.11161.112",
+    "printout": "6,5",
+    "teax": "6.5",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1711.11131.102",
+    "printout": "11,36 A",
+    "teax": "11.3599993184",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1711.11131.3",
+    "printout": "48,5 Hz",
+    "teax": "48.5",
+    "unidad_teax": "Hz",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1711.11131.4",
+    "printout": "1,00 A",
+    "teax": "0.99999994",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1711.11131.103",
+    "printout": "1 s",
+    "teax": "1",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1751.11551.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1751.11551.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1751.11551.101",
+    "printout": "20 s",
+    "teax": "20",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1751.11551.104",
+    "printout": "6,5 I/InObj",
+    "teax": "6.5",
+    "unidad_teax": "I/IrObj",
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1751.11551.102",
+    "printout": "3 s",
+    "teax": "3",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 26,
+    "id": "1251.1751.11551.103",
+    "printout": "2,5 s",
+    "teax": "2.5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.101",
+    "printout": "2,84 A",
+    "teax": "2.8399998296",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.104",
+    "printout": "90 %",
+    "teax": "0.9",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.105",
+    "printout": "90 %",
+    "teax": "0.9",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.112",
+    "printout": "100 s",
+    "teax": "100",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.106",
+    "printout": "1,05",
+    "teax": "1.05",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.110",
+    "printout": "300 s",
+    "teax": "300",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.111",
+    "printout": "300 s",
+    "teax": "300",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.107",
+    "printout": "7,52 A",
+    "teax": "7.5249995485",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.108",
+    "printout": "0,20 A",
+    "teax": "0.199999988",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.109",
+    "printout": "70 K",
+    "teax": "70",
+    "unidad_teax": "K",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.113",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.114",
+    "printout": "Limit. intensidad",
+    "teax": "Limit",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.118",
+    "printout": "40 °C",
+    "teax": "40",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.191.601.117",
+    "printout": "-20 °C",
+    "teax": "-20",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.11281.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.11281.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.661.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.661.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.661.8",
+    "printout": "Onda fundamental",
+    "teax": "Fundcomp",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.661.3",
+    "printout": "28,90 A",
+    "teax": "28.899998266",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.661.6",
+    "printout": "0,1 s",
+    "teax": "0.1",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.691.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.691.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.691.8",
+    "printout": "Onda fundamental",
+    "teax": "Fundcomp",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.691.3",
+    "printout": "3,16 A",
+    "teax": "3.1599998104",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.691.130",
+    "printout": "IEC extre. inversa",
+    "teax": "IEC Extremely Inverse",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.691.131",
+    "printout": "sin retardo",
+    "teax": "None",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1941.691.101",
+    "printout": "2",
+    "teax": "2",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1721.2311.102",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1721.11221.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1721.11221.103",
+    "printout": "6 min",
+    "teax": "6",
+    "unidad_teax": "min",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.2311.121",
+    "printout": "radial",
+    "teax": "radial",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.2311.101",
+    "printout": "0,1 s",
+    "teax": "0.1",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.2311.102",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.2311.103",
+    "printout": "5,00 A",
+    "teax": "4.9999997",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.2311.104",
+    "printout": "50,00 A",
+    "teax": "49.999997",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.2311.105",
+    "printout": "0 °",
+    "teax": "0",
+    "unidad_teax": "°",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.2311.106",
+    "printout": "0 °",
+    "teax": "0",
+    "unidad_teax": "°",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.2311.119",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.12391.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.12391.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.12391.10",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.12391.109",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 27,
+    "id": "1251.1861.12391.8",
+    "printout": "Onda fundamental",
+    "teax": "Fundcomp",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12391.3",
+    "printout": "23,093 V",
+    "teax": "23.0933333333333",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12391.4",
+    "printout": "0,95",
+    "teax": "0.95",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12391.107",
+    "printout": "0,5 s",
+    "teax": "0.5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12391.6",
+    "printout": "10 s",
+    "teax": "10",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12391.101",
+    "printout": "75,0 V",
+    "teax": "75",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12391.104",
+    "printout": "40,0 V",
+    "teax": "40",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.10",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.110",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.108",
+    "printout": "hacia adelante",
+    "teax": "Forward",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.109",
+    "printout": "cos φ",
+    "teax": "CosPhi",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.107",
+    "printout": "0 °",
+    "teax": "0",
+    "unidad_teax": "°",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.102",
+    "printout": "0,15 A",
+    "teax": "0.149999991",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.105",
+    "printout": "2 °",
+    "teax": "2",
+    "unidad_teax": "°",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.106",
+    "printout": "2 °",
+    "teax": "2",
+    "unidad_teax": "°",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.101",
+    "printout": "0,30 A",
+    "teax": "0.299999982",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.103",
+    "printout": "23,093 V",
+    "teax": "23.0933333333333",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.104",
+    "printout": "0,1 s",
+    "teax": "0.1",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1861.12601.6",
+    "printout": "0,05 s",
+    "teax": "0.05",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.11641.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.11641.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.11641.101",
+    "printout": "4,51 A",
+    "teax": "4.5099997294",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.11641.103",
+    "printout": "3 s",
+    "teax": "3",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.11641.102",
+    "printout": "4,51 A",
+    "teax": "4.5099997294",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.11641.6",
+    "printout": "3 s",
+    "teax": "3",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.11641.105",
+    "printout": "2 s",
+    "teax": "2",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11101.46",
+    "printout": "Espiras",
+    "teax": "Winding",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11101.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11101.40",
+    "printout": "95 °C",
+    "teax": "95",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11101.41",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11101.42",
+    "printout": "115 °C",
+    "teax": "115",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11101.43",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11102.46",
+    "printout": "Espiras",
+    "teax": "Winding",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11102.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11102.40",
+    "printout": "95 °C",
+    "teax": "95",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11102.41",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11102.42",
+    "printout": "115 °C",
+    "teax": "115",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11102.43",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11103.46",
+    "printout": "Espiras",
+    "teax": "Winding",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11103.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11103.40",
+    "printout": "95 °C",
+    "teax": "95",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 28,
+    "id": "1251.1701.11103.41",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11103.42",
+    "printout": "115 °C",
+    "teax": "115",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11103.43",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11104.46",
+    "printout": "Espiras",
+    "teax": "Winding",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11104.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11104.40",
+    "printout": "95 °C",
+    "teax": "95",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11104.41",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11104.42",
+    "printout": "115 °C",
+    "teax": "115",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11104.43",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11105.46",
+    "printout": "Espiras",
+    "teax": "Winding",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11105.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11105.40",
+    "printout": "95 °C",
+    "teax": "95",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11105.41",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11105.42",
+    "printout": "115 °C",
+    "teax": "115",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11105.43",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11106.46",
+    "printout": "Espiras",
+    "teax": "Winding",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11106.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11106.40",
+    "printout": "95 °C",
+    "teax": "95",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11106.41",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11106.42",
+    "printout": "115 °C",
+    "teax": "115",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11106.43",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11107.46",
+    "printout": "Cojinete",
+    "teax": "Bearing",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11107.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11107.40",
+    "printout": "80 °C",
+    "teax": "80",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11107.41",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11107.42",
+    "printout": "100 °C",
+    "teax": "100",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11107.43",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11108.46",
+    "printout": "Cojinete",
+    "teax": "Bearing",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11108.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11108.40",
+    "printout": "80 °C",
+    "teax": "80",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11108.41",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11108.42",
+    "printout": "100 °C",
+    "teax": "100",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 29,
+    "id": "1251.1701.11108.43",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11109.46",
+    "printout": "Otros",
+    "teax": "Other",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11109.1",
+    "printout": "off",
+    "teax": "Off",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11109.40",
+    "printout": "100 °C",
+    "teax": "100",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11109.41",
+    "printout": "5 s",
+    "teax": "5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11109.42",
+    "printout": "120 °C",
+    "teax": "120",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11109.43",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11110.46",
+    "printout": "Otros",
+    "teax": "Other",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11110.1",
+    "printout": "off",
+    "teax": "Off",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11110.40",
+    "printout": "100 °C",
+    "teax": "100",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11110.41",
+    "printout": "5 s",
+    "teax": "5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11110.42",
+    "printout": "120 °C",
+    "teax": "120",
+    "unidad_teax": "°C",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1701.11110.43",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.2671.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.2671.115",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.2671.113",
+    "printout": "10 s",
+    "teax": "10",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.2671.102",
+    "printout": "0,83 A",
+    "teax": "0.833333283333333",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.2671.103",
+    "printout": "0,83 A",
+    "teax": "0.833333283333333",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.2671.101",
+    "printout": "340,0 V",
+    "teax": "340",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.2671.107",
+    "printout": "on",
+    "teax": "on",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.2671.106",
+    "printout": "3 s",
+    "teax": "3",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1801.15241.101",
+    "printout": "0,2 %",
+    "teax": "0.2",
+    "unidad_teax": "%",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.1801.15241.102",
+    "printout": "2 %",
+    "teax": "2",
+    "unidad_teax": "%",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.2311.101",
+    "printout": "0",
+    "teax": "0",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.181.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.181.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.181.9",
+    "printout": "Fase-Fase",
+    "teax": "PhaseToPhase",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.181.8",
+    "printout": "Onda fundamental",
+    "teax": "Fundcomp",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.181.101",
+    "printout": "1 de 3",
+    "teax": "OneOfThree",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.181.3",
+    "printout": "127,0 V",
+    "teax": "127",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.181.4",
+    "printout": "0,95",
+    "teax": "0.95",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.181.6",
+    "printout": "60 s",
+    "teax": "60",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.182.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.182.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.182.9",
+    "printout": "Fase-Fase",
+    "teax": "PhaseToPhase",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.182.8",
+    "printout": "Onda fundamental",
+    "teax": "Fundcomp",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.182.101",
+    "printout": "1 de 3",
+    "teax": "OneOfThree",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.182.3",
+    "printout": "132,0 V",
+    "teax": "132",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.182.4",
+    "printout": "0,95",
+    "teax": "0.95",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 30,
+    "id": "1251.51.182.6",
+    "printout": "5 s",
+    "teax": "5",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.31.2311.101",
+    "printout": "65,0 V",
+    "teax": "65",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.31.2311.109",
+    "printout": "20 mHz",
+    "teax": "0.02",
+    "unidad_teax": "Hz",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.31.61.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.31.61.2",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.31.61.3",
+    "printout": "48,8 Hz",
+    "teax": "48.8",
+    "unidad_teax": "Hz",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.31.61.6",
+    "printout": "600 s",
+    "teax": "600",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.751.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.751.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.751.8",
+    "printout": "Onda fundamental",
+    "teax": "Fundcomp",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.751.3",
+    "printout": "0,10 A",
+    "teax": "0.099999994",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.751.6",
+    "printout": "0,1 s",
+    "teax": "0.1",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.752.1",
+    "printout": "off",
+    "teax": "Off",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.752.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.752.8",
+    "printout": "Onda fundamental",
+    "teax": "Fundcomp",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.752.3",
+    "printout": "120,00 A",
+    "teax": "119.9999928",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.752.6",
+    "printout": "0,3 s",
+    "teax": "0.3",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.781.1",
+    "printout": "off",
+    "teax": "Off",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.781.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.781.8",
+    "printout": "Onda fundamental",
+    "teax": "Fundcomp",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.781.3",
+    "printout": "120,00 A",
+    "teax": "119.9999928",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.781.108",
+    "printout": "IEC inversa normal",
+    "teax": "IEC Normal Inverse",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.781.109",
+    "printout": "Emulación disco",
+    "teax": "Inverse Reset",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.1731.781.101",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.281.901.1",
+    "printout": "on",
+    "teax": "On",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.281.901.2",
+    "printout": "no",
+    "teax": "no",
+    "unidad_teax": null,
+    "estado": "coincide literal"
+  },
+  {
+    "pagina": 31,
+    "id": "1251.281.901.6",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "201.2311.101",
+    "printout": "600 A",
+    "teax": "600",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 31,
+    "id": "201.2311.102",
+    "printout": "3,3 kV",
+    "teax": "3300",
+    "unidad_teax": "V",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 32,
+    "id": "201.2311.112",
+    "printout": "0,20 A",
+    "teax": "0.199999988",
+    "unidad_teax": "A",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 32,
+    "id": "201.5341.103",
+    "printout": "con I<",
+    "teax": "accelarated",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "201.4261.101",
+    "printout": "0,15 s",
+    "teax": "0.15",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 32,
+    "id": "201.4261.105",
+    "printout": "siempre",
+    "teax": "always",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "201.6541.101",
+    "printout": "0,3 s",
+    "teax": "0.3",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 32,
+    "id": "201.6541.102",
+    "printout": "0 s",
+    "teax": "0",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 32,
+    "id": "201.4201.101",
+    "printout": "SBO con retroaviso",
+    "teax": "sbo-with-enhanced-security",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "201.4201.102",
+    "printout": "30 s",
+    "teax": "30",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 32,
+    "id": "201.4201.103",
+    "printout": "1 s",
+    "teax": "1",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 32,
+    "id": "201.4201.104",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "201.4201.105",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "201.4201.106",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "201.4201.107",
+    "printout": "sí",
+    "teax": "yes",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "201.6151.101",
+    "printout": "0,1 s",
+    "teax": "0.1",
+    "unidad_teax": "s",
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 32,
+    "id": "201.6151.102",
+    "printout": "falso",
+    "teax": "false",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "201.6151.103",
+    "printout": "falso",
+    "teax": "false",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "1341.1771.2311.103",
+    "printout": "Puerto F",
+    "teax": "PortF",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "1341.1771.2311.105",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 32,
+    "id": "1341.1771.2311.106",
+    "printout": "1",
+    "teax": "1",
+    "unidad_teax": null,
+    "estado": "coincide a precisión impresa"
+  },
+  {
+    "pagina": 32,
+    "id": "1341.1771.11611.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "1341.1771.11612.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "1341.1771.11613.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "1341.1771.11614.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 32,
+    "id": "1341.1771.11615.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 33,
+    "id": "1341.1771.11616.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 33,
+    "id": "1341.1771.11617.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 33,
+    "id": "1341.1771.11618.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 33,
+    "id": "1341.1771.11619.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 33,
+    "id": "1341.1771.11621.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 33,
+    "id": "1341.1771.11622.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  },
+  {
+    "pagina": 33,
+    "id": "1341.1771.11623.102",
+    "printout": "Pt 100",
+    "teax": "Pt100",
+    "unidad_teax": null,
+    "estado": "sin comparación automática"
+  }
+]

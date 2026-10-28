@@ -129,6 +129,8 @@ def parse_csv(text: str) -> S4Csv:
                     title = f"Setting Group {m.group(1)}"
             if title.startswith("Device:"):
                 out.device = title.split(";")[1].strip() if ";" in title else ""
+                if re.fullmatch(r"TAG\W*", out.device, re.I):
+                    out.device = ""  # el propio CSV declara un TAG incompleto
                 continue
             if re.search(r"\d{4} at \d", title):
                 out.exported = title

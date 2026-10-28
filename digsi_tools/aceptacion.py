@@ -43,7 +43,10 @@ class Aceptacion:
 
     @property
     def aprobada(self) -> bool:
-        return not self.no_explicadas
+        return (self.ajustes_comparados > 0
+                and self.ajustes_iguales / self.ajustes_comparados >= 0.95
+                and not self.no_explicadas
+                and not any(i.clase in ("estructural", "no comparable") for i in self.items))
 
     def resumen(self) -> dict[str, int]:
         return dict(Counter(i.clase for i in self.items))
@@ -79,7 +82,8 @@ def justificacion(elemento: str, justificadas: list[tuple]) -> str | None:
 
 def evaluar(gen: DeviceModel, ref: DeviceModel, justificadas: list[tuple] | None = None) -> Aceptacion:
     ac = Aceptacion()
-    justificadas = cargar_justificadas() if justificadas is None else justificadas
+    # Las excepciones EESS no son válidas para cualquier referencia.
+    justificadas = [] if justificadas is None else justificadas
     lln0 = Counter()
     for p in pair_functions(gen, ref):
         name = (p.a or p.b).name

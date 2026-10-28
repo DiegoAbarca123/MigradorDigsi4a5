@@ -39,11 +39,42 @@ Opcional: análisis narrativo de Gemini, que recibe solo el informe (no los .tea
 `enum:A=x|B=y`, `scale:factor`. Las filas marcadas *VERIFICAR* son una base inicial y deben revisarse.
 Para otra familia (7SA, 7UT…), crear un nuevo CSV con el mismo formato.
 
+El generador `.dex + CSV → .teax` utiliza actualmente el perfil **7SJ62 motor → 7SK82**.
+Las convenciones EESS son opcionales y están desactivadas por defecto (`--convenciones-eess` para activarlas).
+
+La migración predeterminada conserva los valores de DIGSI 4, incluidas las relaciones TC/TP. Los planos se
+contrastan en el informe y no sobrescriben los ajustes del origen. Se mantienen las conversiones necesarias
+de unidades y bases, pero no se redondean al paso de la plantilla ni se sustituyen 2 s por 3 s o 0,010 A por 0,150 A.
+Un valor conservado fuera del rango de la plantilla queda señalado para comprobar su admisibilidad en
+DIGSI 5; escribirlo no acredita que sea válido. Las equivalencias funcionales, como infinito y bloqueo de
+operación, se documentan aparte y no representan igualdad numérica. El inventario de cobertura conserva
+también los parámetros todavía sin transferencia, con su valor original.
+No se reutilizan automáticamente sus excepciones al comparar con otra referencia.
+Las entradas con grupos distintos de A y los destinos con múltiples grupos se rechazan hasta implementar
+su correspondencia explícita; no se replica un mismo valor entre grupos.
+
+La aprobación exige ajustes comparables, al menos un 95 % de coincidencia y ausencia de diferencias
+sin explicar o pendientes estructurales. Si generado y referencia usan primarios/secundarios distintos,
+el conteo global se señala como no comparable; la auditoría normaliza las reglas con circuito TC/TP conocido.
+La importación real en DIGSI 5 sigue siendo una comprobación independiente.
+
 ## Pendiente (requiere archivos reales)
 - CFC: hoy se compara como texto; un parser por chart/bloque daría diferencias más limpias.
-- Lector `.DEX` y matriz de asignación de E/S (Etapa 3).
-- Archivo importable directo a DIGSI 5 (Etapa 4).
+- El lector `.dex` y CSV y el escritor `.teax` ya están implementados. El `.dex` aporta metadatos;
+  el CSV es necesario para recuperar los ajustes.
+- Traducción general de E/S y CFC, soporte multigrupo y validación de importación en DIGSI 5.
+- Perfiles adicionales de equipos: requieren pares S4/S5 y reglas verificadas, no basta reutilizar el perfil motor.
 
 ## Pruebas
 `.venv\Scripts\python -m pytest tests`
 (con `.teax` reales: definir `DIGSI_EJEMPLOS=<carpeta>` o copiarlos a `ejemplos/`)
+
+Las pruebas también encuentran los casos archivados en `trabajos/migraciones/` cuando no hay `.teax`
+en `ejemplos/`. No requieren rutas personales en Downloads. Estas entradas locales no están versionadas.
+La prueba independiente contra la referencia que no es EESS se documenta en [docs/PRUEBA_721.md](docs/PRUEBA_721.md).
+
+Con una referencia terminada, el flujo incorpora automáticamente funciones ausentes,
+etapas compatibles y la variante de subtensión trifásica cuando las reglas de origen
+las requieren. La prueba actualizada y sus límites están en
+[docs/AMPLIACION_AUTOMATICA_PLANTILLA.md](docs/AMPLIACION_AUTOMATICA_PLANTILLA.md).
+La incorporación no equivale a aprobar los valores heredados ni a validar la importación.

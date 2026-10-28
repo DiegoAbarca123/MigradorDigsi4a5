@@ -1,19 +1,21 @@
 origen;regla;s5_funcion;s5_bloque;s5_ajuste;n;notas
-# Origen: dirección S4 (0204), expresión (=0204*2), dato de plano (plano:tc_neutro.primario_a) o literal (lit:texto).
+# Origen: dirección S4 (0204), expresión (=0204*2), dato de plano (0217) o literal (lit:texto).
 # Regla: directo | onoff | kv_a_v | min_a_s | pct_a_pu | div_sqrt3 | inf_max (∞ -> máximo S5) | finito (On si no es ∞) | enum(a=b|c=d) | si_existe(texto)
 # s5_funcion: expresión regular sobre el tipo de función S5 (applicationLibItemName); s5_bloque y s5_ajuste: nombres en DIGSI 5; n: ocurrencia si el nombre se repite en el bloque.
 # ---------------- Datos del sistema / puntos de medida
+0103;grupo_unico;AppType_SP11#aplicacion;General;Activat. of settings group;1;S4 cambio de grupos Disabled: grupo A único → grupo 1 fijo. Manual S4 cap.2.1.5.2 y S5 pp.178-180. Requiere destino de un solo grupo; no se modifica Number settings groups de solo lectura
+0276;celsius_si;AppType_SP11#aplicacion;Localization;Unit system;1;S5 p.273: Celsius se presenta mediante SI. Se escribe solo si el destino ya está en SI; no se convierten globalmente otras magnitudes
 0204;directo;MUCurrent_3ph;CT 3-phase;Rated primary current;1;TC de fases (A primarios)
 0205;enum(5=5A|1=1A);MUCurrent_3ph;CT 3-phase;Rated secondary current;1;
 0204;directo;MUCurrent_3ph;CT 1;Rated primary current;1;
 0204;directo;MUCurrent_3ph;CT 2;Rated primary current;1;
 0204;directo;MUCurrent_3ph;CT 3;Rated primary current;1;
 0201;enum(towards Line=yes|towards Busbar=no);MUCurrent_3ph;CT 3-phase;Neutr.point in dir.of ref.obj;1;
-plano:tc_neutro.primario_a;si_existe(3-phase + IN-separate);MUCurrent_3ph;CT 3-phase;CT connection;1;Con TC toroidal propio el IN se mide separado
-plano:tc_neutro.primario_a;directo;MUCurrent_3ph;CT 3-phase;Rated primary current;2;TC de neutro: el plano prevalece sobre 0217
-plano:tc_neutro.secundario_a;enum(5=5A|1=1A);MUCurrent_3ph;CT 3-phase;Rated secondary current;2;
-plano:tc_neutro.primario_a;directo;MUCurrent_3ph;CT 4;Rated primary current;1;
-plano:tc_neutro.primario_a;si_existe(IN);MUCurrent_3ph;CT 4;Phase;1;
+0251;enum(IL1, IL2, IL3, (IE)=3-phase + IN-separate);MUCurrent_3ph;CT 3-phase;CT connection;1;Con TC toroidal propio el IN se mide separado
+0217;directo;MUCurrent_3ph;CT 3-phase;Rated primary current;2;TC de neutro: conservar 0217 del origen S4
+0218;enum(5=5A|1=1A);MUCurrent_3ph;CT 3-phase;Rated secondary current;2;
+0217;directo;MUCurrent_3ph;CT 4;Rated primary current;1;
+0251;enum(IL1, IL2, IL3, (IE)=IN);MUCurrent_3ph;CT 4;Phase;1;
 0202;kv_a_v;MUVoltage_3ph;VT 3-phase;Rated primary voltage;1;
 0203;directo;MUVoltage_3ph;VT 3-phase;Rated secondary voltage;1;
 0213;enum(U12, U23, UE=2 ph-to-ph volt. + VN|U12, U23=2 ph-to-ph voltages|UL1E, UL2E, UL3E=3 ph-to-gnd voltages|UL1E, UL2E, UL3E, UE=3 ph-to-gnd volt. + VN);MUVoltage_3ph;VT 3-phase;VT connection;1;
@@ -22,12 +24,13 @@ plano:tc_neutro.primario_a;si_existe(IN);MUCurrent_3ph;CT 4;Phase;1;
 8101;onoff;MUCurrent_3ph;Supv. balan. I;Mode;1;
 8104;directo;MUCurrent_3ph;Supv. balan. I;Release threshold;1;
 8105;directo;MUCurrent_3ph;Supv. balan. I;Threshold min/max;1;
+0280;enum(NO=Off);^FNType_MUCurrent_3ph$;Supv. sum I;Mode;1;S4 NO impide vigilancia de suma Holmgreen; YES requiere verificar cableado y parámetros
 8101;onoff;MUVoltage_3ph;Supv. balan. V;Mode;1;
 8102;directo;MUVoltage_3ph;Supv. balan. V;Release threshold;1;
 8103;directo;MUVoltage_3ph;Supv. balan. V;Threshold min/max;1;
 # ---------------- Interruptor
 1102;directo;FGType_Breaker_3pol#grupo;General;Rated normal current;1;S4 "Full Scale Current"
-0202;kv_a_v;FGType_Breaker_3pol#grupo;General;Rated voltage;1;
+1101;kv_a_v;FGType_Breaker_3pol#grupo;General;Rated voltage;1;
 0212;directo;FGType_Breaker_3pol#grupo;General;Current thresh. CB open;1;
 0210;directo;FGType_Breaker_3pol#grupo;Circuit break.;Output time;1;Duración mínima de orden de disparo
 # ---------------- Motor: datos generales y réplica térmica del rotor
@@ -39,28 +42,28 @@ plano:tc_neutro.primario_a;si_existe(IN);MUCurrent_3ph;CT 4;Phase;1;
 =4306+4307;directo;FN0_FGMotor;Th.repli.rotor;Perm.no. of cold starts;1;S4 guarda (frío - caliente)
 4308;directo;FN0_FGMotor;Th.repli.rotor;Factor T-const. standstill;1;
 4309;directo;FN0_FGMotor;Th.repli.rotor;Factor T-const. at oper.;1;
-4303;limitar;FN0_FGMotor;Th.repli.rotor;Starting time;1;4303 = 2 s fuera de rango (3-320 s): se ajusta al mínimo (informe homologación Tabla 3-20)
+4303;directo;FN0_FGMotor;Th.repli.rotor;Starting time;1;Conservar el tiempo S4 sin limitar; registrar cualquier incompatibilidad de rango
 4304;directo;FN0_FGMotor;Th.repli.rotor;Equilibrium time;1;min
 4106;directo;FN0_FGMotor;Th.repli.rotor;Tempr.thres. cold motor;1;%
 0235;enum(NO=no|YES=yes);FN0_FGMotor;Th.repli.rotor;Storage of thermal replica;1;
 1107;directo;Motor_Monitor;State detect.;Curr.thres.starting;1;
 4311;onoff;FGType_Motor#grupo;49R Overl.rot.;Mode;1;
 # ---------------- 48 / 66 / bloqueo de rotor
-4101;onoff;StartTimeSV;Inverse-T 1;Mode;1;
+estado:0141&4101;habilitar;StartTimeSV;Inverse-T 1;Mode;1;
 =4102/4305;directo;StartTimeSV;Inverse-T 1;Start.cur./mot.rated cur.;1;I arranque / I nominal motor (informe Tabla 3-8)
 4104;directo;StartTimeSV;Inverse-T 1;Locked rotor oper. delay;1;
 4103;directo;StartTimeSV;Inverse-T 1;Max.start.time,cold motor;1;
 4105;directo;StartTimeSV;Inverse-T 1;Max.str.time, warm motor;1;
-4301;onoff;Motor_RestartInhibit;Thermal stage;Mode;1;
+estado:0143&4301;habilitar;Motor_RestartInhibit;Thermal stage;Mode;1;
 4310;directo;Motor_RestartInhibit;Thermal stage;Min. restart inhibit time;1;min
-4401;onoff;FGType_Motor#grupo;Load-jam prot.;Mode;1;
+estado:0144&4401;habilitar;FGType_Motor#grupo;Load-jam prot.;Mode;1;
 4402;directo;FGType_Motor#grupo;Load-jam prot.;Threshold for operate;1;
 4403;directo;FGType_Motor#grupo;Load-jam prot.;Operate delay;1;
 4404;directo;FGType_Motor#grupo;Load-jam prot.;Threshold for warning;1;
 4405;directo;FGType_Motor#grupo;Load-jam prot.;Warning delay;1;
 4406;directo;FGType_Motor#grupo;Load-jam prot.;Release delay;1;
 # ---------------- 49 sobrecarga térmica
-4201;onoff;TOLP;49 Th.overl. 1;Mode;1;
+estado:0142&4201;habilitar;TOLP;49 Th.overl. 1;Mode;1;
 =4202*0205/4305;directo;TOLP;49 Th.overl. 1;K-factor;1;S4: k referido a I nominal del TC; S5: referido a I nominal del motor
 4203;min_a_s;TOLP;49 Th.overl. 1;Thermal time constant;1;
 =4203*60*4207;directo;TOLP;49 Th.overl. 1;Cooling time constant;1;τ enfriamiento = τ × Kt (motor parado)
@@ -70,49 +73,49 @@ plano:tc_neutro.primario_a;si_existe(IN);MUCurrent_3ph;CT 4;Phase;1;
 =2.5*4305;exacto;TOLP;49 Th.overl. 1;Imax thermal;1;Valor por defecto DIGSI 5: 2.5 × I nominal motor
 0235;enum(NO=no|YES=yes);TOLP;49 Th.overl. 1;Storage of thermal replica;1;
 # ---------------- 50/51 fases
-1204;finito;3ph_overcurrent;Definite-T 1;Mode;1;I> = ∞ -> etapa desactivada
+estado:1201&1204;habilitar_finito;3ph_overcurrent;Definite-T 1;Mode;1;I> = ∞ -> etapa desactivada
 1204;directo;3ph_overcurrent;Definite-T 1;Threshold;1;
 1205;directo;3ph_overcurrent;Definite-T 1;Operate delay;1;
-1207;finito;3ph_overcurrent;Inverse-T 1;Mode;1;
+estado:1201&1207;habilitar_finito;3ph_overcurrent;Inverse-T 1;Mode;1;
 1207;directo;3ph_overcurrent;Inverse-T 1;Threshold;1;
 1208;directo;3ph_overcurrent;Inverse-T 1;Time dial;1;
-1211;enum(Normal Inverse=IEC Normal Inverse|Very Inverse=IEC Very Inverse|Extremely Inverse=IEC Extremely Inverse|Long Inverse=IEC Long Inverse);3ph_overcurrent;Inverse-T 1;Type of character. curve;1;
+estado:0112&1211;curva_iec;3ph_overcurrent;Inverse-T 1;Type of character. curve;1;Manual S5 V06 p.351: familia IEC y curva de origen; no interpretar ANSI como IEC
 # ---------------- 50N/51N: en S4 la protección "1Phase" usa la entrada IN (toroidal); en S5 va en OC-gnd con IN separado
-2701;onoff;Gnd_overcurrent;Definite-T 1;Mode;1;S4 1301 (tierra residual) está OFF; se migra la función 1 fase
+estado:0127&2701;habilitar;Gnd_overcurrent;Definite-T 1;Mode;1;S4 1301 (tierra residual) está OFF; se migra la función 1 fase
 2706;directo;Gnd_overcurrent;Definite-T 1;Threshold;1;
 2707;directo;Gnd_overcurrent;Definite-T 1;Operate delay;1;
-2703;finito;Gnd_overcurrent;Definite-T 2;Mode;1;
+estado:0127&2701&2703;habilitar_finito;Gnd_overcurrent;Definite-T 2;Mode;1;Respetar habilitadores globales también en la segunda etapa
 # ---------------- 59 sobretensión (27 desactivada en S4: 5101 OFF)
-5001;onoff;Overvoltage_3ph;Definite-T 1;Mode;1;
+estado:0150&5001;habilitar;Overvoltage_3ph;Definite-T 1;Mode;1;
 5003;directo;Overvoltage_3ph;Definite-T 1;Threshold;1;
 5004;directo;Overvoltage_3ph;Definite-T 1;Operate delay;1;
 5017;directo;Overvoltage_3ph;Definite-T 1;Dropout ratio;1;
-5001;onoff;Overvoltage_3ph;Definite-T 2;Mode;1;
+estado:0150&5001;habilitar;Overvoltage_3ph;Definite-T 2;Mode;1;
 5006;directo;Overvoltage_3ph;Definite-T 2;Threshold;1;
 5007;directo;Overvoltage_3ph;Definite-T 2;Operate delay;1;
 5018;directo;Overvoltage_3ph;Definite-T 2;Dropout ratio;1;
 0614;enum(Uph-ph=PhaseToPhase|Uph-e=PhaseToGround);Overvoltage_3ph;Definite-T 1;Measured value;1;
 0614;enum(Uph-ph=PhaseToPhase|Uph-e=PhaseToGround);Overvoltage_3ph;Definite-T 2;Measured value;1;
-5101;onoff;Undervoltage;Definite-T 1;Mode;1;
-5101;onoff;Undervoltage;Definite-T 2;Mode;1;
+estado:0150&5101;habilitar;Undervoltage;Definite-T 1;Mode;1;
+estado:0150&5101;habilitar;Undervoltage;Definite-T 2;Mode;1;
 # ---------------- 81 subfrecuencia
-5421;enum(ON - underfrequency stage=On|OFF=Off);UFQP;Stage 1;Mode;1;
+estado:0154&5401&5421;habilitar_subfrecuencia;UFQP;Stage 1;Mode;1;
 5403;directo;UFQP;Stage 1;Threshold;1;
 5405;inf_max;UFQP;Stage 1;Operate delay;1;T = ∞ -> máximo del rango S5
 5405;inf_si;UFQP;Stage 1;Operate & flt.rec. blocked;1;T = ∞ en S4 = solo aviso (informe Tabla 3-11)
-5422;enum(ON - underfrequency stage=On|ON - overfrequency stage=On|OFF=Off);UFQP;Stage 2;Mode;1;
-5423;enum(ON - underfrequency stage=On|ON - overfrequency stage=On|OFF=Off);UFQP;Stage 3;Mode;1;
-5424;enum(ON - underfrequency stage=On|ON - overfrequency stage=On|OFF=Off);UFQP;Stage 4;Mode;1;
+estado:0154&5401&5422;habilitar_subfrecuencia;UFQP;Stage 2;Mode;1;
+estado:0154&5401&5423;habilitar_subfrecuencia;UFQP;Stage 3;Mode;1;
+estado:0154&5401&5424;habilitar_subfrecuencia;UFQP;Stage 4;Mode;1;
 5402;directo;UFQP;General;Minimum voltage;1;
 5415;directo;UFQP;General;Dropout differential;1;
 # ---------------- 67Ns falla a tierra sensible
 3113;directo;dir_sens_GFP;3I0> cos/sinφ1;3I0> threshold value;1;IEE>>
 3114;directo;dir_sens_GFP;3I0> cos/sinφ1;Operate delay;1;
-3109;div_sqrt3;dir_sens_GFP;3I0> cos/sinφ1;V0> threshold value;1;Uen -> V0 = Uen/√3
+=3109*0206/3;directo;dir_sens_GFP;3I0> cos/sinφ1;V0> threshold value;1;Uen -> V0 = Uen * factor 0206 / 3
 3115;enum(Forward=Forward|Reverse=Reverse|Non-Directional=Non-directional);dir_sens_GFP;3I0> cos/sinφ1;Directional mode;1;
-3125;enum(COS phi=CosPhi|SIN phi=SinPhi);dir_sens_GFP;3I0> cos/sinφ1;Dir. measuring method;1;
+estado:0130&3125;metodo_direccional;dir_sens_GFP;3I0> cos/sinφ1;Dir. measuring method;1;
 3124;directo;dir_sens_GFP;3I0> cos/sinφ1;φ correction;1;
-3109;div_sqrt3;dir_sens_GFP;V0> 1;Threshold;1;
+=3109*0206/3;directo;dir_sens_GFP;V0> 1;Threshold;1;
 3111;directo;dir_sens_GFP;V0> 1;Pickup delay;1;
 3112;directo;dir_sens_GFP;V0> 1;Operate delay;1;
 3106;directo;dir_sens_GFP;V0> 1;V< faulty ph-to-gnd volt.;1;
@@ -130,7 +133,7 @@ plano:tc_neutro.primario_a;si_existe(IN);MUCurrent_3ph;CT 4;Phase;1;
 =0202*1000/0203;exacto;MUVoltage_3ph;VT 1;Rat;1;
 =0202*1000/0203;exacto;MUVoltage_3ph;VT 2;Rat;1;
 =0202*1000/0203;exacto;MUVoltage_3ph;VT 3;Rat;1;
-plano:tc_neutro.rat;exacto;MUCurrent_3ph;CT 4;Rat;1;relación del toroidal (plano)
+=0217/0218;exacto;MUCurrent_3ph;CT 4;Rat;1;Relación del toroidal S4; planos solo para contraste
 # ---------------- Valores de funciones/etapas desactivadas en S4 (se migran para que al activarlas queden correctas)
 5103;directo;Undervoltage;Definite-T 1;Threshold;1;27 desactivada en S4 (5101 OFF)
 5106;directo;Undervoltage;Definite-T 1;Operate delay;1;
@@ -145,7 +148,7 @@ plano:tc_neutro.rat;exacto;MUCurrent_3ph;CT 4;Rat;1;relación del toroidal (plan
 1108;enum(not reversed=not reversed|reversed=reversed);FN0_FGMotor;General;P, Q sign;1;
 1210;enum(Instantaneous=None|Disk Emulation=Disk emulation);3ph_overcurrent;Inverse-T 1;Reset;1;Característica de reposición de la etapa inversa
 # ---------------- Función flexible Flx01 (df/dt descendente) -> 81R nativa
-Flx 01:Flexible Function;onoff;FreqChgRte;df/dt falling1;Mode;1;S4 Flx01 'Rate of Frequency Change (df/dt) falling'
+estado:Flx 01:Flexible Function&Flx 01:Selection of Measured Quantity;dfdt_descendente;FreqChgRte;df/dt falling1;Mode;1;Manual S5 V06 cap.6.37: selección explícita de df/dt descendente y estado S4
 Flx 01:Pickup Threshold;directo;FreqChgRte;df/dt falling1;Threshold;1;
 Flx 01:Trip Time Delay;directo;FreqChgRte;df/dt falling1;Operate delay;1;
 # ---------------- 67Ns etapa IEE> (S4 3117/3118): desactivada (T = ∞) pero con sus valores
@@ -156,12 +159,12 @@ Flx 01:Trip Time Delay;directo;FreqChgRte;df/dt falling1;Operate delay;1;
 # ---------------- 27: criterio de corriente (S4 usa el umbral de interruptor cerrado)
 5120;onoff;Undervoltage;General;Current-flow criterion;1;S4 'Current Supervision'
 0212;directo;Undervoltage;General;Threshold I>;1;S4 0212 'Closed Breaker Min. Current Threshold'
-# ---------------- Punto de medida I-1ph (si se conserva en la plantilla): TC de neutro del plano
-plano:tc_neutro.primario_a;directo;MUCurrent_1ph;General;Rated primary current;1;el plano prevalece sobre 0217
-plano:tc_neutro.secundario_a;enum(5=5A|1=1A);MUCurrent_1ph;General;Rated secondary current;1;el plano prevalece sobre 0218
-plano:tc_neutro.primario_a;directo;MUCurrent_1ph;CT 1;Rated primary current;1;
-plano:tc_neutro.rat;exacto;MUCurrent_1ph;CT 1;Rat;1;
-3123;limitar(min=0.15);dir_sens_GFP;3I0> cos/sinφ1;Min.polar.3I0> for dir.det.;1;0,010 A bajo el mínimo de la entrada IN de protección (0,15 A): se ajusta al mínimo (informe Tablas 3-6 y 3-20)
+# ---------------- Punto de medida I-1ph (si se conserva en la plantilla): TC de neutro del origen S4
+0217;directo;MUCurrent_1ph;General;Rated primary current;1;Conservar 0217 del origen S4
+0218;enum(5=5A|1=1A);MUCurrent_1ph;General;Rated secondary current;1;Conservar 0218 del origen S4
+0217;directo;MUCurrent_1ph;CT 1;Rated primary current;1;
+=0217/0218;exacto;MUCurrent_1ph;CT 1;Rat;1;
+3123;directo;dir_sens_GFP;3I0> cos/sinφ1;Min.polar.3I0> for dir.det.;1;Conservar el umbral S4; no sustituir por el mínimo de la entrada EESS
 # ---------------- 46 carga desequilibrada (S4 0140 = tiempo definido) -> 46 I2 (NSP_DefTime). S5 refiere I2 a la corriente nominal del motor.
 lit:Rated current;directo;NSP_DefTime;General;Reference value;1;Necesario para la conversión: umbral S5 = I2 sec / I nominal motor (4305)
 4001;onoff;NSP_DefTime;Definite-T 1;Mode;1;
@@ -174,3 +177,98 @@ lit:Rated current;directo;NSP_DefTime;General;Reference value;1;Necesario para l
 4012;directo;NSP_DefTime;Definite-T 2;Dropout delay;1;
 # ---------------- 74TC supervisión del circuito de disparo (S4 0182). En S5 hay que agregar la función y rutear sus BI.
 8201;onoff;TCS;General;Mode;1;S4 8201; 0182 indica cuántas BI usa (2 BI: >TripC1 TripRel / >TripC1 Bkr.Rel)
+
+0206;directo;MUVoltage_3ph;VT 3-phase;Matching ratio Vph/VN;1;Factor de adaptación de tensión residual del S4
+
+# Ajustes antes heredados de la plantilla
+0214;directo;MUCurrent_3ph;CT 1;Rated frequency;1;Frecuencia nominal explícita del S4
+0214;directo;MUVoltage_3ph;VT 1;Rated frequency;1;Frecuencia nominal explícita del S4
+0214;directo;MUCurrent_3ph;CT 2;Rated frequency;1;Frecuencia nominal explícita del S4
+0214;directo;MUVoltage_3ph;VT 2;Rated frequency;1;Frecuencia nominal explícita del S4
+0214;directo;MUCurrent_3ph;CT 3;Rated frequency;1;Frecuencia nominal explícita del S4
+0214;directo;MUVoltage_3ph;VT 3;Rated frequency;1;Frecuencia nominal explícita del S4
+0214;directo;MUCurrent_3ph;CT 4;Rated frequency;1;Frecuencia nominal explícita del S4
+0214;directo;MUVoltage_3ph;VT 4;Rated frequency;1;Frecuencia nominal explícita del S4
+0214;directo;MUCurrent_1ph;CT 1;Rated frequency;1;Frecuencia nominal explícita del S4
+0615;enum(Uph-ph=PhaseToPhase|Uph-e=PhaseToGround);Undervoltage;Definite-T 1;Measured value;1;Magnitud seleccionada en el S4
+0615;enum(Uph-ph=PhaseToPhase|Uph-e=PhaseToGround);Undervoltage;Definite-T 2;Measured value;1;Magnitud seleccionada en el S4
+1215;directo;3ph_overcurrent;Definite-T 1;Dropout delay;1;Retardo de reposición explícito
+1221;enum(Fundamental component=Fundcomp|True RMS=TrueRMS);3ph_overcurrent;Definite-T 1;Method of measurement;1;No heredar el método de la plantilla
+1222;enum(Fundamental component=Fundcomp|True RMS=TrueRMS);3ph_overcurrent;Inverse-T 1;Method of measurement;1;No heredar el método de la plantilla
+3121;directo;dir_sens_GFP;General;Dropout delay;1;Retardo de reposición explícito
+3102;directo;dir_sens_GFP;General;Core balance CT- current 1;1;Punto 1 de compensación angular del TC
+3103;directo;dir_sens_GFP;General;CT angle error at I1;1;Error angular del TC exportado
+3104;directo;dir_sens_GFP;General;Core balance CT- current 2;1;Punto 2 de compensación angular del TC
+3105;directo;dir_sens_GFP;General;CT angle error at I2;1;Error angular del TC exportado
+0401;enum(Save with TRIP=Store with trip);RECORDER_DEF;Control;Storage;1;Condición de almacenamiento explícita del S4
+
+# Ajustes generales de la aplicación: antes no indexados
+8301;demanda_periodo;AppType_SP11#aplicacion;General;Average calc. interval;1;Ventana S4 con un subperiodo verificado
+8301;demanda_actualizacion;AppType_SP11#aplicacion;General;Average update interval;1;Periodo y actualización iguales solo con un subperiodo
+8302;enum(On the Hour=hh:00);AppType_SP11#aplicacion;General;Average synchroniz. time;1;
+8311;enum(YES=yes|NO=no);AppType_SP11#aplicacion;General;Min/Max cyclic reset;1;
+8312;directo;AppType_SP11#aplicacion;General;Min/Max reset minute;1;
+8313;directo;AppType_SP11#aplicacion;General;Min/Max reset each;1;
+8314;directo;AppType_SP11#aplicacion;General;Min/Max days until start;1;
+0610;enum(Display Targets on every Pickup=Start with pickup);AppType_SP11#aplicacion;General;Fault-display;1;
+
+# Habilitadores globales y valores latentes demostrados por el origen
+0104;enum(Enabled=on|Disabled=off);RECORDER_DEF;General;Mode;1;Habilitación del registro de perturbaciones
+0117;enum(Disabled=no);3ph_overcurrent;Definite-T 1;Effect. b. cold-load pickup;1;Manual S5 V06 cap.6.3.7: no permitir influencia de carga en frío deshabilitada en S4; Enabled requiere lógica adicional
+0117;enum(Disabled=no);3ph_overcurrent;Inverse-T 1;Effect. b. cold-load pickup;1;Conservar ausencia de influencia de carga en frío también en etapa inversa
+0122;enum(Disabled=Off);FGType_Motor#grupo;Inrush detect.;Mode;1;Manual S5 V06 detección inrush: deshabilitar bloqueo no disponible en S4; no habilitarlo sin traducir umbrales y conexiones
+0122;enum(Disabled=no);FGType_Motor#grupo;Inrush detect.;Blocking with 2. harmonic;1;Conservar deshabilitada la estabilización por segundo armónico
+estado:0131&3101&3109;habilitar_finito;dir_sens_GFP;V0> 1;Mode;1;Configuración y global 67Ns; conservar umbral finito habilitado
+estado:0131&3101&3113;habilitar_finito;dir_sens_GFP;3I0> cos/sinφ1;Mode;1;Configuración y global 67Ns; no heredar Mode de la plantilla
+2704;directo;Gnd_overcurrent;Definite-T 2;Operate delay;1;Retardo latente de la monofásica, sin habilitar el umbral infinito
+estado:1201&1202;habilitar_finito;3ph_overcurrent;Definite-T 2;Mode;1;I>> conserva habilitador global y umbral infinito como Off
+1202;umbral_etapa;3ph_overcurrent;Definite-T 2;Threshold;1;Umbral finito de I>> cuando corresponda
+1203;directo;3ph_overcurrent;Definite-T 2;Operate delay;1;Retardo I>> incluso si la etapa está inactiva
+1220;enum(Fundamental component=Fundcomp|True RMS=TrueRMS);3ph_overcurrent;Definite-T 2;Method of measurement;1;Método de medida I>>
+# Etapas y funciones de biblioteca verificadas del equipo 724, valores desde S4
+estado:1201&1217;habilitar_finito;^FNType_3ph_overcurrent_3pol$;Definite-T 3;Mode;1;I>>> independiente, infinito representado por Off
+1217;umbral_etapa;^FNType_3ph_overcurrent_3pol$;Definite-T 3;Threshold;1;
+1218;directo;^FNType_3ph_overcurrent_3pol$;Definite-T 3;Operate delay;1;
+1219;enum(Fundamental component=Fundcomp|True RMS=TrueRMS);^FNType_3ph_overcurrent_3pol$;Definite-T 3;Method of measurement;1;
+estado:0113&1301&1304;habilitar_finito;^FNType_Gnd_overcurrent$;Definite-T 1;Mode;1;Protección residual independiente de 270x, global OFF domina
+1304;umbral_etapa;^FNType_Gnd_overcurrent$;Definite-T 1;Threshold;1;
+1305;directo;^FNType_Gnd_overcurrent$;Definite-T 1;Operate delay;1;
+1321;enum(Fundamental component=Fundcomp|True RMS=TrueRMS);^FNType_Gnd_overcurrent$;Definite-T 1;Method of measurement;1;
+estado:0113&1301&1302;habilitar_finito;^FNType_Gnd_overcurrent$;Definite-T 2;Mode;1;
+1302;umbral_etapa;^FNType_Gnd_overcurrent$;Definite-T 2;Threshold;1;
+1303;directo;^FNType_Gnd_overcurrent$;Definite-T 2;Operate delay;1;
+1320;enum(Fundamental component=Fundcomp|True RMS=TrueRMS);^FNType_Gnd_overcurrent$;Definite-T 2;Method of measurement;1;
+estado:0113&1301&1317;habilitar_finito;^FNType_Gnd_overcurrent$;Definite-T 3;Mode;1;
+1317;umbral_etapa;^FNType_Gnd_overcurrent$;Definite-T 3;Threshold;1;
+1318;directo;^FNType_Gnd_overcurrent$;Definite-T 3;Operate delay;1;
+1319;enum(Fundamental component=Fundcomp|True RMS=TrueRMS);^FNType_Gnd_overcurrent$;Definite-T 3;Method of measurement;1;
+1315;directo;^FNType_Gnd_overcurrent$;Definite-T 1;Dropout delay;1;Retardo de reposición DMT común S4, etapas separadas
+1315;directo;^FNType_Gnd_overcurrent$;Definite-T 2;Dropout delay;1;
+1315;directo;^FNType_Gnd_overcurrent$;Definite-T 3;Dropout delay;1;
+0251;enum(IL1, IL2, IL3, (IE)=IN (measured));^FNType_Gnd_overcurrent$;General;Measured value;1;Conservar la corriente IE medida en el TC de neutro; no sustituir por suma calculada 3I0
+estado:0154&5401&5424;habilitar_sobrefrecuencia;^FNType_OFQP_A$;Stage 1;Mode;1;F4 es sobrefrecuencia y conserva su estado OFF
+5412;directo;^FNType_OFQP_A$;Stage 1;Threshold;1;51 Hz desde S4, no copiar valor de biblioteca
+5414;directo;^FNType_OFQP_A$;Stage 1;Operate delay;1;30 s desde S4, no copiar valor de biblioteca
+5402;directo;^FNType_OFQP_A$;General;Minimum voltage;1;Umbral de tensión de frecuencia S4 compartido
+5415;directo;^FNType_OFQP_A$;General;Dropout differential;1;Diferencial de reposición de frecuencia S4 compartido
+1223;enum(NO=Off);^FNType_3ph_overcurrent_3pol_Vol_Dep$;V-release 1;Mode;1;Sin influencia de tensión en S4: mantener función dependiente de tensión desactivada, YES requiere traducción completa
+1214;enum(Always=no);^FNType_3ph_overcurrent_3pol$;Definite-T 2;Effect. by AR off/n.ready;1;
+1214;enum(Always=no);^FNType_3ph_overcurrent_3pol$;Definite-T 2;Effected by AR cycle 1;1;
+1214;enum(Always=no);^FNType_3ph_overcurrent_3pol$;Definite-T 2;Effected by AR cycle 2;1;
+1214;enum(Always=no);^FNType_3ph_overcurrent_3pol$;Definite-T 2;Effected by AR cycle 3;1;
+1214;enum(Always=no);^FNType_3ph_overcurrent_3pol$;Definite-T 2;Effected by AR cycle gr. 3;1;
+1216;enum(Always=no);^FNType_3ph_overcurrent_3pol$;Definite-T 3;Effect. by AR off/n.ready;1;
+1216;enum(Always=no);^FNType_3ph_overcurrent_3pol$;Definite-T 3;Effected by AR cycle 1;1;
+1216;enum(Always=no);^FNType_3ph_overcurrent_3pol$;Definite-T 3;Effected by AR cycle 2;1;
+1216;enum(Always=no);^FNType_3ph_overcurrent_3pol$;Definite-T 3;Effected by AR cycle 3;1;
+1216;enum(Always=no);^FNType_3ph_overcurrent_3pol$;Definite-T 3;Effected by AR cycle gr. 3;1;
+1314;enum(Always=no);^FNType_Gnd_overcurrent$;Definite-T 2;Effect. by AR off/n.ready;1;
+1314;enum(Always=no);^FNType_Gnd_overcurrent$;Definite-T 2;Effected by AR cycle 1;1;
+1314;enum(Always=no);^FNType_Gnd_overcurrent$;Definite-T 2;Effected by AR cycle 2;1;
+1314;enum(Always=no);^FNType_Gnd_overcurrent$;Definite-T 2;Effected by AR cycle 3;1;
+1314;enum(Always=no);^FNType_Gnd_overcurrent$;Definite-T 2;Effected by AR cycle gr. 3;1;
+1316;enum(Always=no);^FNType_Gnd_overcurrent$;Definite-T 3;Effect. by AR off/n.ready;1;
+1316;enum(Always=no);^FNType_Gnd_overcurrent$;Definite-T 3;Effected by AR cycle 1;1;
+1316;enum(Always=no);^FNType_Gnd_overcurrent$;Definite-T 3;Effected by AR cycle 2;1;
+1316;enum(Always=no);^FNType_Gnd_overcurrent$;Definite-T 3;Effected by AR cycle 3;1;
+1316;enum(Always=no);^FNType_Gnd_overcurrent$;Definite-T 3;Effected by AR cycle gr. 3;1;

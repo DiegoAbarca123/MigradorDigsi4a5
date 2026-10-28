@@ -120,8 +120,13 @@ def test_pretty_float32():
 
 import os
 import pytest
+from pathlib import Path
 
-EJEMPLOS = os.environ.get("DIGSI_EJEMPLOS", os.path.join(os.path.dirname(__file__), "..", "ejemplos"))
+_ROOT = Path(__file__).resolve().parents[1]
+_ARCHIVO = _ROOT / "trabajos/migraciones/721-PP-012-M_20261008-181627/entradas"
+_EJEMPLOS = _ROOT / "ejemplos"
+EJEMPLOS = os.environ.get("DIGSI_EJEMPLOS", str(
+    _EJEMPLOS if list(_EJEMPLOS.glob("*.teax")) else _ARCHIVO))
 
 
 @pytest.mark.skipif(not os.path.isdir(EJEMPLOS) or len([f for f in os.listdir(EJEMPLOS) if f.endswith(".teax")]) < 2,
@@ -163,7 +168,7 @@ def test_informe_teax_reales():
     assert report_render.to_docx(rep)[:2] == b"PK"
 
 
-DEX_DIR = os.environ.get("DIGSI_DEX", "C:/Users/diego/Downloads/721-PP-012")
+DEX_DIR = os.environ.get("DIGSI_DEX", str(_ARCHIVO))
 
 
 @pytest.mark.skipif(not os.path.isfile(os.path.join(DEX_DIR, "721-PP-012M.csv")), reason="Sin CSV/.dex de 721-PP-012")
@@ -201,11 +206,12 @@ def test_aceptacion_dex_a_teax_721():
     ing = json.load(open(os.path.join(os.path.dirname(__file__), "..", "ejemplos", "721-PP-012",
                                       "ingenieria_planos_referencia.json"), encoding="utf-8"))
     tpl = open(os.path.join(EJEMPLOS, "Siprotec_721-PP-012-M.teax"), "rb").read()
-    res = migracion_dex.migrar(s4, ing, tpl)
+    res = migracion_dex.migrar(s4, ing, tpl, convenciones=migracion_dex.CONV, rutas=migracion_dex.CONV_RUTAS)
     gen = teax_model.build(load_bytes("gen.teax", res.teax))
     ref = teax_model.build(load_path(os.path.join(EJEMPLOS, "EESS_Siprotec_7SK82 - 721-PP-012-M.teax")))
-    ac = aceptacion.evaluar(gen, ref)
-    assert ac.aprobada, [vars(i) for i in ac.no_explicadas]
+    ac = aceptacion.evaluar(gen, ref, justificadas=aceptacion.cargar_justificadas())
+    assert not ac.no_explicadas, [vars(i) for i in ac.no_explicadas]
+    assert not ac.aprobada  # Persisten acciones estructurales, no es una migración terminada.
     assert ac.ajustes_iguales / ac.ajustes_comparados >= 0.95
     assert all(i.clase == "coincide" for i in ac.items if i.area == "Enrutamiento")
     # El .teax generado sigue siendo un TEA-X válido y relegible.
@@ -222,7 +228,8 @@ def test_reporte_pendientes_721():
     s4 = digsi4_csv.load_csv_bytes(open(os.path.join(DEX_DIR, "721-PP-012M.csv"), "rb").read())
     ing = json.load(open(os.path.join(os.path.dirname(__file__), "..", "ejemplos", "721-PP-012",
                                       "ingenieria_planos_referencia.json"), encoding="utf-8"))
-    res = migracion_dex.migrar(s4, ing, open(os.path.join(EJEMPLOS, "Siprotec_721-PP-012-M.teax"), "rb").read())
+    res = migracion_dex.migrar(s4, ing, open(os.path.join(EJEMPLOS, "Siprotec_721-PP-012-M.teax"), "rb").read(),
+                              convenciones=migracion_dex.CONV, rutas=migracion_dex.CONV_RUTAS)
     gen = teax_model.build(load_bytes("gen.teax", res.teax))
     md = report_render.to_markdown(reporte_pendientes.build(res, None, s4, ing, gen))
     # Hallazgos que los planos permiten detectar
@@ -258,8 +265,7 @@ def test_carpetas_de_trabajo(tmp_path, monkeypatch):
                          and os.path.isfile(os.path.join(EJEMPLOS, "EESS_Siprotec_7SK82 - 721-PP-012-M.teax"))),
                     reason="Sin archivos reales de 721-PP-012")
 def test_auditoria_ajustes_721():
-    """Todos los ajustes escritos coinciden con el recálculo desde el .dex, y ninguno contradice a la referencia
-    salvo los estructurales conocidos. Incluye las correcciones detectadas por la auditoría (81R, 3I0> 1, 27, I-1ph)."""
+    """El recálculo sigue al S4; una referencia EESS no activa excepciones implícitas."""
     import json
     from digsi_tools import auditoria, digsi4_csv, migracion_dex, reporte_pendientes
     from digsi_tools.teax_writer import TeaxDoc
@@ -272,9 +278,8 @@ def test_auditoria_ajustes_721():
     au = auditoria.auditar(s4, res, tpl, ref, {}, reporte_pendientes._origenes_mapeados())
     assert au.resumen["Escrito ≠ recalculado"] == 0
     h = au.hojas["Migrados vs referencia"]
-    distintos = h[h["vs referencia"] == "Escrito ≠ referencia"]
-    assert set(distintos["control vs .dex"].str.startswith("no aplicado")) <= {True}   # solo estructurales
-    assert au.resumen["Cambios de la referencia no cubiertos"] <= 1                    # memoria del Slow-scan
+    assert au.resumen["≠ referencia con justificación"] == 0
+    assert not h.empty
     gen = TeaxDoc(res.teax)
     v = lambda fn, b, n: gen.current(gen.find_setting(fn, b, n)[0])
     assert v("FreqChgRte", "df/dt falling1", "Operate delay") == "3600"
@@ -283,7 +288,10 @@ def test_auditoria_ajustes_721():
     assert gen.validar_rutas() == []                                                   # rutas aceptadas por DIGSI 5
 
 
-DIR_724 = os.environ.get("DIGSI_724", "C:/Users/diego/Downloads/724-PP-033-M")
+DIR_724 = os.environ.get("DIGSI_724", str(
+    _ROOT / "trabajos/migraciones/724-PP-033-M_20261009-102659/entradas"))
+REF_724 = os.environ.get("DIGSI_724_REFERENCIA", str(
+    _ROOT / "trabajos/migraciones/724-PP-033-M_20261009-153342/entradas/Siprotec_724-PP-033-M.teax"))
 
 
 @pytest.mark.skipif(not os.path.isfile(os.path.join(DIR_724, "DigsiExp.csv")), reason="Sin CSV en español de 724-PP-033-M")
@@ -323,10 +331,15 @@ def test_plantilla_primaria_se_convierte():
     assert v(gp, "Gnd_overcurrent", "Definite-T 1", "Threshold") == 0.76 * 10                 # TC de tierra 10/1
     assert v(gp, "MUVoltage_3ph", "VT 3-phase", "Rated secondary voltage") == 110             # datos de placa: sin convertir
     assert v(gp, "MUCurrent_3ph", "CT 3-phase", "Rated primary current") == 800
-    sec = {(p.clave, p.origen): p for p in rs.pasos if p.estado == "aplicado"}
+    def clave_equivalente(p):
+        clave = p.clave
+        if clave and clave[0] == "^FNType_3ph_overcurrent_3pol$":
+            clave = ("3ph_overcurrent", *clave[1:])
+        return clave, p.origen
+    sec = {clave_equivalente(p): p for p in rs.pasos if p.estado == "aplicado"}
     comparados = 0
     for p in rp.pasos:
-        q = sec.get((p.clave, p.origen))
+        q = sec.get(clave_equivalente(p))
         if p.estado == "aplicado" and q and p.factor != 1.0:
             comparados += 1
             assert abs(float(p.valor) / p.factor - float(q.valor)) <= 0.01 * max(1.0, abs(float(q.valor))), p.destino
@@ -353,19 +366,19 @@ def test_migracion_espanol_724_sobre_plantilla_secundaria():
 
 
 @pytest.mark.skipif(not (os.path.isfile(os.path.join(DIR_724, "DigsiExp.csv"))
-                         and os.path.isfile("C:/Users/diego/Downloads/Siprotec_724-PP-033-M/Siprotec_724-PP-033-M.teax")),
+                         and os.path.isfile(REF_724)),
                     reason="Sin archivos de 724-PP-033-M")
-def test_protecciones_fuera_del_s4_quedan_off():
-    """Lo que manda es el .dex + CSV: la 50N monofásica del VI 1ph que trae la ingeniería existente (activa) no
-    está en el S4 (la 50N 1f del S4 se migra a 50N/51N OC-gnd del motor) y queda en Off; lo migrado no se toca."""
+def test_724_monofasica_se_migra_a_vi_1ph_y_no_se_duplica():
+    """La monofásica S4 corresponde al VI 1ph cuando existe ese punto independiente.
+    La antigua prueba exigía apagarla por asumir erróneamente que solo OC-gnd podía recibirla."""
     from digsi_tools import digsi4_csv, migracion_dex
     from digsi_tools.teax_writer import TeaxDoc
     s4 = digsi4_csv.load_csv_bytes(open(os.path.join(DIR_724, "DigsiExp.csv"), "rb").read())
-    tpl = open("C:/Users/diego/Downloads/Siprotec_724-PP-033-M/Siprotec_724-PP-033-M.teax", "rb").read()
+    tpl = open(REF_724, "rb").read()
     res = migracion_dex.migrar(s4, {}, tpl, convenciones=None, rutas=None)
-    assert ("VI 1ph 1 > 50N/51N OC-1ph-A1", "Definite-T 1", "On") in res.fuera_s4
+    assert not any("OC-1ph" in fn for fn, _, _ in res.fuera_s4)
     g = TeaxDoc(res.teax)
     v = lambda fn, b, n: g.current(g.find_setting(fn, b, n)[0])
-    assert v("^FNType_1ph_overcurrent$", "Definite-T 1", "Mode") == "Off"
-    assert v("Gnd_overcurrent", "Definite-T 1", "Mode").lower() == "on"          # 2701 = ON en el S4
+    assert v("^FNType_1ph_overcurrent$", "Definite-T 1", "Mode").lower() == "on"
+    assert v("Gnd_overcurrent", "Definite-T 1", "Mode").lower() == "off"
     assert v("3ph_overcurrent", "Definite-T 1", "Mode").lower() == "on"

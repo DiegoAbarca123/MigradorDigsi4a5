@@ -19,6 +19,18 @@ REGLAS = {
     "onoff": "on/off", "limitar": "ajustado al rango S5", "inf_si": "∞ → operación bloqueada",
     "finito": "valor finito", "inf_max": "∞ → máximo del rango", "kv_a_v": "kV → V", "min_a_s": "min → s",
     "pct_a_pu": "% → p.u.", "div_sqrt3": "÷ √3", "si_existe": "si existe en S4", "enum_rtd_mode": "tipo de RTD",
+    "habilitar": "habilitadores globales y estado de etapa",
+    "habilitar_finito": "habilitadores globales y umbral finito",
+    "metodo_direccional": "característica y método direccional",
+    "solo_inactivo": "umbral infinito → etapa inactiva",
+    "curva_iec": "selección de familia IEC y curva S4",
+    "dfdt_descendente": "selección de df/dt descendente y habilitación S4",
+    "grupo_unico": "grupo A único → grupo 1 fijo",
+    "celsius_si": "Celsius en contexto de unidades SI verificado",
+    "umbral_etapa": "umbral finito; infinito representado mediante etapa Off",
+    "habilitar_sobrefrecuencia": "habilitación global y selección de etapa de sobrefrecuencia",
+    "habilitar_subfrecuencia": "habilitación global y selección de etapa de subfrecuencia",
+    "habilitar_inversa_iec": "habilitación de etapa inversa para familia IEC",
 }
 
 FUENTES = {"dex": ".dex / CSV DIGSI 4", "plano": "planos", "derivado": "derivado de otros ajustes",
@@ -44,6 +56,8 @@ def _origen(o: str) -> str:
     """Origen legible: 'lit:0.3' -> 'valor fijo 0.3'; '*' -> '×' (evita que se lea como cursiva)."""
     if o.startswith("lit:"):
         return f"valor fijo {o[4:]}"
+    if o.startswith("estado:"):
+        return "Combinación S4: " + o[7:].replace("&", " + ")
     return o.replace("*", "×")
 
 
@@ -83,7 +97,7 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
     control = {}
     if h1 is not None and not h1.empty:
         for _, r in h1.iterrows():
-            control[(str(r["origen"]), str(r["destino"]))] = (str(r["control vs .dex"]), str(r["vs referencia"]))
+            control[(str(r["origen"]), str(r["destino"]))] = (str(r["control vs CSV"]), str(r["vs referencia"]))
     hallazgos = []
     if rep_pend is not None:
         hallazgos = [h for sec in rep_pend.sections if sec.title.startswith("Hallazgos")
@@ -92,6 +106,12 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
     estructurales = [i for i in ac.items if i.clase == "estructural"] if ac is not None else []
     sin_motivo = ar.get("  de ellos sin motivo (revisar)", 0)
     distintos = ar.get("Escrito ≠ recalculado", 0)
+    from .cobertura_origen import construir
+    hojas_cobertura = construir(s4, res)
+    cobertura = hojas_cobertura["Parámetros de origen"]
+    escritos_origen = (int((cobertura["estado"] == "Escrito mediante reglas").sum())
+                       if not cobertura.empty else 0)
+    pendientes_origen = len(s4.params) - escritos_origen
 
     # ------------------------------------------------------------------ 1. Resumen
     s = rep.add("Resumen ejecutivo")
@@ -105,37 +125,64 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
         f"Ajustes escritos: **{len(aplic)}** (" + ", ".join(f"{FUENTES.get(k, k)}: {v}" for k, v in
                                                        sorted(por_fuente.items(), key=lambda x: -x[1])) + ").",
         f"Rutas de entradas, salidas y LED escritas: **{len(rutas)}**.",
-        (f"Verificación: **{ar.get('OK frente al .dex (recalculado)', 0)}/{ar.get('Reglas auditadas', 0)}** ajustes "
-         f"coinciden con el valor recalculado desde el .dex; **{distintos}** distintos." if ar else
+        f"Inventario completo de origen: **{len(s4.params)} parámetros**, "
+        f"**{escritos_origen}** con reglas de escritura y **{pendientes_origen}** sin transferencia completa "
+        "mediante reglas. Incluye parámetros que solo intervienen como condición en una regla conjunta; "
+        "no acredita transferencia individual completa, equivalencia funcional ni admisibilidad de rangos.",
+        (f"Cobertura de parámetros mediante reglas: **{100 * escritos_origen / len(s4.params):.1f} %**. "
+         "Mide participación en reglas aplicadas, no el porcentaje de migración completa; "
+         "no incluye la validación integral de rutas, CFC ni importación en DIGSI 5."
+         if s4.params else "Cobertura de parámetros: sin inventario de origen."),
+        (f"Verificación: **{ar.get('OK frente al CSV (recalculado)', 0)}/{ar.get('Reglas auditadas', 0)}** ajustes "
+         f"coinciden con el valor recalculado desde el CSV de DIGSI 4; **{distintos}** distintos." if ar else
          "Verificación: sin auditoría."),
         *([f"Comparación con la referencia: **{'APROBADA' if ac.aprobada else 'NO APROBADA'}** "
            f"({ac.ajustes_iguales}/{ac.ajustes_comparados} ajustes comunes iguales; las diferencias están "
            f"clasificadas en «Comparación con la configuración de referencia»)."] if ac is not None else []),
         f"Hallazgos críticos o altos para revisar: **{len(criticos)}**; acciones estructurales en DIGSI 5: "
-        f"**{len(estructurales)}**; parámetros del .dex sin decisión: **{sin_motivo}**.",
+        f"**{len(estructurales)}**; parámetros del inventario sin transferencia completa: **{pendientes_origen}**.",
     ])
-    lista = distintos == 0 and sin_motivo == 0
+    if ac is not None:
+        for item in ac.items:
+            if item.clase == "no comparable":
+                s.note(item.detalle)
+    lista = (distintos == 0 and sin_motivo == 0 and pendientes_origen == 0 and not criticos and not estructurales
+             and not res.pendientes and not res.errores_funciones
+             and all(p.estado in ("aplicado", "no aplica") for p in res.pasos + res.rutas)
+             and (ac is None or ac.aprobada))
     s.p("**Conclusión:** " + (
-        "los ajustes del .dex quedaron migrados y verificados. La configuración se puede importar en DIGSI 5; antes de "
-        "la puesta en servicio hay que completar las «Acciones manuales en DIGSI 5» y resolver los «Hallazgos para revisar»."
+        "las verificaciones automáticas no detectaron pendientes. Falta comprobar la importación y el funcionamiento "
+        "en DIGSI 5; este informe no confirma esa validación."
         if lista else
-        "la migración tiene ajustes distintos del .dex o parámetros sin decisión: revisar «Ajustes migrados por función» y "
-        "«Parámetros DIGSI 4 no migrados» antes de importar."))
+        "la migración está incompleta o tiene diferencias, hallazgos o comparaciones pendientes. "
+        "Los ajustes escritos y verificados no acreditan la configuración completa. Revisar los pendientes, "
+        "las acciones estructurales y la auditoría antes de realizar una importación de prueba en DIGSI 5."))
 
     # ------------------------------------------------------------------ 2. Fuentes
     s = rep.add("Fuentes de información")
     filas = [["Configuración DIGSI 4", "CSV de ajustes y matriz" + (" + .dex" if info.get("Firmware") else ""),
-              "Fuente principal de ajustes y rutas"],
+              "El CSV aporta ajustes y matriz; el DEX aporta metadatos. Las rutas de la matriz no se traducen automáticamente."],
              ["Plantilla DIGSI 5", info.get("Plantilla", ""),
               f"Estructura del equipo SIPROTEC 5 (funciones, E/S). Valores {res.modo_valores}s"
               + (" (umbrales convertidos con la relación de cada TC/TP)" if res.modo_valores == "primario" else "")
               + (f": {res.evidencia_modo}" if res.evidencia_modo else "")]]
+    if info.get("MLFB DEX") and info.get("MLFB DEX") != info.get("MLFB"):
+        filas.append(["Identidad de origen", f"CSV: {info.get('MLFB')} / DEX: {info.get('MLFB DEX')}",
+                      "Diferencia de MLFB: comprobar que se trate del mismo equipo y revisión."])
     if info.get("Referencia"):
-        filas.append(["Referencia", info["Referencia"], "Solo para comparar; no se copian valores de ella"])
+        filas.append(["Referencia", info["Referencia"],
+                      "Comparación y fuente de estructura cuando falta; los valores escritos proceden de S4. "
+                      "Los valores heredados no sobrescritos requieren revisión."])
+    fuentes_estructura = sorted({f.origen for f in res.funciones_agregadas
+                                if f.origen and f.origen != info.get("Referencia")})
+    if fuentes_estructura:
+        filas.append(["Biblioteca estructural", ", ".join(fuentes_estructura),
+                      "Exportaciones reales archivadas en entradas/biblioteca_estructura; "
+                      "aportan funciones y etapas, no sustituyen los valores S4 ni la referencia de comparación."])
     if planos:
         filas.append(["Planos", ", ".join(planos), "TC, TP, entradas/salidas cableadas, datos del motor"])
     if documentos:
-        filas.append(["Documentos", ", ".join(documentos), "Criterios de ingeniería usados para definir reglas"])
+        filas.append(["Documentos", ", ".join(documentos), "Adjuntos de referencia; su contenido no se compara automáticamente en esta ejecución"])
     if info.get("Convenciones") == "sí":
         filas.append(["Convenciones", "convenciones/EESS_7SK82_motor*.csv",
                       "Decisiones que no salen del .dex (estándar de EESS); cada una queda marcada"])
@@ -172,6 +219,8 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
     filas = _ing_rows(ing)
     if filas:
         s = rep.add("Datos del sistema (planos)")
+        s.p("Los planos se utilizan para contrastar y documentar discrepancias. Los ajustes de origen "
+            "DIGSI 4 tienen prioridad; estos datos de planos no sustituyen automáticamente los valores migrados.")
         s.table(["Elemento", "Datos", "Fuente en planos"], filas)
         for k, titulo in (("entradas_binarias", "Entradas binarias cableadas"), ("salidas_binarias", "Salidas binarias cableadas")):
             if ing.get(k):
@@ -182,7 +231,7 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
     # ------------------------------------------------------------------ 4. Ajustes migrados
     s = rep.add("Ajustes migrados por función")
     s.p("Cada fila indica la dirección de origen en DIGSI 4, la regla de conversión y el valor escrito. "
-        "*Control* compara lo escrito con el valor recalculado desde el .dex.")
+        "*Control* compara lo escrito con el valor recalculado desde el CSV de DIGSI 4.")
     grupos: dict[str, list] = defaultdict(list)
     for p in aplic:
         grupos[(p.detalle or p.destino.split(">")[0]).split(" · ")[0].strip()].append(p)
@@ -215,15 +264,49 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
 
     # ------------------------------------------------------------------ 6. No migrados
     s = rep.add("Parámetros DIGSI 4 no migrados")
+    if pendientes_origen:
+        sin_transferir = cobertura[cobertura["estado"] != "Escrito mediante reglas"]
+        if s4.mlfb.startswith("7SJ62"):
+            s.p("Revisión del perfil con manuales Siemens: 7SJ62/63/64 V4.6 y 7SK82/85 V06.00. "
+                "Las reglas de grupo único, Celsius en SI, familia IEC, selección df/dt descendente y opciones deshabilitadas de "
+                "carga en frío e inrush están documentadas en docs/MIGRACION_CON_MANUALES_721.md. "
+                "El manual V06 respalda la interpretación funcional; no acredita compatibilidad ni "
+                "validación de importación en firmware V11.")
+        s.h3("Inventario completo pendiente (incluye configuración y funciones flexibles)")
+        s.table(["Dirección", "Parámetro", "Valor S4", "Unidad", "Estado"],
+                [[str(r[c]) for c in ("dirección", "parámetro", "valor S4", "unidad", "estado")]
+                 for _, r in sin_transferir.iterrows()])
+        s.h3("Destinos candidatos de los parámetros pendientes")
+        if res.perfil == "7SJ62→7SK82":
+            s.p("Propuestas de investigación, no reglas aplicadas ni equivalencias confirmadas. "
+                "El catálogo se basa en el caso 721 y su plantilla independiente 724; "
+                "la disponibilidad y aplicabilidad deben comprobarse para cada equipo. "
+                "No se modifica el TEA-X ni se reduce el número de pendientes por incluir esta tabla. "
+                "Base documental: docs/INCORPORACION_PENDIENTES_721.md y "
+                "docs/VERIFICACION_DOCUMENTAL_EESS_721.md.")
+        else:
+            s.p("Los pendientes requieren estudiar la función y los ajustes disponibles en este equipo. "
+                "No se extrapola el catálogo del motor 7SJ62 a este perfil. "
+                "Las propuestas no acreditan una equivalencia ni modifican el TEA-X.")
+        s.table(["Dirección", "Parámetro S4", "Valor S4", "Unidad", "Destino candidato S5",
+                 "Estado de propuesta", "Evidencia", "Qué falta verificar o agregar"],
+                [[str(r[c]) for c in ("dirección", "parámetro", "valor S4", "unidad",
+                  "destino candidato S5", "estado de propuesta", "evidencia de propuesta",
+                  "verificación pendiente")] for _, r in sin_transferir.iterrows()])
     if no_aplic:
         s.h3("Reglas que no se pudieron aplicar")
         s.table(["Origen", "Valor", "Destino", "Motivo"], [[p.origen, p.valor_origen, p.destino, p.detalle] for p in no_aplic])
     sin = au.hojas.get("Parámetros S4 no migrados") if au is not None else None
     if sin is not None and not sin.empty:
         rev = sin[sin["motivo"].astype(str).str.startswith("REVISAR")]
-        s.p(f"{len(sin)} parámetros del .dex no tienen equivalente o no aplican en SIPROTEC 5; "
+        s.p(f"El subconjunto de ajustes sin escritura registrada en la auditoría incluye {len(sin)} parámetros; "
+            "el inventario completo anterior incluye además configuración y funciones flexibles. "
+            "esto no demuestra que carezcan de equivalente en SIPROTEC 5. "
             f"{len(rev)} quedan sin decisión.")
-        s.table(["Dirección", "Parámetro", "Valor S4", "Motivo"],
+        s.p("Las justificaciones previas siguientes se conservan como antecedentes: las menciones a "
+            "valores por defecto o equivalencia funcional no acreditan transferencia ni validación. "
+            "Consultar la tabla de destinos candidatos para las verificaciones pendientes.")
+        s.table(["Dirección", "Parámetro", "Valor S4", "Justificación previa (no acredita transferencia)"],
                 [[str(r["dirección"]), str(r["parámetro"]), str(r["valor S4"]), str(r["motivo"])] for _, r in sin.iterrows()])
 
     # ------------------------------------------------------------------ 7. Rutas
@@ -261,6 +344,8 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
 
     # ------------------------------------------------------------------ 9. Acciones y pendientes
     s = rep.add("Acciones manuales en DIGSI 5")
+    if res.pendientes:
+        s.ul(res.pendientes)
     if estructurales:
         s.table(["Elemento", "Generado", "Referencia", "Acción"],
                 [[i.elemento, i.generado, i.referencia, i.detalle] for i in estructurales])
@@ -268,7 +353,8 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
         s.p("Sin acciones estructurales detectadas.")
     s = rep.add("Hallazgos para revisar")
     if hallazgos:
-        s.table(["Severidad", "Tema", "Hallazgo", "Recomendación"], [[h[0], h[1], h[2], h[4]] for h in hallazgos])
+        s.table(["Severidad", "Tema", "Hallazgo", "Fuente", "Recomendación"],
+                [[h[0], h[1], h[2], h[3], h[4]] for h in hallazgos])
         s.p("El procedimiento de cada punto, las mejoras y las normas aplicables están en *pendientes_y_mejoras*.")
     else:
         s.p("Sin hallazgos.")
@@ -278,4 +364,7 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, info: dict, ing: dic
           "Completar las acciones manuales y la lógica CFC indicadas.",
           "Confirmar en terreno los datos marcados en los hallazgos (cableado de TP/TC, entradas sin uso).",
           "Prueba con inyección secundaria de todas las funciones activas y de la matriz BI/BO/LED contra los planos."])
+    from .equivalencias_funcionales import agregar_al_informe
+    agregar_al_informe(rep, {k: v for k, v in hojas_cobertura.items()
+                            if k not in {"Parámetros de origen", "Asignaciones de origen"}})
     return rep

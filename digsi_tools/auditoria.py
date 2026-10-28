@@ -21,7 +21,7 @@ import pandas as pd
 from .aceptacion import CALCULADOS, METADATOS
 from .digsi4_csv import S4Csv
 from .loaders import load_bytes
-from .migracion_dex import Resultado, aplicar_regla
+from .migracion_dex import Resultado, aplicar_regla, factor_primario, TIERRA_S4
 from .teax_diff import same_value
 from .teax_model import build
 from .teax_report import pair_functions
@@ -63,15 +63,64 @@ def _texto_enum(doc: TeaxDoc, meta: dict, v: str | None) -> str | None:
     return f"{v} ({disp})" if disp and disp != v else v
 
 
+def _referencia_en_modo_generado(p, s4: S4Csv, gen: TeaxDoc, ref: TeaxDoc,
+                                valor: str, modo_gen: str, modo_ref: str) -> tuple[str | None, str]:
+    """Normaliza solo reglas dimensionales cuyo circuito se conoce desde el origen S4.
+
+    Usa el TC/TP del archivo en secundarios; nunca la relación del otro equipo.
+    Los ajustes heredados y las tensiones residuales quedan fuera de este cálculo.
+    """
+    if modo_gen == modo_ref and modo_gen != "desconocido":
+        return valor, ""
+    fn, blk, name, n, _ = p.clave
+    unit = gen.base_unit(fn, blk, name, 1 if n == "*" else int(n or 1))
+    if unit not in ("A", "V") or name.startswith("Rated"):
+        return valor, ""
+    if "desconocido" in (modo_gen, modo_ref):
+        return None, "modo de valores desconocido"
+    factor, _ = factor_primario(p.origen, unit, s4, name)
+    # No asumir que literales, datos derivados de placa o valores MAX son umbrales.
+    if factor is None or factor == 1.0:
+        return None, "conversión de unidad no demostrada para esta regla"
+    import re
+    dirs = [d.lstrip("0") for d in re.findall(r"\b\d{4}\b", p.origen)]
+    doc = ref if modo_ref == "secundario" else gen
+    if unit == "A":
+        ground = any(TIERRA_S4.match(d) for d in dirs)
+        independiente = ground and any(
+            doc.parent[f.el].get("applicationLibItemName") == "FGType_StandardUI_1ph"
+            for f in doc.find_functions(fn))
+        if independiente:
+            a, _ = doc.find_setting("MUCurrent_1ph", "General", "Rated primary current")
+            b, _ = doc.find_setting("MUCurrent_1ph", "General", "Rated secondary current")
+        else:
+            a, _ = doc.find_setting("MUCurrent_3ph", "CT 4" if ground else "CT 3-phase",
+                                    "Rated primary current")
+            b, _ = doc.find_setting("MUCurrent_3ph", "CT 3-phase", "Rated secondary current", 2 if ground else 1)
+    else:
+        a, _ = doc.find_setting("MUVoltage_3ph", "VT 3-phase", "Rated primary voltage")
+        b, _ = doc.find_setting("MUVoltage_3ph", "VT 3-phase", "Rated secondary voltage")
+    try:
+        ratio = float(doc.current(a)) / float(doc.current(b).removesuffix("A"))
+        if ratio <= 0:
+            raise ValueError("relación no positiva")
+        v = float(valor) * ratio if modo_ref == "secundario" else float(valor) / ratio
+        return f"{v:.10g}", f"{modo_ref} → {modo_gen}, relación TC/TP {ratio:g}"
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None, "no se pudo determinar la relación TC/TP del archivo en secundarios"
+
+
 def auditar(s4: S4Csv, res: Resultado, plantilla: bytes, referencia: bytes | None = None,
             motivos_descarte: dict[str, str] | None = None, mapeados: set[str] | None = None) -> Auditoria:
-    from .aceptacion import cargar_justificadas, justificacion
-    justificadas = cargar_justificadas()
+    from .aceptacion import justificacion
+    justificadas = []  # No heredar excepciones específicas de EESS.
     gen, tpl = TeaxDoc(res.teax), TeaxDoc(plantilla)
     ref = TeaxDoc(referencia) if referencia else None
+    modo_gen = res.modo_valores
+    modo_ref = ref.modo_valores()[0] if ref else ""
     au = Auditoria()
 
-    # ---- 1. Cada regla: esperado (recalculado desde el .dex) vs escrito vs plantilla vs referencia
+    # ---- 1. Cada regla: esperado (recalculado desde el CSV) vs escrito vs plantilla vs referencia
     filas = []
     conv_dest = {}
     for p in res.pasos:
@@ -112,19 +161,25 @@ def auditar(s4: S4Csv, res: Resultado, plantilla: bytes, referencia: bytes | Non
             except (TypeError, ValueError):
                 ok_step = False
             control = (f"OK (redondeado al paso {meta.get('stepSize')})" if ok_step else "Escrito ≠ recalculado")
+        normalizado, conversion = v_ref, ""
+        if ref is not None and v_ref is not None:
+            normalizado, conversion = _referencia_en_modo_generado(p, s4, gen, ref, v_ref, modo_gen, modo_ref)
         if ref is None:
             vs_ref = "sin referencia"
         elif v_ref is None:
             vs_ref = "la referencia no tiene este ajuste"
+        elif normalizado is None:
+            vs_ref = "no comparable: " + conversion
         else:
             motivo = justificacion(f"{fn} > {blk} > {name}", justificadas)
-            vs_ref = ("= referencia" if _igual(v_gen, v_ref) else
+            vs_ref = ("= referencia" if _igual(v_gen, normalizado) else
                       f"≠ referencia (justificado: {motivo})" if motivo else "Escrito ≠ referencia")
         filas.append({
             "fuente": p.fuente, "origen": p.origen, "valor S4 / origen": p.valor_origen, "regla": regla,
             "destino": f"{fn} > {blk} > {name}" + (f" [{n}]" if n not in ("1", "") else ""),
             "esperado": esperado, "escrito": _texto_enum(gen, meta, v_gen), "plantilla (antes)": _texto_enum(tpl, meta, v_tpl),
-            "referencia": _texto_enum(ref, meta_ref, v_ref) if ref else "", "control vs .dex": control,
+            "referencia": _texto_enum(ref, meta_ref, v_ref) if ref else "", "control vs CSV": control,
+            "referencia en modo generado": normalizado, "conversión referencia": conversion,
             "vs referencia": vs_ref, "nota": p.nota,
         })
     h1 = pd.DataFrame(filas)
@@ -173,7 +228,8 @@ def auditar(s4: S4Csv, res: Resultado, plantilla: bytes, referencia: bytes | Non
                 no_cubiertos.append({
                     "función": f"{p.b.fg} > {p.b.name}", "bloque": blk or "General", "ajuste": name,
                     "plantilla": vt, "referencia (ingeniero)": vr, "generado": sigue[0] if sigue else vr,
-                    "estado": (f"distinto, justificado: {motivo}" if motivo else "NO CUBIERTO") if sigue
+                    "estado": ("REVISAR: modos distintos, comparación sin normalizar" if modo_gen != modo_ref else
+                               f"distinto, justificado: {motivo}" if motivo else "NO CUBIERTO") if sigue
                     else "cubierto por la migración"})
     h2 = pd.DataFrame(no_cubiertos)
     au.hojas["Cambios referencia (cobertura)"] = h2
@@ -194,11 +250,16 @@ def auditar(s4: S4Csv, res: Resultado, plantilla: bytes, referencia: bytes | Non
     pre = lambda df, col, pref: int(df[col].astype(str).str.startswith(pref).sum()) if not df.empty and col in df else 0
     au.resumen = {
         "Reglas auditadas": len(h1),
-        "OK frente al .dex (recalculado)": pre(h1, "control vs .dex", "OK"),
-        "Escrito ≠ recalculado": cnt(h1, "control vs .dex", "Escrito ≠ recalculado"),
-        "No aplicados": pre(h1, "control vs .dex", "no aplicado"),
+        "Reglas aplicadas equivalentes a referencia": sum(
+            p.estado == "aplicado" and row["vs referencia"] == "= referencia"
+            for p, row in zip((p for p in res.pasos if p.clave), filas)),
+        "OK frente al CSV (recalculado)": pre(h1, "control vs CSV", "OK"),
+        "Escrito ≠ recalculado": cnt(h1, "control vs CSV", "Escrito ≠ recalculado"),
+        "No aplicados": pre(h1, "control vs CSV", "no aplicado"),
         "= referencia": cnt(h1, "vs referencia", "= referencia"),
         "Escrito ≠ referencia": cnt(h1, "vs referencia", "Escrito ≠ referencia"),
+        "Reglas no comparables con referencia": pre(h1, "vs referencia", "no comparable:"),
+        "Diferencias globales pendientes de normalizar": pre(h2, "estado", "REVISAR: modos distintos"),
         "≠ referencia con justificación": pre(h1, "vs referencia", "≠ referencia (justificado"),
         "Sin ajuste equivalente en la referencia": cnt(h1, "vs referencia", "la referencia no tiene este ajuste"),
         "Cambios de la referencia cubiertos": cnt(h2, "estado", "cubierto por la migración"),

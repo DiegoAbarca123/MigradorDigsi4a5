@@ -81,12 +81,15 @@ def _routes(m: DeviceModel, kind: str) -> dict[str, list[str]]:
     return d
 
 
-def _origenes_mapeados() -> set[str]:
+def _origenes_mapeados(usar_convenciones: bool = False, mapping=MAPPING) -> set[str]:
     addrs = set()
-    for path in (MAPPING, CONV):
+    for path in ((mapping, CONV) if usar_convenciones else (mapping,)):
         for r in _rows(path):
-            addrs |= set(re.findall(r"\b\d{4}\b", r["origen"]))
-    for n in range(1, 13):  # RTD generadas
+            origen = r["origen"]
+            if origen.startswith("ciclos:"):
+                origen = origen[7:].split("&", 1)[0]
+            addrs |= set(re.findall(r"\b\d{4}\b", origen))
+    for n in (range(1, 13) if mapping == MAPPING else []):  # RTD del perfil motor
         b = 9000 + 10 * n
         addrs |= {f"{b + k:04d}" for k in (1, 2, 3, 5)}
     return {a.lstrip("0") for a in addrs}
@@ -118,7 +121,9 @@ def _hallazgos(s4: S4Csv, ing: dict, gen: DeviceModel) -> list[list[str]]:
                           "Si no existe, V0 se calcula sin referencia válida y 59N/67Ns no funcionan: cablearlo o "
                           "cambiar a '2 ph-to-ph voltages' y desactivar las funciones que usan V0."))
     if tp.get("tension_residual", "").lower().startswith("no disponible"):
-        tiene_67ns = any("dir_sens_GFP" in f.type for f in gen.functions)
+        tiene_67ns = any("dir_sens_GFP" in f.type and any(
+            s.name == "Mode" and s.visible and any(v.lower() == "on" for v in s.values.values())
+            for s in f.settings.values()) for f in gen.functions)
         h.append(_sev_row("Alto" if tiene_67ns else "Medio", "Falla a tierra direccional (67Ns)",
                           "La función direccional de tierra sensible necesita V0, pero según los planos no hay tensión "
                           "residual disponible." + (" La configuración tiene 67Ns activa." if tiene_67ns else ""),
@@ -155,7 +160,9 @@ def _hallazgos(s4: S4Csv, ing: dict, gen: DeviceModel) -> list[list[str]]:
     if tn.get("primario_a") and p17 and p18 and (tn["primario_a"], tn.get("secundario_a")) != (p17, p18):
         mismo = math.isclose(tn["primario_a"] / tn["secundario_a"], p17 / p18)
         h.append(_sev_row("Medio" if mismo else "Alto", "TC de neutro (toroidal)",
-                          f"El .dex usa {p17:g}/{p18:g} A y el plano {tn['primario_a']:g}/{tn['secundario_a']:g} A. Se migró el valor del plano.",
+                          f"El .dex usa {p17:g}/{p18:g} A y el plano {tn['primario_a']:g}/{tn['secundario_a']:g} A. "
+                          "La política de migración conserva el valor del DIGSI 4; el plano no lo sobrescribe. "
+                          "Comprobar en la auditoría si el destino pudo escribirse.",
                           tn.get("fuente", ""),
                           ("La relación es la misma, así que los umbrales primarios no cambian (p. ej. 50N 0.1 A sec = "
                            f"{0.1 * tn['primario_a'] / tn['secundario_a']:g} A prim). " if mismo else
@@ -212,6 +219,20 @@ def _hallazgos(s4: S4Csv, ing: dict, gen: DeviceModel) -> list[list[str]]:
                               "durante t → pulso de cierre del contactor del banco por una BO libre (o la indicada en el plano); "
                               "bloquear con el estado MXA (BI7/BI8) y con el disparo del motor."))
         if any("trip rtd" in s.lower() for s in sigs):
+            # La referencia puede disparar mediante señales de usuario con nombres
+            # heredados de S4, no necesariamente mediante "Temperature Sup".
+            normal = lambda s: re.sub(r"\s+", "", s).casefold()
+            esperadas = {normal(s) for s in sigs if "rtd" in s.lower()}
+            enrutadas = {normal(r.signal.split(" > ")[-1]) for r in gen.routes
+                        if r.kind == "BO" and r.channel == f"1.{ch}"}
+            if esperadas and esperadas <= enrutadas:
+                h.append(_sev_row("Medio", "Disparo por temperatura (RTD)",
+                                  "Se encontraron las señales de usuario Trip RTD del S4 enrutadas a la BO esperada. "
+                                  "El nombre distinto no significa ausencia de disparo.",
+                                  f"CSV S4 y rutas del TEA-X: BO 1.{ch}",
+                                  "Verificar las conexiones internas y la ejecución de CFC: la presencia de rutas "
+                                  "no demuestra por sí sola la lógica de disparo."))
+                continue
             rtd_trip = any("Temperature Sup" in r.signal and "Operate stage 2" in r.signal and r.kind == "BO"
                            for r in gen.routes) or (any("External_Trip" in f.type for f in gen.functions)
                                                     and any("RTD" in c.upper() for c in gen.cfc_charts))
@@ -346,10 +367,16 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, ing: dict, gen: Devi
     if estado_gemini:
         items.append(f"Lectura de planos: {estado_gemini}")
     s.ul(items)
+    if ac is not None:
+        for item in ac.items:
+            if item.clase == "no comparable":
+                s.note(item.detalle)
     s.note("Una configuración que coincide con la referencia no es necesariamente correcta: la sección de hallazgos "
            "compara contra los planos y el .dex, no contra la referencia.")
 
     s = rep.add("Pendientes para completar la configuración")
+    if res.pendientes:
+        s.ul(res.pendientes)
     if ac is not None:
         est = [i for i in ac.items if i.clase == "estructural"]
         grupos = defaultdict(list)
@@ -374,18 +401,21 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, ing: dict, gen: Devi
         s.table(["Origen", "Valor", "Destino", "Motivo"],
                 [[p.origen, p.valor_origen, p.destino, p.detalle] for p in errores])
         if any("no existe" in p.detalle for p in errores):
-            s.p(f"**Cómo hacerlo:** {COMO['topologia']}")
-    usados = _origenes_mapeados()
-    descartes = {r["direccion"].lstrip("0"): r["motivo"] for r in _rows(DESCARTES)} if DESCARTES.exists() else {}
+            s.p(f"**Cómo hacerlo:** {COMO['topologia']}" if res.perfil == "7SJ62→7SK82" else
+                "**Cómo hacerlo:** verificar la función, el lado, la etapa y el punto de medida en la biblioteca del equipo destino.")
+    from pathlib import Path
+    mapping = Path(res.archivo_mapeo) if res.archivo_mapeo else MAPPING
+    motor = res.perfil == "7SJ62→7SK82"
+    usados = _origenes_mapeados(any(p.fuente == "convención" for p in res.pasos), mapping)
+    descartes = {r["direccion"].lstrip("0"): r["motivo"] for r in _rows(DESCARTES)} if motor and DESCARTES.exists() else {}
     sin_regla = [p for p in s4.params if p.base not in usados and not p.address.startswith("Flx")
                  and p.section not in ("Device Configuration",)]
     revisar = [p for p in sin_regla if p.base not in descartes]
     descart = [p for p in sin_regla if p.base in descartes]
     if revisar:
         s.h3("Parámetros del .dex a revisar (sin regla ni motivo de descarte)")
-        s.p("Quedan con el valor de la plantilla. Definir para cada uno si se migra (agregar regla en "
-            "`mappings/7SJ62_motor__7SK82.csv`), se ajusta a mano en DIGSI 5 o se descarta con motivo "
-            "(`mappings/7SJ62_motor__7SK82_descartes.csv`).")
+        s.p(f"Quedan con el valor de la plantilla. Revisar cada parámetro y el perfil {mapping.name}; "
+            "su ausencia de regla no demuestra ausencia de equivalente.")
         s.table(["Dirección", "Parámetro", "Valor S4", "Sección"],
                 [[p.address, p.name, f"{p.value} {p.unit}".strip(), p.section] for p in revisar])
     if descart:
@@ -402,25 +432,30 @@ def build(res: Resultado, ac: Aceptacion | None, s4: S4Csv, ing: dict, gen: Devi
     if cfc:
         s.h3("Lógica CFC del S4 (no se migra automáticamente)")
         s.table(["Tipo", "Señales de usuario"], cfc)
-        s.p("**Cómo hacerlo:** recrear cada plano CFC en SIPROTEC 5 (DIGSI 5 > CFC charts) o reemplazarlo por funciones "
-            "nativas (posición del contactor, alarmas agrupadas, disparo por RTD). Probar cada lógica con el modo test del equipo.")
+        s.p("**Cómo hacerlo:** recuperar bloques, conexiones y orden de ejecución del CFC S4; reconstruirlos en "
+            "DIGSI 5 o verificar una función nativa equivalente. Probar cada lógica con el modo test del equipo.")
     s.h3("Validación final")
     s.ul(["Importar el .teax en DIGSI 5 y ejecutar *Check consistency*; corregir advertencias de rango (los rangos dependen "
           "del TC y de la tensión nominal).",
           "Revisar los valores que DIGSI recalcula (relaciones, límites de recorte, números de secuencia).",
-          "Prueba funcional con inyección secundaria (IEC 60255-1): 50/51, 50N/51N, 49, 48, 66, 59, 81, RTD y la matriz de "
-          "BI/BO/LED contra los planos."])
+          "Prueba funcional con inyección secundaria de las funciones y matriz BI/BO/LED aplicables a este equipo contra los planos."])
 
     s = rep.add("Hallazgos: planos frente a .dex y configuración")
-    h = _hallazgos(s4, ing, gen)
+    h = _hallazgos(s4, ing, gen) if motor else []
     if h:
         s.table(["Severidad", "Tema", "Hallazgo", "Evidencia", "Recomendación"], h)
     else:
-        s.p("Sin discrepancias entre los planos y la configuración.")
+        s.p("No se han evaluado discrepancias de planos para este perfil." if not motor else
+            "Sin discrepancias entre los planos y la configuración.")
 
     s = rep.add("Mejoras recomendadas para la configuración final")
-    s.table(["Mejora", "Situación", "Detalle"], _mejoras(s4, ing, gen))
+    if motor:
+        s.table(["Mejora", "Situación", "Detalle"], _mejoras(s4, ing, gen))
+    else:
+        s.p("Validar el perfil específico, los ajustes heredados, las conexiones, los rangos y la lógica de este equipo.")
 
     s = rep.add("Normas y guías de referencia")
-    s.table(["Norma", "Uso en esta migración"], [list(n) for n in NORMAS])
+    s.table(["Norma", "Uso en esta migración"], [list(n) for n in NORMAS] if motor else
+            [["IEC 60255-1", "Requisitos comunes y ensayos de relés"],
+             ["IEC 61850", "Ingeniería de modelo y comunicaciones, cuando corresponda"]])
     return rep

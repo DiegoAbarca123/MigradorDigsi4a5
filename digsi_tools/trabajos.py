@@ -127,7 +127,7 @@ def guardar_migracion(equipo: str, entradas: dict[str, bytes], ing: dict, res, a
         teax_name: "configuración SIPROTEC 5 generada: importar en DIGSI 5",
         "informe_migracion.docx / .html": "INFORME DE MIGRACIÓN: resumen, fuentes, ajustes migrados por función, adaptaciones, no migrados, rutas, comparación, acciones y hallazgos",
         "informe_migracion.xlsx": "origen de cada valor, pendientes, enrutamiento, aceptación, acciones en DIGSI 5",
-        "auditoria_ajustes.xlsx": "auditoría de TODOS los ajustes: recalculado desde el .dex, frente a plantilla y referencia; cambios no cubiertos; valores heredados de la plantilla",
+        "auditoria_ajustes.xlsx": "auditoría de reglas: recalculado desde el CSV DIGSI 4, frente a plantilla y referencia; cambios no cubiertos; valores heredados de la plantilla",
         "pendientes_y_mejoras": "pendientes con procedimiento, hallazgos planos vs configuración, mejoras y normas",
         "comparacion_vs_referencia": "informe comparativo del .teax generado frente a la referencia",
         "ingenieria_planos.json": "datos de ingeniería de los planos usados en la migración (revisados)",

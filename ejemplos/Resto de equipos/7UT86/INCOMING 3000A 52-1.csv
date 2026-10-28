@@ -1,0 +1,767 @@
+Device: ;INCOMING 3000A 52-1;
+
+Monday, October 19, 2026 at 17:50:36 O'Clock.
+
+;No.;Description;Value
+Device Configuration
+;0103;Setting Group Change Option;Disabled
+;0105;Protection Object;3 phase Transformer
+;0112;Differential Protection;Enabled
+;0117;Cold Load Pickup;Disabled
+;0120;DMT / IDMT Phase;Time Overcurrent Curve  IEC
+;0130;DMT / IDMT Phase 2;Disabled
+;0132;DMT / IDMT Phase 3;Disabled
+;0122;DMT / IDMT 3I0;Disabled
+;0134;DMT / IDMT 3I0 2;Disabled
+;0136;DMT / IDMT 3I0 3;Disabled
+;0124;DMT / IDMT Earth;Definite Time only
+;0138;DMT / IDMT Earth 2;Disabled
+;0142;Thermal Overload Protection;Disabled
+;0144;Thermal Overload Protection 2;Disabled
+;0143;Overexcitation Protection (U/f);Disabled
+;0150;Reverse Power Protection;Disabled
+;0151;Forward Power Supervision;Disabled
+;0152;Undervoltage Protection;Disabled
+;0153;Overvoltage Protection;Enabled
+;0156;Over / Underfrequency Protection;Disabled
+;0180;Disconnect measurment location;Disabled
+;0181;Measured Values Supervision;Enabled
+;0186;External Trip Function 1;Disabled
+;0187;External Trip Function 2;Disabled
+
+Masking I/O (Configuration Matrix)
+Binary inputs
+;       ;Int.Open;H1
+;       ;Int.Close;H2
+;       ;Int.Inser;H3
+;       ;Int.Prueba;H4
+;       ;Pos.Local;H8
+;       ;Pos.Remoto;H9
+;       ;Rele 86;H10
+
+Masking I/O (Configuration Matrix)
+Binary outputs
+;00140;Error with a summary alarm;U4
+;00160;Alarm Summary Event;U4
+;00511;Relay GENERAL TRIP command;L6
+;       ;Cierr.Rem;U7
+;       ;Aper.Rem;U8
+
+Masking I/O (Configuration Matrix)
+LEDs
+;00511;Relay GENERAL TRIP command;L1
+;00501;Relay PICKUP;U2
+;05671;Differential protection TRIP;L3
+;05631;Differential protection picked up;U4
+;00140;Error with a summary alarm;U13
+;00160;Alarm Summary Event;U13
+;00311;Fault in configuration / setting;U14
+
+Masking I/O (Configuration Matrix)
+System interface:   IEC 61850-Source
+;       ;Reset LED;X
+;00052;At Least 1 Protection Funct. is Active;X
+;       ;circuit breaker Q0;X
+
+Masking I/O (Configuration Matrix)
+System interface:   IEC 61850-Destination
+;       ;Reset LED;X
+;       ;Test mode;X
+;       ;Stop data transmission;X
+;00051;Device is Operational and Protecting;X
+;00052;At Least 1 Protection Funct. is Active;X
+;00055;Reset Device;X
+;00056;Initial Start of Device;X
+;00067;Resume;X
+;00109;Frequency out of range;X
+;30053;Fault recording is running;X
+;00501;Relay PICKUP;X
+;00511;Relay GENERAL TRIP command;X
+;05615;Differential protection is switched OFF;X
+;05616;Differential protection is BLOCKED;X
+;05617;Differential protection is ACTIVE;X
+;05631;Differential protection picked up;X
+;05691;Differential prot.: TRIP by IDIFF>;X
+;05692;Differential prot.: TRIP by IDIFF>>;X
+;023.2411.01;Time Overcurrent Phase is OFF;X
+;023.2412.01;Time Overcurrent Phase is BLOCKED;X
+;023.2413.01;Time Overcurrent Phase  is ACTIVE;X
+;023.2514.01;I>> BLOCKED;X
+;023.2521.01;I>> picked up;X
+;023.2551.01;I>> TRIP;X
+;023.2515.01;I> BLOCKED;X
+;023.2522.01;I> picked up;X
+;023.2552.01;I> TRIP;X
+;023.2516.01;Ip BLOCKED;X
+;023.2523.01;Ip picked up;X
+;023.2553.01;Ip TRIP;X
+;024.2411.01;Time Overcurrent Earth is OFF;X
+;024.2412.01;Time Overcurrent Earth is BLOCKED;X
+;024.2413.01;Time Overcurrent Earth is ACTIVE;X
+;024.2514.01;IE>> BLOCKED;X
+;024.2521.01;IE>> picked up;X
+;024.2551.01;IE>> TRIP;X
+;024.2515.01;IE> BLOCKED;X
+;024.2522.01;IE> picked up;X
+;024.2552.01;IE> TRIP;X
+;034.2503.01;>BLOCK overvoltage protection U>;X
+;034.2502.01;>BLOCK overvoltage protection U>>;X
+;034.2411.01;Overvoltage protection is switched OFF;X
+;034.2412.01;Overvoltage protection is BLOCKED;X
+;034.2413.01;Overvoltage protection is ACTIVE;X
+;034.2522.01;Overvoltage U> picked up;X
+;034.2521.01;Overvoltage U>> picked up;X
+;034.2552.01;Overvoltage U> TRIP;X
+;034.2551.01;Overvoltage U>> TRIP;X
+;00140;Error with a summary alarm;X
+;00160;Alarm Summary Event;X
+;       ;Control Authority;X
+;       ;circuit breaker Q0;X
+;30661;Operat. meas. current IL1 meas. loc. 1;X
+;30662;Operat. meas. current IL2 meas. loc. 1;X
+;30663;Operat. meas. current IL3 meas. loc. 1;X
+;30664;3I0 (zero sequence) of meas. loc. 1;X
+;30665;I1 (positive sequence) of meas. loc. 1;X
+;30666;I2 (negative sequence) of  meas. loc. 1;X
+;30667;Operat. meas. current IL1 meas. loc. 2;X
+;30668;Operat. meas. current IL2 meas. loc. 2;X
+;30669;Operat. meas. current IL3 meas. loc. 2;X
+;30670;3I0 (zero sequence) of meas. loc. 2;X
+;30671;I1 (positive sequence) of meas. loc. 2;X
+;30672;I2 (negative sequence) of  meas. loc. 2;X
+;00621;U L1-E;X
+;00622;U L2-E;X
+;00623;U L3-E;X
+;00624;U L12;X
+;00625;U L23;X
+;00626;U L31;X
+;30762;Operat. meas. voltage U0 calculated;X
+;00629;U1  (positive sequence);X
+;00630;U2  (negative sequence);X
+;00641;P (active power);X
+;00642;Q (reactive power);X
+;00645;S (apparent power);X
+;00644;Frequency;X
+;00901;Power Factor;X
+;07742;IDiffL1(I/Inominal object [%]);X
+;07743;IDiffL2(I/Inominal object [%]);X
+;07744;IDiffL3(I/Inominal object [%]);X
+;07745;IRestL1(I/Inominal object [%]);X
+;07746;IRestL2(I/Inominal object [%]);X
+;07747;IRestL3(I/Inominal object [%]);X
+;00924;Wp Forward;X
+;00925;Wq Forward;X
+;00928;Wp Reverse;X
+;00929;Wq Reverse;X
+;01020;Counter of operating hours;X
+
+Masking I/O (Configuration Matrix)
+CFC-Source
+;       ;Unlock data transmission via BI;X
+;       ;Lock Out: General TRIP;X
+
+Masking I/O (Configuration Matrix)
+CFC-Destination
+;00016;>Stop data transmission;X
+;00511;Relay GENERAL TRIP command;X
+;       ;>Quitt Lock Out: General Trip;X
+;       ;circuit breaker Q0;X
+;       ;Cierr.Rem;X
+;       ;Aper.Rem;X
+;       ;Int.Close;X
+;       ;Int.Open;X
+;       ;Int.Inser;X
+;       ;Int.Prueba;X
+;       ;Pos.Local;X
+;       ;Pos.Remoto;X
+;       ;Rele 86;X
+
+Masking I/O (Configuration Matrix)
+Operational indication buffer
+;       ;Reset LED;I
+;       ;Test mode;IO
+;       ;Stop data transmission;IO
+;       ;>Back Light on;IO
+;00051;Device is Operational and Protecting;IO
+;00052;At Least 1 Protection Funct. is Active;IO
+;00056;Initial Start of Device;I
+;00067;Resume;I
+;00069;Daylight Saving Time;IO
+;00070;Setting calculation is running;IO
+;00072;Level-2 change;IO
+;00109;Frequency out of range;IO
+;00125;Chatter ON;IO
+;       ;Hardware Test Mode;IO
+;00320;Warn: Limit of Memory Data exceeded;IO
+;00321;Warn: Limit of Memory Parameter exceeded;IO
+;00322;Warn: Limit of Memory Operation exceeded;IO
+;00323;Warn: Limit of Memory New exceeded;IO
+;05145;>Reverse Phase Rotation;IO
+;05147;Phase Rotation L1L2L3;IO
+;05148;Phase Rotation L1L3L2;IO
+;       ;Fault Recording Start;IO
+;00311;Fault in configuration / setting;IO
+;00312;Gen.err.: Inconsistency group/connection;I
+;00313;Gen.err.: Sev. earth-CTs with equal typ;I
+;00314;Gen.err.: Number of sides / measurements;I
+;30060;General: Adaption factor CT M1;IO
+;30061;General: Adaption factor CT M2;IO
+;30065;General: Adaption factor VT UL123;IO
+;30067;parameter too low:;IO
+;30068;parameter too high:;IO
+;30069;setting fault:;IO
+;30070;Manual close signal meas.loc. 1 detected;I
+;30071;Manual close signal meas.loc. 2 detected;I
+;30075;Manual close signal side 1 is detected;I
+;30076;Manual close signal side 2 is detected;I
+;00126;Protection ON/OFF (via system port);IO
+;236.2127.01;BLOCK Flexible Function;IO
+;05615;Differential protection is switched OFF;IO
+;05616;Differential protection is BLOCKED;IO
+;05617;Differential protection is ACTIVE;IO
+;05620;Diff err.: adverse Adaption factor CT;I
+;05733;Diff. prot: Adaption factor CT M1;IO
+;05734;Diff. prot: Adaption factor CT M2;IO
+;05738;Diff. prot: Adaption factor aux. CT IX1;IO
+;05666;Diff: Increase of char. phase (start) L1;IO
+;05667;Diff: Increase of char. phase (start) L2;IO
+;05668;Diff: Increase of char. phase (start) L3;IO
+;023.2501.01;>BLOCK time overcurrent Phase InRush;IO
+;023.2411.01;Time Overcurrent Phase is OFF;IO
+;023.2412.01;Time Overcurrent Phase is BLOCKED;IO
+;023.2413.01;Time Overcurrent Phase  is ACTIVE;IO
+;023.2514.01;I>> BLOCKED;IO
+;023.2515.01;I> BLOCKED;IO
+;023.2516.01;Ip BLOCKED;IO
+;023.2491.01;O/C Phase: Not available for this object;I
+;024.2501.01;>BLOCK time overcurrent Earth InRush;IO
+;024.2411.01;Time Overcurrent Earth is OFF;IO
+;024.2412.01;Time Overcurrent Earth is BLOCKED;IO
+;024.2413.01;Time Overcurrent Earth is ACTIVE;IO
+;024.2514.01;IE>> BLOCKED;IO
+;024.2515.01;IE> BLOCKED;IO
+;024.2492.01;O/C Earth err.: No auxiliary CT assigned;I
+;034.2503.01;>BLOCK overvoltage protection U>;IO
+;034.2502.01;>BLOCK overvoltage protection U>>;IO
+;034.2411.01;Overvoltage protection is switched OFF;IO
+;034.2412.01;Overvoltage protection is BLOCKED;IO
+;034.2413.01;Overvoltage protection is ACTIVE;IO
+;034.2492.01;Overvoltage: error VT assignment;I
+;034.2491.01;Overvoltage: Not avail. for this obj.;I
+;00161;Failure: General Current Supervision;IO
+;00163;Failure: Current Balance;IO
+;30110;Fail.: Current Balance meas. location 1;IO
+;30111;Fail.: Current Balance meas. location 2;IO
+;00164;Failure: General Voltage Supervision;IO
+;00167;Failure: Voltage Balance;IO
+;00171;Failure: Phase Sequence;IO
+;00175;Failure: Phase Sequence Current;IO
+;30115;Failure: Phase Sequence I meas. loc. 1;IO
+;30116;Failure: Phase Sequence I meas. loc. 2;IO
+;00176;Failure: Phase Sequence Voltage;IO
+;       ;Disturbance CFC;IO
+;00110;Event lost;I
+;00113;Flag Lost;I
+;00181;Error: Measurement system;IO
+;00190;Error Board 0;IO
+;00183;Error Board 1;IO
+;00184;Error Board 2;IO
+;00185;Error Board 3;IO
+;00186;Error Board 4;IO
+;00187;Error Board 5;IO
+;00188;Error Board 6;IO
+;00189;Error Board 7;IO
+;00192;Error:1A/5Ajumper different from setting;IO
+;30097;Err: inconsist. jumper/setting CT M1;IO
+;30098;Err: inconsist. jumper/setting CT M2;IO
+;30106;Err: inconsist. jumper/setting CT IX1;IO
+;00191;Error: Offset;IO
+;30054;Broken wire is switched OFF;IO
+;00251;Broken wire detected;IO
+;30120;Broken wire IL1 measurement location 1;IO
+;30121;Broken wire IL2 measurement location 1;IO
+;30122;Broken wire IL3 measurement location 1;IO
+;30123;Broken wire IL1 measurement location 2;IO
+;30124;Broken wire IL2 measurement location 2;IO
+;30125;Broken wire IL3 measurement location 2;IO
+;05010;>BLOCK fuse failure monitor;IO
+;00361;>Failure: Feeder VT (MCB tripped);IO
+;00196;Fuse Fail Monitor is switched OFF;IO
+;00169;VT Fuse Failure (alarm >10s);IO
+;00170;VT Fuse Failure (alarm instantaneous);IO
+;00193;Alarm: Analog input adjustment invalid;IO
+;00177;Failure: Battery empty;IO
+;00068;Clock Synchronization Error;IO
+;00198;Error: Communication Module B;IO
+;00199;Error: Communication Module C;IO
+;00200;Error: Communication Module D;IO
+;30135;Incons. M1: CBaux open/ curr. persistent;IO
+;30136;Incons. M2: CBaux open/ curr. persistent;IO
+;30140;Incons. S1: CBaux open/ curr. persistent;IO
+;30141;Incons. S2: CBaux open/ curr. persistent;IO
+;00390;>Warning stage from gas in oil detector;IO
+;00391;>Warning stage from Buchholz protection;IO
+;00392;>Tripp. stage from Buchholz protection;IO
+;00393;>Tank supervision from Buchh. protect.;IO
+;009.0100.01;Failure EN100 Modul;IO
+;009.0101.01;Failure EN100 Link Channel 1 (Ch1);IO
+;009.0102.01;Failure EN100 Link Channel 2 (Ch2);IO
+;       ;Control Authority;IO
+;       ;Controlmode REMOTE;IO
+;       ;Controlmode LOCAL;IO
+;       ;circuit breaker Q0;IO
+;11001;>Reset MinMaxValues;IO
+;       ;Threshold Value 1;IO
+;00409;>BLOCK Op Counter;IO
+;00272;Set Point Operating Hours;IO
+;       ;Cierr.Rem;IO
+;       ;Aper.Rem;IO
+;       ;Int.Close;IO
+;       ;Int.Open;IO
+;       ;Int.Inser;IO
+;       ;Int.Prueba;IO
+;       ;Pos.Local;IO
+;       ;Pos.Remoto;IO
+;       ;Rele 86;IO
+
+Masking I/O (Configuration Matrix)
+Trip log:
+;00501;Relay PICKUP;I
+;00511;Relay GENERAL TRIP command;I
+;05616;Differential protection is BLOCKED;IO
+;05631;Differential protection picked up;IO
+;05644;Diff: Blocked by 2.Harmon. L1;IO
+;05645;Diff: Blocked by 2.Harmon. L2;IO
+;05646;Diff: Blocked by 2.Harmon. L3;IO
+;05647;Diff: Blocked by n.Harmon. L1;IO
+;05648;Diff: Blocked by n.Harmon. L2;IO
+;05649;Diff: Blocked by n.Harmon. L3;IO
+;05651;Diff. prot.: Blocked by ext. fault L1;IO
+;05652;Diff. prot.: Blocked by ext. fault L2;IO
+;05653;Diff. prot.: Blocked by ext. fault.L3;IO
+;05657;Diff: Crossblock by 2.Harmonic;IO
+;05658;Diff: Crossblock by n.Harmonic;IO
+;05660;Diff: Crossblock by ext. fault;IO
+;05666;Diff: Increase of char. phase (start) L1;IO
+;05667;Diff: Increase of char. phase (start) L2;IO
+;05668;Diff: Increase of char. phase (start) L3;IO
+;05742;Diff: DC L1;IO
+;05743;Diff: DC L2;IO
+;05744;Diff: DC L3;IO
+;05745;Diff: Increase of char. phase (DC);IO
+;05681;Diff. prot.: IDIFF> L1 (without Tdelay);IO
+;05682;Diff. prot.: IDIFF> L2 (without Tdelay);IO
+;05683;Diff. prot.: IDIFF> L3 (without Tdelay);IO
+;05684;Diff. prot: IDIFF>> L1 (without Tdelay);IO
+;05685;Diff. prot: IDIFF>> L2 (without Tdelay);IO
+;05686;Diff. prot: IDIFF>> L3 (without Tdelay);IO
+;05691;Differential prot.: TRIP by IDIFF>;I
+;05692;Differential prot.: TRIP by IDIFF>>;I
+;05701;Diff. curr. in L1 at trip without Tdelay;IO
+;05702;Diff. curr. in L2 at trip without Tdelay;IO
+;05703;Diff. curr. in L3 at trip without Tdelay;IO
+;05704;Restr.curr. in L1 at trip without Tdelay;IO
+;05705;Restr.curr. in L2 at trip without Tdelay;IO
+;05706;Restr.curr. in L3 at trip without Tdelay;IO
+;022.2421.01;Time Overcurrent picked up;IO
+;022.2451.01;Time Overcurrent TRIP;I
+;023.2501.01;>BLOCK time overcurrent Phase InRush;IO
+;023.2412.01;Time Overcurrent Phase is BLOCKED;IO
+;023.2531.01;Phase L1 InRush detected;IO
+;023.2532.01;Phase L2 InRush detected;IO
+;023.2533.01;Phase L3 InRush detected;IO
+;023.2534.01;Cross blk: PhX blocked PhY;IO
+;023.2422.01;Time Overcurrent Phase L1 picked up;IO
+;023.2423.01;Time Overcurrent Phase L2 picked up;IO
+;023.2424.01;Time Overcurrent Phase L3 picked up;IO
+;023.2526.01;Phase L1 InRush picked up;IO
+;023.2527.01;Phase L2 InRush picked up;IO
+;023.2528.01;Phase L3 InRush picked up;IO
+;023.2514.01;I>> BLOCKED;IO
+;023.2521.01;I>> picked up;IO
+;023.2551.01;I>> TRIP;I
+;023.2515.01;I> BLOCKED;IO
+;023.2522.01;I> picked up;IO
+;023.2524.01;I> InRush picked up;IO
+;023.2552.01;I> TRIP;I
+;023.2516.01;Ip BLOCKED;IO
+;023.2523.01;Ip picked up;IO
+;023.2525.01;Ip InRush picked up;IO
+;023.2553.01;Ip TRIP;I
+;024.2501.01;>BLOCK time overcurrent Earth InRush;IO
+;024.2412.01;Time Overcurrent Earth is BLOCKED;IO
+;024.2425.01;Time Overcurrent Earth picked up;IO
+;024.2529.01;Earth InRush picked up;IO
+;024.2514.01;IE>> BLOCKED;IO
+;024.2521.01;IE>> picked up;IO
+;024.2551.01;IE>> TRIP;I
+;024.2515.01;IE> BLOCKED;IO
+;024.2522.01;IE> picked up;IO
+;024.2524.01;IE> InRush picked up;IO
+;024.2552.01;IE> TRIP;I
+;034.2503.01;>BLOCK overvoltage protection U>;IO
+;034.2502.01;>BLOCK overvoltage protection U>>;IO
+;034.2412.01;Overvoltage protection is BLOCKED;IO
+;034.2413.01;Overvoltage protection is ACTIVE;IO
+;034.2522.01;Overvoltage U> picked up;IO
+;034.2521.01;Overvoltage U>> picked up;IO
+;034.2552.01;Overvoltage U> TRIP;I
+;034.2551.01;Overvoltage U>> TRIP;I
+;05010;>BLOCK fuse failure monitor;IO
+;00361;>Failure: Feeder VT (MCB tripped);IO
+
+Masking I/O (Configuration Matrix)
+Default Display
+;00721;Operat. meas. current IL1 side 1;X
+;00722;Operat. meas. current IL2 side 1;X
+;00723;Operat. meas. current IL3 side 1;X
+;00724;Operat. meas. current IL1 side 2;X
+;00725;Operat. meas. current IL2 side 2;X
+;00726;Operat. meas. current IL3 side 2;X
+;00621;U L1-E;X
+;00622;U L2-E;X
+;00623;U L3-E;X
+;00641;P (active power);X
+;00642;Q (reactive power);X
+;00645;S (apparent power);X
+;00644;Frequency;X
+;00901;Power Factor;X
+;07742;IDiffL1(I/Inominal object [%]);X
+;07743;IDiffL2(I/Inominal object [%]);X
+;07744;IDiffL3(I/Inominal object [%]);X
+;07745;IRestL1(I/Inominal object [%]);X
+;07746;IRestL2(I/Inominal object [%]);X
+;07747;IRestL3(I/Inominal object [%]);X
+
+Masking I/O (Configuration Matrix)
+Control Display
+;00721;Operat. meas. current IL1 side 1;X
+;00722;Operat. meas. current IL2 side 1;X
+;00723;Operat. meas. current IL3 side 1;X
+;00724;Operat. meas. current IL1 side 2;X
+;00725;Operat. meas. current IL2 side 2;X
+;00726;Operat. meas. current IL3 side 2;X
+;00621;U L1-E;X
+;00622;U L2-E;X
+;00623;U L3-E;X
+;00641;P (active power);X
+;00642;Q (reactive power);X
+;00645;S (apparent power);X
+;00644;Frequency;X
+;00901;Power Factor;X
+;07742;IDiffL1(I/Inominal object [%]);X
+;07743;IDiffL2(I/Inominal object [%]);X
+;07744;IDiffL3(I/Inominal object [%]);X
+;07745;IRestL1(I/Inominal object [%]);X
+;07746;IRestL2(I/Inominal object [%]);X
+;07747;IRestL3(I/Inominal object [%]);X
+
+Masking I/O (Configuration Matrix)
+Control Menu
+;236.2127.01;BLOCK Flexible Function;X
+;       ;circuit breaker Q0;X
+
+Masking I/O (Configuration Matrix)
+Function keys
+;       ;>Quitt Lock Out: General Trip;4
+
+Masking I/O (Configuration Matrix)
+Metered value window
+;00924;Wp Forward;X
+;00925;Wq Forward;X
+;00928;Wp Reverse;X
+;00929;Wq Reverse;X
+;00888;Pulsed Energy Wp (active);X
+;00889;Pulsed Energy Wq (reactive);X
+
+Masking I/O (Configuration Matrix)
+Measured value
+;00924;Wp Forward;WpDelta=
+;00925;Wq Forward;WqDelta=
+;00928;Wp Reverse;WpDelta=
+;00929;Wq Reverse;WqDelta=
+
+Power System Data 1 (Secondary Values)
+;0211;Number of connected Measuring Locations;2
+;0212;Number of assigned Measuring Locations;2
+;0213;Number of Sides;2
+;0220;Assignment at 2 assig.Meas.Loc./ 2 Sides;S1:M1,  S2:M2
+;0251;Auxiliary CT IX1 is used as;Side 2 earth
+;0252;Auxiliary CT IX2 is used as;not connected
+;0253;Auxiliary CT IX3 is used as;not connected
+;0255;Type of auxiliary CT IX3;1A/5A current input
+;0261;VT set UL1, UL2, UL3 is assigned;Measuring location 1
+;0262;VT U4 is assigned;not connected
+;0263;VT U4 is used as;Udelta transformer
+;0270;Rated Frequency;50 Hz
+;0271;Phase Sequence;L1 L3 L2
+;0276;Unit of temperature measurement;Degree Celsius
+;0311;Rated Primary Voltage Side 1;110,0 kV
+;0312;Rated Apparent Power of Transf. Side 1;15,00 MVA
+;0313;Starpoint of Side 1 is;Isolated
+;0314;Transf. Winding Connection Side 1;D (Delta)
+;0321;Rated Primary Voltage Side 2;3,4 kV
+;0322;Rated Apparent Power of Transf. Side 2;15,00 MVA
+;0323;Starpoint of Side 2 is;Earthed
+;0324;Transf. Winding Connection Side 2;Y (Wye)
+;0325;Vector Group Numeral of Side 2;1
+;0420;DMT / IDMT Phase assigned to;Measuring location 2
+;0424;DMT / IDMT Earth assigned to;Auxiliary CT IX1
+;0511;CT-Strpnt. Meas. Loc.1 in Dir. of Object;YES
+;0512;CT Rated Primary Current Meas. Loc. 1;100 A
+;0513;CT Rated Secondary Current Meas. Loc. 1;5A
+;0521;CT-Strpnt. Meas. Loc.2 in Dir. of Object;NO
+;0522;CT Rated Primary Current Meas. Loc. 2;3000 A
+;0523;CT Rated Secondary Current Meas. Loc. 2;5A
+;0711;Earthing electrod IX1 connected to;Terminal Q7
+;0712;CT rated primary current IX1;200 A
+;0713;CT rated secondary current IX1;5A
+;0801;VT Rated Prim. Voltage Set UL1, UL2, UL3;3,3 kV
+;0802;VT Rated Sec. Voltage Set UL1, UL2, UL3;110 V
+;0803;Angle correction UL1, UL2, UL3 - VT;0,00 °
+;0831;Switchgear / CBaux at Side 1;Q0
+;0832;Switchgear / CBaux at Side 2;<none>
+;0836;Switchgear / CBaux at Measuring Loc. M1;<none>
+;0837;Switchgear / CBaux at Measuring Loc. M2;<none>
+;0851A;Minimum TRIP Command Duration;0,15 sec
+
+Setting Group A
+;0011;Power System Data 2;
+;0012;Differential Protection;
+;0020;Time overcurrent Phase;
+;0024;Time overcurrent Earth;
+;0053;Overvoltage Protection;
+;0081;Measurement Supervision;
+;0084;Supervision;
+;0076;Measurement;
+;0077;Demand Measurement Setup;
+;0078;Min/Max Measurement Setup;
+
+Setting Group A
+Power System Data 2 (Secondary Values)
+;1107;sign of P,Q;not reversed
+;1111;Pole Open Current Threshold Side 1;1,00 I/InS
+;1112;Pole Open Current Threshold Side 2;1,00 I/InS
+;1121;Pole Open Current Threshold Meas.Loc. M1;5,00 A
+;1122;Pole Open Current Threshold Meas.Loc. M2;5,00 A
+
+Setting Group A
+Differential Protection (Secondary Values)
+;1201;Differential Protection;OFF
+;1205;Increase of Trip Char. During Start;OFF
+;1206;Inrush with 2. Harmonic Restraint;ON
+;1207;n-th Harmonic Restraint;OFF
+;1212A;Diff-Prot. with meas. Earth Current S2;NO
+;1221;Pickup Value of Differential Curr.;0,30 I/InO
+;1226A;T I-DIFF> Time Delay;0,00 sec
+;1231;Pickup Value of High Set Trip;13,7 I/InO
+;1236A;T I-DIFF>> Time Delay;0,00 sec
+;1241A;Slope 1 of Tripping Characteristic;0,25 
+;1242A;Base Point for Slope 1 of Charac.;0,00 I/InO
+;1243A;Slope 2 of Tripping Characteristic;0,50 
+;1244A;Base Point for Slope 2 of Charac.;1,59 I/InO
+;1251A;I-RESTRAINT for Start Detection;1,10 I/InO
+;1252A;Factor for Increasing of Char. at Start;1,0 
+;1253;Maximum Permissible Starting Time;5,0 sec
+;1261A;Pickup for Add-on Stabilization;2,50 I/InO
+;1262A;Duration of Add-on Stabilization;15 Cycle
+;1263A;Time for Cross-blocking Add-on Stabiliz.;15 Cycle
+;1271;2nd Harmonic Content in I-DIFF;15 %
+;1272A;Time for Cross-blocking 2nd Harm.;3 Cycle
+;1276;n-th Harmonic Content in I-DIFF;30 %
+;1277A;Time for Cross-blocking n-th Harm.;0 Cycle
+;1278A;Limit IDIFFmax of n-th Harm.Restraint;1,5 I/InO
+
+Setting Group A
+Time overcurrent Phase (Secondary Values)
+;2001;Phase Time Overcurrent;ON
+;2002;InRush Restrained O/C Phase;OFF
+;2008A;O/C Manual Close Mode;Inactive
+;2011;I>> Pickup;oo A
+;2013;T I>> Time Delay;oo sec
+;2014;I> Pickup;oo A
+;2016;T I> Time Delay;oo sec
+;2021;Ip Pickup;5,03 A
+;2023;T Ip Time Dial;0,54 sec
+;2025;TOC Drop-out characteristic;Instantaneous
+;2026;IEC Curve;Extremely Inverse
+;2041;2nd harmonic O/C Ph. in % of fundamental;15 %
+;2042;Maximum Current for Inr. Rest. O/C Phase;40,00 A
+;2044;CROSS BLOCK O/C Phase;YES
+;2045;CROSS BLOCK Time O/C Phase;0,05 sec
+
+Setting Group A
+Time overcurrent Earth (Secondary Values)
+;2401;Earth Time Overcurrent;ON
+;2402;InRush Restrained O/C Earth;ON
+;2408A;O/C IE Manual Close Mode;Inactive
+;2411;IE>> Pickup;oo A
+;2412;T IE>> Time Delay;0,30 sec
+;2413;IE> Pickup;1,00 A
+;2414;T IE> Time Delay;0,30 sec
+;2441;2nd harmonic O/C E in % of fundamental;15 %
+;2442;Maximum Current for Inr. Rest. O/C Earth;37,50 A
+
+Setting Group A
+Overvoltage Protection (Secondary Values)
+;5301;Overvoltage Protection;OFF
+;5311;U> Pickup;30,0 V
+;5313;T U> Time Delay;3,00 sec
+;5314;U>> Pickup;30,0 V
+;5316;T U>> Time Delay;0,50 sec
+;5317A;U>, U>> Drop Out Ratio;0,95 
+;5318A;Measurement Values;Voltage protection with U-Phase-Phase
+
+Setting Group A
+Measurement Supervision (Secondary Values)
+;8101;Current Balance Supervision;OFF
+;8102;Voltage Balance Supervision;OFF
+;8105;Current Phase Rotation Supervision;OFF
+;8106;Voltage Phase Rotation Supervision;OFF
+;8111;Current Balance Monitor Meas. Loc. 1;0,50 A
+;8112;Bal. Factor for Curr. Monitor Meas.Loc.1;0,50 
+;8113A;Symmetry Iph: Pick-up delay;5 sec
+;8121;Current Balance Monitor Meas. Loc. 2;2,50 A
+;8122;Bal. Factor for Curr. Monitor Meas.Loc.2;0,50 
+;8123A;Symmetry Iph: Pick-up delay;5 sec
+;8133A;Symmetry Iph: Pick-up delay;5 sec
+;8143A;Symmetry Iph: Pick-up delay;5 sec
+;8153A;Symmetry Iph: Pick-up delay;5 sec
+;8161;Voltage Threshold for Balance Monitoring;10 V
+;8162;Balance Factor for Voltage Monitor;0,75 
+;8163A;T Balance Factor for Voltage Monitor;5 sec
+
+Setting Group A
+Supervision (Secondary Values)
+;8401;Fast broken current-wire supervision;OFF
+;8403;Fuse Failure Monitor;OFF
+;8422A;I< for FFM detection M1;0,20 A
+;8423A;I< for FFM detection M2;0,50 A
+;8424A;I< for FFM detection M3;0,50 A
+;2911A;Minimum Voltage Threshold U>;10 V
+;8426A;Maximum Voltage Threshold U< (3phase);2 V
+
+Setting Group A
+Measurement (Secondary Values)
+
+Setting Group A
+Demand Measurement Setup (Secondary Values)
+;7611;Demand Calculation Intervals;60 Min per., 1 Sub.
+;7612;Demand Synchronization Time;On the Hour
+
+Setting Group A
+Min/Max Measurement Setup (Secondary Values)
+;7621;Automatic Cyclic Reset Function;YES
+;7622;MinMax Reset Timer;0 min
+;7623;MinMax Reset Cycle Period;7 day(s)
+;7624;MinMax Start Reset Cycle in;1 Days
+
+Oscillographic Fault Records (Secondary Values)
+;0901;Waveform Capture;Save with Pickup
+;0903;Max. length of a Waveform Capture Record;1,00 sec
+;0904;Captured Waveform Prior to Trigger;0,50 sec
+;0905;Captured Waveform after Event;0,50 sec
+;0906;Capture Time via Binary Input;0,50 sec
+
+Device (Secondary Values)
+;0201;Fault Display on LED / LCD;Display Targets on every Pickup
+;0202;Spontaneous display of flt.annunciations;NO
+
+Time Synchronization
+;;Source of time synchronization:;Ethernet NTP
+;;Pulse via binary input:;Not configured
+;;Fault indication after:;10 Min.
+;;Time format for display;German
+;;Offset to time signal;00:00
+No daylight saving time switchover
+;;Time zone offset to GMT:;-04:00
+;;Daylight saving time offset to GMT:;-03:00
+;;Start of daylight saving time:;Second Saturday in October at 23:00 o'clock
+;;End of daylight saving time:;Second Saturday in March at 23:00 o'clock
+
+Interfaces
+Serial interface on PC:
+;;Address (operator interface device):;1
+;;Frame:;8 E(ven) 1
+;;Baud rate:;115200
+;;COM interface:;3
+;;Frame, Baud Rate and Address settings:; -> Apply from "Operator Interface" tab
+Interfaces
+PC PROFIBUS:
+;;Access point:;Kein Eintrag vorhanden
+;;VFD name:;VFD <1>
+;;Com. reference (CR):;0
+;;            Write index    Read index    Length;
+;;-----------------------------------------------------------;
+;;Variable 1:                    100           101        44;
+;;Variable 2:                    102           103       232;
+;;Master ready:    104;
+Interfaces
+VD addresses
+;;VD address:;3
+;;SIPROTEC SYS VD address:;10003
+;;Proxy VD address:;4
+;;SIPROTEC T103 VD address:;0
+Interfaces
+Operator Interface
+;;DIGSI link address:;1
+;;Frame:;8 E(ven) 1
+;;Baud rate:;115200
+;;Max. telegram gap (0...50):;0
+;;IP address:;192.168.1.1
+;;Subnet mask:;255.255.255.0
+;;Link layer:;PPP (point-to-point, serial)
+;;Access authorization at interface for;
+;;; -> parameter settings
+;;; -> and test and diagnostics
+;;Access rights:;Full access
+Interfaces
+Service interface
+;;DIGSI link address:;1
+;;Frame:;8 E(ven) 1
+;;Baud rate:;38400
+;;Max. telegram gap (0...50):;0
+;;IP address:;192.168.2.1
+;;Subnet mask:;255.255.255.0
+;;Link layer:;PPP (point-to-point, serial)
+;;Access authorization at interface for;
+;;; -> parameter settings
+;;; -> and test and diagnostics
+;;Access rights:;Full access
+Interfaces
+Ethernet on device
+;;IP address:;192.168.1.122
+;;Subnet mask:;255.255.255.0
+;;Standard gateway:;192.168.1.1
+;;Link layer:;Ethernet
+;;Access authorization at interface for;
+;; -> ;parameter settings
+;; -> ;and test and diagnostics
+;;Access rights:;Full access
+;;Full access;
+;;;Parameters for optical module:
+;;Operating mode:;Switch
+;;Redundancy type:;RSTP
+;;Monitoring time [s]:;2
+;;Switch priority:;32768
+;;Switch identifier:;2048
+;;Deleting old messages after [s]:;351442696
+;;Status dwell time [s]:;21
+;;Priority vector:;128
+;;Max. number of configuration messages:;100
+;;Connection costs:;200000
+Interfaces
+Ethernet on PC
+;;IP address:;
+;;Subnet mask:;
+
+Additional Functions
+
+Device properties
+;;MLFB;7UT63355EE922AC3----0S----------
+;;VD address:;3
+;;Com. reference (CR):;0
+;;VFD name:;VFD <1>
+;;Access point:;Kein Eintrag vorhanden
+
+%;%;%

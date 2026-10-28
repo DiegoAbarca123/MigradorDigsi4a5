@@ -90,13 +90,18 @@ class TeaxDoc:
             fg, fn = self._owner(e)
             owner = fn if fn is not None else fg
             if owner is None:
-                continue
+                parent = self.parent.get(e)
+                owner = self.parent.get(parent)
+                if owner is None or strip_ns(owner.tag) != "FunctionalApplication":
+                    continue
             if owner not in refs:
                 fgname = fg.attrib.get("displayName", "") if fg is not None else ""
                 if fn is not None:
                     typ = fn.attrib.get("applicationLibItemName", "")
-                else:
+                elif fg is not None:
                     typ = f"{fg.attrib.get('applicationLibItemName', '')}#grupo"
+                else:
+                    typ = f"{owner.attrib.get('applicationLibItemName', '')}#aplicacion"
                 refs[owner] = FnRef(owner, typ, owner.attrib.get("displayName", ""), fgname)
                 self.functions.append(refs[owner])
             blk = self.parent.get(e)
@@ -104,12 +109,19 @@ class TeaxDoc:
             refs[owner].settings.append((block, e.attrib.get("displayName", ""), e))
 
     def find_functions(self, fn_regex: str) -> list[FnRef]:
-        return [f for f in self.functions if re.search(fn_regex, f.type)]
+        partes = fn_regex.split("@@")
+        if len(partes) > 3:
+            raise ValueError("selector de función no válido")
+        return [f for f in self.functions if re.search(partes[0], f.type)
+                and (len(partes) < 2 or re.search(partes[1], f.fg))
+                and (len(partes) < 3 or re.search(partes[2], f.name))]
 
     def find_setting(self, fn_regex: str, block: str, name: str, n: int = 1) -> tuple[ET.Element | None, str]:
         fns = self.find_functions(fn_regex)
         if not fns:
             return None, f"la plantilla no tiene una función '{fn_regex}'"
+        if "@@" in fn_regex and len(fns) != 1:
+            return None, f"selector ambiguo '{fn_regex}': {len(fns)} funciones; no se escribió"
         for f in fns:
             hits = [el for b, nm, el in f.settings if b == block and nm == name]
             # Preferir los ajustes visibles (hay copias ocultas para ajustes dinámicos con el mismo nombre).
@@ -191,6 +203,11 @@ class TeaxDoc:
     def set_element(self, s: ET.Element, where: str, value: str, round_step: bool = True,
                     clamp: bool = False) -> Result:
         """Escribe un ajuste ya localizado (mismas reglas que set_setting)."""
+        groups = [g for g in s if strip_ns(g.tag) == "Group"]
+        if not groups:
+            return Result(False, f"{where}: ajuste sin grupo de valores")
+        if len(groups) != 1 or groups[0].get("index") != "1":
+            return Result(False, f"{where}: grupos de destino no soportados; no se modificaron")
         meta = self._meta(s)
         before = self.current(s)
         enum = meta.get("enumName")

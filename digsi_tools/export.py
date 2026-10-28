@@ -22,6 +22,12 @@ def _write_sheets(sheets: dict[str, pd.DataFrame]) -> bytes:
             df = df.map(lambda v: v[:EXCEL_CELL_MAX] if isinstance(v, str) else v)
             df.to_excel(xw, sheet_name=name[:31], index=False)
             ws = xw.sheets[name[:31]]
+            # Son datos de auditoría, no fórmulas de Excel. Preservar expresiones
+            # de mapeo como "=0204/0205" y textos de archivos externos literalmente.
+            for row in ws:
+                for cell in row:
+                    if cell.data_type == "f":
+                        cell.data_type = "s"
             ws.freeze_panes = "A2"
             if len(df.columns):
                 ws.auto_filter.ref = ws.dimensions

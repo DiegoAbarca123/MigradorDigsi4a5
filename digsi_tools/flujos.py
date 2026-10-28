@@ -39,10 +39,11 @@ def leer_planos(planos: list[Archivo], objetivo: str, rele: str = "", log=print,
 def ejecutar_migracion(csv: Archivo, plantilla: Archivo, ing: dict, dex: Archivo | None = None,
                        referencia: Archivo | None = None, planos: list[Archivo] | None = None,
                        extracciones: list[dict] | None = None, gemini_stats: list[dict] | None = None,
-                       usar_convenciones: bool = True, estado_planos: str = "",
+                       usar_convenciones: bool = False, estado_planos: str = "",
                        documentos: list[Archivo] | None = None,
                        fuentes_funciones: list[Archivo] | None = None,
-                       funciones_agregar: list[str] | None = None) -> Migracion:
+                       funciones_agregar: list[str] | None = None,
+                       completar_estructura: bool = True) -> Migracion:
     s4 = digsi4_csv.load_csv_bytes(csv[1])
     dx = digsi4_csv.parse_dex(dex[1]) if dex else None
     conv = migracion_dex.CONV if usar_convenciones else None
@@ -53,26 +54,97 @@ def ejecutar_migracion(csv: Archivo, plantilla: Archivo, ing: dict, dex: Archivo
         from . import funciones
         tpl_bytes, agregadas, errores_fn = funciones.agregar_funciones(tpl_bytes, fuentes_funciones, funciones_agregar)
     res = migracion_dex.migrar(s4, ing, tpl_bytes, convenciones=conv, rutas=rutas)
+    from . import funciones
+    biblioteca = funciones.fuentes_biblioteca() if completar_estructura and s4.mlfb.startswith("7SJ62") else []
+    if completar_estructura and (referencia or fuentes_funciones or biblioteca):
+        fuentes = list(fuentes_funciones or [])
+        if referencia:
+            fuentes.append(referencia)
+        fuentes.extend(biblioteca)
+        tpl_bytes, nuevas, errores = funciones.completar_desde_necesidades(tpl_bytes, fuentes, res.pasos)
+        agregadas.extend(nuevas)
+        errores_fn.extend(errores)
+        if nuevas:
+            res = migracion_dex.migrar(s4, ing, tpl_bytes, convenciones=conv, rutas=rutas)
+    discrepancia_mlfb = bool(dx and dx.mlfb and s4.mlfb and dx.mlfb != s4.mlfb)
+    if discrepancia_mlfb:
+        res.pendientes.append(f"MLFB distinto entre CSV ({s4.mlfb}) y DEX ({dx.mlfb}). "
+                              "El CSV aporta los ajustes y el DEX solo metadatos: comprobar que sean del mismo respaldo y revisión.")
+    if not s4.device:
+        res.pendientes.append("El CSV no identifica inequívocamente el equipo. Se usa el nombre del archivo como etiqueta, "
+                              "que no acredita el TAG real.")
     res.funciones_agregadas, res.errores_funciones = agregadas, errores_fn
+    if agregadas:
+        res.pendientes.append(
+            "Estructura ampliada desde archivos de referencia: verificar en DIGSI 5 los ajustes no sobrescritos, "
+            "los rangos, las interacciones y el modo primario/secundario de las funciones incorporadas.")
+    from .cobertura_origen import conflicto_conexion_vt
+    conflicto_vt = conflicto_conexion_vt(res.teax)
+    if conflicto_vt:
+        res.pendientes.append("Conexión de TP no verificada: " + conflicto_vt)
     equipo = s4.device or Path(csv[0]).stem
     gen = teax_model.build(load_bytes(f"{equipo}_migrado.teax", res.teax))
     ac = rep_comp = None
     if referencia:
         ref = teax_model.build(load_bytes(referencia[0], referencia[1]))
         ac = aceptacion.evaluar(gen, ref)
+        if conflicto_vt:
+            ac.items.append(aceptacion.Item("Conexión TP", "Coherencia del punto de medida", "discrepante", "coherente",
+                                            "no comparable", conflicto_vt))
+        if discrepancia_mlfb:
+            ac.items.append(aceptacion.Item("Origen", "MLFB CSV y DEX", s4.mlfb, dx.mlfb, "no comparable",
+                                            "Comprobar que ambos archivos representen la misma revisión del equipo."))
+        if agregadas:
+            ac.items.append(aceptacion.Item(
+                "Comparabilidad", "Estructura incorporada desde biblioteca", str(len(agregadas)), "", "no comparable",
+                "Se incorporaron funciones exigidas por los datos de origen. Los ajustes no sobrescritos, "
+                "las interacciones y los rangos heredados requieren validación en DIGSI 5; "
+                "su coincidencia con la fuente no constituye una prueba independiente."))
+        if plantilla[1] == referencia[1]:
+            ac.items.append(aceptacion.Item(
+                "Comparabilidad", "Referencia usada como estructura", plantilla[0], referencia[0], "no comparable",
+                "Prueba controlada sobre la estructura de referencia: los ajustes escritos se auditan contra S4, "
+                "pero los valores, rutas y CFC heredados no constituyen una validación independiente."))
+        fallidos = [p for p in res.pasos + res.rutas if p.estado not in ("aplicado", "no aplica")]
+        rangos = [p for p in res.pendientes if "admisibilidad" in p]
+        if rangos:
+            ac.items.append(aceptacion.Item(
+                "Migración", "Valores originales pendientes de admisibilidad", str(len(rangos)), "0",
+                "no comparable", "Se conservaron valores S4 fuera del rango declarado por la plantilla. "
+                "No se consideran validados hasta comprobarlos en DIGSI 5."))
+        if fallidos or res.errores_funciones:
+            ac.items.append(aceptacion.Item(
+                "Migración", "Reglas pendientes", str(len(fallidos)), "0", "no explicada",
+                "Hay reglas no aplicadas o errores al agregar funciones; consultar el detalle de migración."))
+        modo_ref, _ = migracion_dex.TeaxDoc(referencia[1]).modo_valores()
+        if modo_ref != res.modo_valores or modo_ref == "desconocido":
+            ac.items.append(aceptacion.Item(
+                "Comparabilidad", "Modo de valores", res.modo_valores, modo_ref, "no comparable",
+                "El conteo global compara valores exportados sin normalizar TC/TP. "
+                "Consultar la auditoría de reglas; no interpretar este conteo como equivalencia eléctrica."))
         rep_comp = teax_report.build_report(gen, ref)
-    info = {"MLFB": dx.mlfb if dx else s4.mlfb, "Firmware": dx.firmware if dx else "",
+    info = {"MLFB": s4.mlfb, "MLFB DEX": dx.mlfb if dx else "", "Firmware": dx.firmware if dx else "",
             "Plantilla": plantilla[0], "Referencia": referencia[0] if referencia else "",
             "Convenciones": "sí" if usar_convenciones else "no"}
+    info["Modo generado"] = res.modo_valores
+    if referencia:
+        info["Modo referencia"] = modo_ref
+        info["Comparación global"] = ("valores exportados en el mismo modo" if modo_ref == res.modo_valores
+                                     else "NO COMPARABLE directamente: primarios/secundarios distintos")
     if not estado_planos:
         estado_planos = (f"{len(extracciones)} planos leídos con Gemini" if extracciones else
                          "ingeniería de planos cargada desde JSON")
     rep_pend = reporte_pendientes.build(res, ac, s4, ing, gen, estado_planos)
     excel = migracion_export.excel(res, ac, {"Equipo": equipo, **info}, ing)
+    es_motor = res.perfil == "7SJ62→7SK82"
     descartes = ({r["direccion"].lstrip("0"): r["motivo"] for r in migracion_dex._rows(reporte_pendientes.DESCARTES)}
-                 if reporte_pendientes.DESCARTES.exists() else {})
+                 if es_motor and reporte_pendientes.DESCARTES.exists() else {})
+    from .cobertura_origen import construir
+    cobertura = construir(s4, res, descartes)["Parámetros de origen"]
+    escritos = {p.base for p, estado in zip(s4.params, cobertura["estado"])
+                 if estado == "Escrito mediante reglas"}
     au = auditoria.auditar(s4, res, plantilla[1], referencia[1] if referencia else None, descartes,
-                           reporte_pendientes._origenes_mapeados())
+                           escritos)
     entradas = {csv[0]: csv[1], plantilla[0]: plantilla[1]}
     if dex:
         entradas[dex[0]] = dex[1]
@@ -84,7 +156,11 @@ def ejecutar_migracion(csv: Archivo, plantilla: Archivo, ing: dict, dex: Archivo
         entradas[f"documentos/{n}"] = b
     for n, b in fuentes_funciones or []:
         entradas[f"fuentes_funciones/{n}"] = b
-    reglas = [migracion_dex.MAPPING, migracion_dex.MAPPING.with_name(migracion_dex.MAPPING.stem + "_descartes.csv")]
+    for n, b in biblioteca:
+        entradas[f"biblioteca_estructura/{n}"] = b
+    reglas = [Path(res.archivo_mapeo)]
+    if es_motor:
+        reglas.append(migracion_dex.MAPPING.with_name(migracion_dex.MAPPING.stem + "_descartes.csv"))
     if usar_convenciones:
         reglas += [migracion_dex.CONV, migracion_dex.CONV_RUTAS,
                    migracion_dex.CONV.with_name(migracion_dex.CONV.stem + "_diferencias_justificadas.csv")]
@@ -93,6 +169,11 @@ def ejecutar_migracion(csv: Archivo, plantilla: Archivo, ing: dict, dex: Archivo
                                       f"{trabajos._slug(equipo)}_migrado.teax")
     carpeta = trabajos.guardar_migracion(equipo, entradas, ing, res, ac, rep_comp, rep_pend, info, extracciones,
                                          reglas, gemini_stats, excel, au, rep_mig)
+    trabajos._write(carpeta, "cobertura_origen.xlsx", export._write_sheets(construir(s4, res, descartes)))
+    if referencia:
+        from .diagnostico_mapeo import diagnosticar
+        trabajos._write(carpeta, "diagnostico_correspondencias.xlsx",
+                        export._write_sheets({"Correspondencias": diagnosticar(res, tpl_bytes, referencia[1])}))
     altos = [h for sec in rep_pend.sections if sec.title.startswith("Hallazgos")
              for k, t in sec.blocks if k == "table" for h in t.rows if h[0] in ("Crítico", "Alto")]
     return Migracion(carpeta, res, ac, rep_comp, rep_pend, rep_mig, excel, equipo, hallazgos_altos=altos, auditoria=au)

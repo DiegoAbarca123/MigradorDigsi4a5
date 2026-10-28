@@ -1,0 +1,645 @@
+Device: ;INCOMING 52-3;
+
+Monday, October 19, 2026 at 17:54:52 O'Clock.
+
+;No.;Description;Value
+Device Configuration
+;0103;Setting Group Change Option;Disabled
+;0104;Oscillographic Fault Records;Enabled
+;0112;DMT / IDMT Phase;Time Overcurrent Curve  IEC
+;0113;DMT / IDMT Earth;Definite Time only
+;0115;DMT / IDMT Directional Phase;Disabled
+;0116;DMT / IDMT Directional Earth;Disabled
+;0117;Cold Load Pickup;Disabled
+;0122;2nd Harmonic Inrush Restraint;Disabled
+;0131;(sensitive) Earth fault;Disabled
+;0130;(sens.) Earth fault dir. characteristic;cos phi / sin phi measurement (standard)
+;0133;Intermittent earth fault protection;Disabled
+;0140;Unbalance Load (Negative Sequence);Disabled
+;0142;Thermal Overload Protection;Without ambient temperature measurement
+;0150;Under / Overvoltage Protection;Disabled
+;0154;Over / Underfrequency Protection;Disabled
+;0170;Breaker Failure Protection;Disabled
+;0172;Circuit Breaker Wear Monitoring;Disabled
+;0182;Trip Circuit Supervision;Disabled
+;0192;Capacitive voltage measurement;NO
+
+Masking I/O (Configuration Matrix)
+Binary inputs
+;       ;INT. CLOSE;H1
+;       ;AD_Estado;X1
+;       ;Breaker;X1
+;       ;INT. OPEN;H2
+;       ;AD_Estado;X2
+;       ;Breaker;X2
+;       ;INT. INSER;H3
+;       ;INT. TEST;H4
+;       ;SENAL 86;H5
+;       ;LOCAL;H6
+;       ;REMOTO;H7
+
+Masking I/O (Configuration Matrix)
+Binary outputs
+;00511;Relay GENERAL TRIP command;L1
+;01825;Ip TRIP;L1
+;       ;APER. REMO;U2
+;       ;CIERR. REM;U3
+
+Masking I/O (Configuration Matrix)
+LEDs
+;00511;Relay GENERAL TRIP command;L1
+;01762;Time Overcurrent Phase L1 picked up;U2
+;01763;Time Overcurrent Phase L2 picked up;U3
+;01764;Time Overcurrent Phase L3 picked up;U4
+;01825;Ip TRIP;L5
+
+Masking I/O (Configuration Matrix)
+System interface:   IEC 61850-Source
+;00052;At Least 1 Protection Funct. is Active;X
+;       ;Reset LED;X
+;       ;Breaker;X
+;       ;Disconnect Switch;X
+;       ;Earth Switch;X
+
+Masking I/O (Configuration Matrix)
+System interface:   IEC 61850-Destination
+;00051;Device is Operational and Protecting;X
+;00052;At Least 1 Protection Funct. is Active;X
+;00055;Reset Device;X
+;00056;Initial Start of Device;X
+;       ;Reset LED;X
+;00067;Resume;X
+;00140;Error with a summary alarm;X
+;00160;Alarm Summary Event;X
+;       ;Stop data transmission;X
+;       ;Test mode;X
+;30053;Fault recording is running;X
+;00501;Relay PICKUP;X
+;00511;Relay GENERAL TRIP command;X
+;04601;>Breaker contact (OPEN, if bkr is open);X
+;04602;>Breaker contact(OPEN, if bkr is closed);X
+;01761;Time Overcurrent picked up;X
+;01791;Time Overcurrent TRIP;X
+;01751;Time Overcurrent Phase is OFF;X
+;01752;Time Overcurrent Phase is BLOCKED;X
+;01753;Time Overcurrent Phase  is ACTIVE;X
+;01762;Time Overcurrent Phase L1 picked up;X
+;01763;Time Overcurrent Phase L2 picked up;X
+;01764;Time Overcurrent Phase L3 picked up;X
+;01767;I>>> picked up;X
+;01769;I>>> TRIP;X
+;01800;I>> picked up;X
+;01805;I>> TRIP;X
+;01810;I> picked up;X
+;01815;I> TRIP;X
+;01820;Ip picked up;X
+;01825;Ip TRIP;X
+;01756;Time Overcurrent Earth is OFF;X
+;01757;Time Overcurrent Earth is BLOCKED;X
+;01758;Time Overcurrent Earth is ACTIVE;X
+;01765;Time Overcurrent Earth picked up;X
+;01831;IE>> picked up;X
+;01833;IE>> TRIP;X
+;01834;IE> picked up;X
+;01836;IE> TRIP;X
+;01511;Thermal Overload Protection OFF;X
+;01512;Thermal Overload Protection BLOCKED;X
+;01513;Thermal Overload Protection ACTIVE;X
+;01516;Overload Alarm! Near Thermal Trip;X
+;01517;Winding Overload;X
+;01521;Thermal Overload TRIP;X
+;06509;>Failure: Feeder VT;X
+;06510;>Failure: Busbar VT;X
+;       ;Control Authority;X
+;       ;INT. INSER;X
+;       ;INT. TEST;X
+;       ;REMOTO;X
+;       ;SENAL 86;X
+;       ;AD_Estado;X
+;       ;Breaker;X
+;       ;Disconnect Switch;X
+;       ;Earth Switch;X
+;00601;I L1;X
+;00602;I L2;X
+;00603;I L3;X
+;00604;IN;X
+;00605;I1   (positive sequence);X
+;00606;I2   (negative sequence);X
+;00831;3I0 (zero sequence);X
+;00644;Frequency;X
+;00621;U L1-E;X
+;00622;U L2-E;X
+;00623;U L3-E;X
+;00624;U L12;X
+;00625;U L23;X
+;00626;U L31;X
+;00627;Uen;X
+;00629;U1  (positive sequence);X
+;00630;U2  (negative sequence);X
+;00641;P (active power);X
+;00642;Q (reactive power);X
+;00645;S (apparent power);X
+;00832;U0 (zero sequence);X
+;00901;Power Factor;X
+;00924;Wp Forward;X
+;00925;Wq Forward;X
+;00928;Wp Reverse;X
+;00929;Wq Reverse;X
+;       ;Number of TRIPs=;X
+;01020;Counter of operating hours;X
+;01021;Accumulation of interrupted current L1;X
+;01022;Accumulation of interrupted current L2;X
+;01023;Accumulation of interrupted current L3;X
+
+Masking I/O (Configuration Matrix)
+CFC-Source
+;       ;Feeder EARTHED;X
+;       ;Breaker OPENED;X
+;       ;Clock Synchronization;X
+;       ;Fault Recording Start;X
+
+Masking I/O (Configuration Matrix)
+CFC-Destination
+;00016;>Stop data transmission;X
+;00004;>Trigger Waveform Capture;X
+;00511;Relay GENERAL TRIP command;X
+;       ;Breaker;X
+;       ;Breaker;X
+;       ;Disconnect Switch;X
+;       ;Disconnect Switch;X
+;       ;Earth Switch;X
+;       ;Earth Switch;X
+;       ;>CB ready  Spring is charged;X
+;       ;>Door closed;X
+;       ;>Cabinet door open;X
+;       ;>CB waiting for Spring charged;X
+;       ;>No Voltage (Fuse blown);X
+;00601;I L1;X
+;00602;I L2;X
+;00603;I L3;X
+;00604;IN;X
+;00605;I1   (positive sequence);X
+;00606;I2   (negative sequence);X
+;00831;3I0 (zero sequence);X
+;00644;Frequency;X
+;00621;U L1-E;X
+;00622;U L2-E;X
+;00623;U L3-E;X
+;00624;U L12;X
+;00625;U L23;X
+;00626;U L31;X
+;00629;U1  (positive sequence);X
+;00630;U2  (negative sequence);X
+;00641;P (active power);X
+;00642;Q (reactive power);X
+;00645;S (apparent power);X
+;00901;Power Factor;X
+;00680;Angle UL1-IL1;X
+;00681;Angle UL2-IL2;X
+;00682;Angle UL3-IL3;X
+;30800;Voltage UX;X
+;30801;Voltage phase-earth;X
+;00807;Thermal Overload;X
+;30701;P, L1 (active power, phase L1);X
+;30702;P, L2 (active power, phase L2);X
+;30703;P, L3 (active power, phase L3);X
+;30704;Q, L1 (reactive power, phase L1);X
+;30705;Q, L2 (reactive power, phase L2);X
+;30706;Q, L3 (reactive power, phase L3);X
+;30707;Power Factor, phase L1;X
+;30708;Power Factor, phase L2;X
+;30709;Power Factor, phase L3;X
+;00963;I L1 demand;X
+;00964;I L2 demand;X
+;00965;I L3 demand;X
+;00833;I1 (positive sequence) Demand;X
+;00834;Active Power Demand;X
+;00835;Reactive Power Demand;X
+;00836;Apparent Power Demand;X
+
+Masking I/O (Configuration Matrix)
+Operational indication buffer
+;       ;>Back Light on;IO
+;00051;Device is Operational and Protecting;IO
+;00052;At Least 1 Protection Funct. is Active;IO
+;00055;Reset Device;I
+;00056;Initial Start of Device;I
+;       ;Reset LED;I
+;00067;Resume;I
+;00068;Clock Synchronization Error;IO
+;00069;Daylight Saving Time;IO
+;00110;Event lost;I
+;00113;Flag Lost;I
+;00125;Chatter ON;IO
+;00140;Error with a summary alarm;IO
+;00160;Alarm Summary Event;IO
+;00177;Failure: Battery empty;IO
+;00070;Setting calculation is running;IO
+;00072;Level-2 change;IO
+;       ;Stop data transmission;IO
+;       ;Test mode;IO
+;       ;Hardware Test Mode;IO
+;00193;Alarm: NO calibration data available;IO
+;00191;Error: Offset;IO
+;00320;Warn: Limit of Memory Data exceeded;IO
+;00321;Warn: Limit of Memory Parameter exceeded;IO
+;00322;Warn: Limit of Memory Operation exceeded;IO
+;00323;Warn: Limit of Memory New exceeded;IO
+;       ;Disturbance CFC;IO
+;236.2127.01;BLOCK Flexible Function;IO
+;009.0100.01;Failure EN100 Modul;IO
+;009.0101.01;Failure EN100 Link Channel 1 (Ch1);IO
+;009.0102.01;Failure EN100 Link Channel 2 (Ch2);IO
+;05145;>Reverse Phase Rotation;IO
+;05147;Phase Rotation L1L2L3;IO
+;05148;Phase Rotation L1L3L2;IO
+;00203;Waveform data deleted;I
+;       ;Fault Recording Start;IO
+;02720;>Enable 50/67-(N)-2 (override 79 blk);IO
+;00561;Manual close signal detected;IO
+;04601;>Breaker contact (OPEN, if bkr is open);IO
+;04602;>Breaker contact(OPEN, if bkr is closed);IO
+;00126;Protection ON/OFF (via system port);IO
+;01751;Time Overcurrent Phase is OFF;IO
+;01752;Time Overcurrent Phase is BLOCKED;IO
+;01753;Time Overcurrent Phase  is ACTIVE;IO
+;10034;I>>> BLOCKED;IO
+;01852;I>> BLOCKED;IO
+;01851;I> BLOCKED;IO
+;01855;Ip BLOCKED;IO
+;01756;Time Overcurrent Earth is OFF;IO
+;01757;Time Overcurrent Earth is BLOCKED;IO
+;01758;Time Overcurrent Earth is ACTIVE;IO
+;10035;IE>>> BLOCKED;IO
+;01854;IE>> BLOCKED;IO
+;01853;IE> BLOCKED;IO
+;01507;>Emergency start of motors;IO
+;01580;>Reset of Thermal Overload Image;IO
+;01511;Thermal Overload Protection OFF;IO
+;01512;Thermal Overload Protection BLOCKED;IO
+;01513;Thermal Overload Protection ACTIVE;IO
+;01515;Overload Current Alarm (I alarm);IO
+;01516;Overload Alarm! Near Thermal Trip;IO
+;01517;Winding Overload;IO
+;01581;Thermal Overload Image reset;IO
+;00162;Failure: Current Summation;IO
+;00163;Failure: Current Balance;IO
+;00167;Failure: Voltage Balance;IO
+;00161;Failure: General Current Supervision;IO
+;00171;Failure: Phase Sequence;IO
+;00176;Failure: Phase Sequence Voltage;IO
+;00175;Failure: Phase Sequence Current;IO
+;00197;Measurement Supervision is switched OFF;IO
+;06509;>Failure: Feeder VT;IO
+;06510;>Failure: Busbar VT;IO
+;       ;Controlmode REMOTE;IO
+;       ;Control Authority;IO
+;       ;Controlmode LOCAL;IO
+;       ;INT. CLOSE;IO
+;       ;INT. OPEN;IO
+;       ;INT. INSER;IO
+;       ;INT. TEST;IO
+;       ;LOCAL;IO
+;       ;REMOTO;IO
+;       ;SENAL 86;IO
+;       ;CIERR. REM;IO
+;       ;APER. REMO;IO
+;       ;AD_Estado;IO
+;       ;Breaker;IO
+;       ;Disconnect Switch;IO
+;       ;Earth Switch;IO
+;       ;>Cabinet door open;IO
+;       ;>CB waiting for Spring charged;IO
+;       ;>No Voltage (Fuse blown);IO
+;       ;>Error Motor Voltage;IO
+;       ;>Error Control Voltage;IO
+;       ;>SF6-Loss;IO
+;       ;>Error Meter;IO
+;       ;>Transformer Temperature;IO
+;       ;>Transformer Danger;IO
+;00395;>I MIN/MAX Buffer Reset;I
+;00396;>I1 MIN/MAX Buffer Reset;I
+;00403;>Idmd MIN/MAX Buffer Reset;I
+;00412;>Theta MIN/MAX Buffer Reset;I
+;00397;>U MIN/MAX Buffer Reset;I
+;00398;>Uphph MIN/MAX Buffer Reset;I
+;00399;>U1 MIN/MAX Buffer Reset;I
+;00400;>P MIN/MAX Buffer Reset;I
+;00401;>S MIN/MAX Buffer Reset;I
+;00402;>Q MIN/MAX Buffer Reset;I
+;00404;>Pdmd MIN/MAX Buffer Reset;I
+;00405;>Qdmd MIN/MAX Buffer Reset;I
+;00406;>Sdmd MIN/MAX Buffer Reset;I
+;00407;>Frq. MIN/MAX Buffer Reset;I
+;00408;>Power Factor  MIN/MAX Buffer Reset;I
+;00409;>BLOCK Op Counter;IO
+;00272;Set Point Operating Hours;IO
+;       ;Threshold Value 1;IO
+
+Masking I/O (Configuration Matrix)
+Trip log:
+;00533;Primary fault current IL1;IO
+;00534;Primary fault current IL2;IO
+;00535;Primary fault current IL3;IO
+;00501;Relay PICKUP;I
+;00511;Relay GENERAL TRIP command;I
+;01761;Time Overcurrent picked up;IO
+;01791;Time Overcurrent TRIP;I
+;01752;Time Overcurrent Phase is BLOCKED;IO
+;01762;Time Overcurrent Phase L1 picked up;IO
+;01763;Time Overcurrent Phase L2 picked up;IO
+;01764;Time Overcurrent Phase L3 picked up;IO
+;01767;I>>> picked up;IO
+;01769;I>>> TRIP;I
+;01800;I>> picked up;IO
+;01805;I>> TRIP;I
+;01810;I> picked up;IO
+;01815;I> TRIP;I
+;01820;Ip picked up;IO
+;01825;Ip TRIP;I
+;10034;I>>> BLOCKED;IO
+;01852;I>> BLOCKED;IO
+;01851;I> BLOCKED;IO
+;01855;Ip BLOCKED;IO
+;01757;Time Overcurrent Earth is BLOCKED;IO
+;01765;Time Overcurrent Earth picked up;IO
+;01768;IE>>> picked up;IO
+;01770;IE>>> TRIP;I
+;01831;IE>> picked up;IO
+;01833;IE>> TRIP;I
+;01834;IE> picked up;IO
+;01836;IE> TRIP;I
+;10035;IE>>> BLOCKED;IO
+;01854;IE>> BLOCKED;IO
+;01853;IE> BLOCKED;IO
+;01512;Thermal Overload Protection BLOCKED;IO
+;01521;Thermal Overload TRIP;I
+
+Masking I/O (Configuration Matrix)
+Control Menu
+;236.2127.01;BLOCK Flexible Function;X
+;       ;Breaker;X
+;       ;Disconnect Switch;X
+;       ;Earth Switch;X
+;       ;Threshold Value 1;X
+
+Masking I/O (Configuration Matrix)
+Metered value window
+;00924;Wp Forward;X
+;00925;Wq Forward;X
+;00928;Wp Reverse;X
+;00929;Wq Reverse;X
+;00888;Pulsed Energy Wp (active);X
+;00889;Pulsed Energy Wq (reactive);X
+
+Masking I/O (Configuration Matrix)
+Measured value
+;00924;Wp Forward;WpDelta=
+;00925;Wq Forward;WqDelta=
+;00928;Wp Reverse;WpDelta=
+;00929;Wq Reverse;WqDelta=
+
+Power System Data 1 (Secondary Values)
+;0214;Rated Frequency;50 Hz
+;0209;Phase Sequence;L1 L3 L2
+;0201;CT Starpoint;towards Line
+;0280;Holmgreen-conn. (for fast sum-i-monit.);NO
+;0251A;CT Connection;IL1, IL2, IL3, (IE)
+;0213;VT Connection, three-phase;U12, U23
+;0235A;Storage of th. Replicas w/o Power Supply;YES
+;0250A;Time Overcurrent with 2 phase prot.;OFF
+;0613A;(I) DMT Earth Overcurrent with;IE (measured)
+;0204;CT Rated Primary Current;3000 A
+;0205;CT Rated Secondary Current;5A
+;0217;IE-CT rated primary current;400 A
+;0218;IE-CT rated secondary current;1A
+;0202;Rated Primary Voltage;3,30 kV
+;0203;Rated Secondary Voltage (L-L);110 V
+;0210A;Minimum TRIP Command Duration;0,15 sec
+;0211A;Maximum Close Command Duration;1,00 sec
+;0212;Closed Breaker Min. Current Threshold;0,20 A
+;0220;Threshold for Binary Input 1;Threshold for Binary Input: 88V
+;0221;Threshold for Binary Input 2;Threshold for Binary Input: 88V
+;0222;Threshold for Binary Input 3;Threshold for Binary Input: 88V
+;0223;Threshold for Binary Input 4;Threshold for Binary Input: 88V
+;0224;Threshold for Binary Input 5;Threshold for Binary Input: 88V
+;0225;Threshold for Binary Input 6;Threshold for Binary Input: 88V
+;0226;Threshold for Binary Input 7;Threshold for Binary Input: 88V
+
+Setting Group A
+;0004;Power System Data 2;
+;0005;DMT / IDMT Phase/Earth Overcurrent;
+;0012;Thermal Overload;
+;0013;Measurement Supervision;
+;0023;Demand Measurement Setup;
+;0024;Min/Max Measurement Setup;
+;0026;Energy;
+
+Setting Group A
+Power System Data 2 (Secondary Values)
+;1101;Measurement: Full Scale Voltage (100%);3,30 kV
+;1102;Measurement: Full Scale Current (100%);3000 A
+;1107;Motor Start Current (BLK OVL,Start Mon.);2,00 A
+;1108;P,Q operational measured values sign;not reversed
+
+Setting Group A
+DMT / IDMT Phase/Earth Overcurrent (Secondary Values)
+;1201;Phase Time Overcurrent;ON
+;1213A;Manual Close Mode;I>> instantaneously
+;1215A;Dropout Time Delay DMT Phase;0,00 sec
+;1301;Earth Time Overcurrent;ON
+;1313A;Manual Close Mode;IE>> instantaneously
+;1315A;Dropout Time Delay DMT Earth;0,00 sec
+;1219A;I>>> measurement of;Fundamental component
+;1216A;I>>> active;Always
+;1217;I>>> Pickup;oo A
+;1218;T I>>> Time Delay;0,00 sec
+;1220A;I>> measurement of;Fundamental component
+;1214A;I>> active;Always
+;1202;I>> Pickup;oo A
+;1203;T I>> Time Delay;0,00 sec
+;1221A;I> measurement of;Fundamental component
+;1204;I> Pickup;oo A
+;1205;T I> Time Delay;0,00 sec
+;1222A;Ip measurement of;Fundamental component
+;1207;Ip Pickup;5,03 A
+;1208;T Ip Time Dial;0,53 sec
+;1210;Drop-Out Characteristic;Instantaneous
+;1211;IEC Curve;Extremely Inverse
+;1223;Voltage Influence;NO
+;1224;U< Threshold for Release Ip;75,0 V
+;1319A;IE>>> measurement of;Fundamental component
+;1317;IE>>> Pickup;oo A
+;1318;T IE>>> Time Delay;0,00 sec
+;1320A;IE>> measurement of;Fundamental component
+;1302;IE>> Pickup;oo A
+;1303;T IE>> Time Delay;0,00 sec
+;1321A;IE> measurement of;Fundamental component
+;1304;IE> Pickup;oo A
+;1305;T IE> Time Delay;0,00 sec
+;1314A;IE>> active;Always
+;1316A;IE>>> active;Always
+;1322A;IEp measurement of;Fundamental component
+
+Setting Group A
+Thermal Overload (Secondary Values)
+;4201;Thermal overload protection;OFF
+;4202;K-Factor;1,10 
+;4203;Time Constant;100,0 min
+;4204;Thermal Alarm Stage;90 %
+;4205;Current Overload Alarm Setpoint;0,67 A
+;4207A;Kt-FACTOR when motor stops;1,0 
+;4208A;Emergency time;100 sec
+
+Setting Group A
+Measurement Supervision (Secondary Values)
+;8101;Measurement Supervision;ON
+;8102;Voltage Threshold for Balance Monitoring;10 V
+;8103;Balance Factor for Voltage Monitor;0,75 
+;8104;Current Balance Monitor;0,50 A
+;8105;Balance Factor for Current Monitor;0,50 
+;8110A;T Balance Factor for Voltage Monitor;5 sec
+;8111A;T Current Balance Monitor;5 sec
+
+Setting Group A
+Demand Measurement Setup (Secondary Values)
+;8301;Demand Calculation Intervals;60 Min per., 1 Sub.
+;8302;Demand Synchronization Time;On the Hour
+
+Setting Group A
+Min/Max Measurement Setup (Secondary Values)
+;8311;Automatic Cyclic Reset Function;YES
+;8312;MinMax Reset Timer;0 min
+;8313;MinMax Reset Cycle Period;7 day(s)
+;8314;MinMax Start Reset Cycle in;1 Days
+
+Setting Group A
+Energy (Secondary Values)
+;8315;Meter resolution;Standard
+
+Oscillographic Fault Records (Secondary Values)
+;0401;Waveform Capture;Save with Pickup
+;0402;Scope of Waveform Data;Fault event
+;0403;Max. length of a Waveform Capture Record;2,00 sec
+;0404;Captured Waveform Prior to Trigger;0,25 sec
+;0405;Captured Waveform after Event;0,10 sec
+;0406;Capture Time via Binary Input;0,50 sec
+
+Device (Secondary Values)
+;0610;Fault Display on LED / LCD;Display Targets on every Pickup
+;0611;Spontaneous display of flt.annunciations;NO
+;0640;Start image Default Display;image 1
+;0132;Earth CT;Normal
+;0700;GOOSE-Stop;NO
+;0660;IP address [0] (NTP-Primary);0 
+;0661;IP address [1] (NTP-Primary);0 
+;0662;IP address [2] (NTP-Primary);0 
+;0663;IP address [3] (NTP-Primary);0 
+;0664;IP address [0] (NTP-Sekundary);0 
+;0665;IP address [1] (NTP-Sekundary);0 
+;0666;IP address [2] (NTP-Sekundary);0 
+;0667;IP address [3] (NTP-Sekundary);0 
+;0668;Client activ;OFF
+;0669;Daylight Set;OFF
+;0670;Offset for time zone in minutes;60 min
+;0671;Offset for daylight in minutes;60 min
+;0672;month of time set winter to summer;3 
+;0673;week of time set winter to summer;5 
+;0674;day of time set winter to summer;Sunday
+;0675;hour of time set winter to summer;2 
+;0676;month of time set summer to winter;10 
+;0677;week of time set summer to winter;5 
+;0678;day of time set summer to winter;Sunday
+;0679;hour of time set summer to winter;3 
+;0651;DIGSI-config. over EN100 (LC) blocked;OFF
+
+Time Synchronization
+;;Source of time synchronization:;Ethernet NTP
+;;Pulse via binary input:;Not configured
+;;Fault indication after:;10 Min.
+;;Time format for display;German
+;;Offset to time signal;00:00
+No daylight saving time switchover
+;;Time zone offset to GMT:;-04:00
+;;Daylight saving time offset to GMT:;-03:00
+;;Start of daylight saving time:;Last Sunday in October at 23:00 o'clock
+;;End of daylight saving time:;Last Sunday in March at 23:00 o'clock
+
+Interfaces
+Serial interface on PC:
+;;Address (operator interface device):;1
+;;Frame:;8 E(ven) 1
+;;Baud rate:;38400
+;;COM interface:;4
+;;Frame, Baud Rate and Address settings:; -> Apply from "Operator Interface" tab
+Interfaces
+PC PROFIBUS:
+;;Access point:;Kein Eintrag vorhanden
+;;VFD name:;VFD <1>
+;;Com. reference (CR):;0
+;;            Write index    Read index    Length;
+;;-----------------------------------------------------------;
+;;Variable 1:                    100           101        44;
+;;Variable 2:                    102           103       232;
+;;Master ready:    104;
+Interfaces
+VD addresses
+;;VD address:;3
+;;SIPROTEC SYS VD address:;10039
+;;Proxy VD address:;4
+;;SIPROTEC T103 VD address:;0
+Interfaces
+Operator Interface
+;;DIGSI link address:;1
+;;Frame:;8 E(ven) 1
+;;Baud rate:;38400
+;;Max. telegram gap (0...50):;0
+;;IP address:;192.168.1.1
+;;Subnet mask:;255.255.255.0
+;;Link layer:;PPP (point-to-point, serial)
+;;Access authorization at interface for;
+;;; -> parameter settings
+;;; -> and test and diagnostics
+;;Access rights:;Full access
+Interfaces
+Ethernet on device
+;;IP address:;192.168.1.152
+;;Subnet mask:;255.255.255.0
+;;Standard gateway:;192.168.1.1
+;;Link layer:;Ethernet
+;;Access authorization at interface for;
+;; -> ;parameter settings
+;; -> ;and test and diagnostics
+;;Access rights:;Full access
+;;Full access;
+;;;Parameters for optical module:
+;;Operating mode:;Switch
+;;Redundancy type:;RSTP
+;;Monitoring time [s]:;2
+;;Switch priority:;32768
+;;Switch identifier:;2048
+;;Deleting old messages after [s]:;186935024
+;;Status dwell time [s]:;21
+;;Priority vector:;128
+;;Max. number of configuration messages:;100
+;;Connection costs:;200000
+Interfaces
+Low Cost Ethernet Module
+;;IP address:;192.168.100.10
+;;Subnet mask:;255.255.255.0
+;;Standard gateway:;0.0.0.0
+Interfaces
+Ethernet on PC
+;;IP address:;
+;;Subnet mask:;
+
+Additional Functions
+
+Device properties
+;;MLFB;7SJ80415EE963FC0----0S----------
+;;VD address:;3
+;;Com. reference (CR):;0
+;;VFD name:;VFD <1>
+;;Access point:;Kein Eintrag vorhanden
+
+%;%;%

@@ -1,0 +1,145 @@
+{
+  "partida": "721-PP-012-M",
+  "rele_s4": "7SJ6215 (tag 742-SP-004)",
+  "_origen": "Revisión visual de los cinco PDF suministrados por el usuario, 2026-10-20. E-02 ampliado para TC/TP; E-04 trifilar; E-08 control; E-09 RTD; E-01 disposición.",
+  "tc_fases": {
+    "primario_a": 600,
+    "secundario_a": 5,
+    "fuente": "E-02: TC 1/2/3 600/5A (partida 721-PP-012-M, relé 742-SP-004)"
+  },
+  "tc_neutro": {
+    "tipo": "toroidal",
+    "primario_a": 50,
+    "secundario_a": 5,
+    "fuente": "E-02: TC 4 50/5A; E-08: TC1-D (GF-1/GF-2) a 3I0 Q7/Q8"
+  },
+  "tp": {
+    "primario_v": 3300,
+    "secundario_v": 100,
+    "conexion": "delta abierto (2 fase-fase)",
+    "tension_residual": "no disponible: 2 TP fase-fase (V-V) y entrada UE del relé (R17/R18) sin cablear",
+    "fuente": "E-02: TP1/2 3.3/0.1 kV PTG3-2-60-332FF 750 VA con fusibles F1/2/3/4 (2 TP fase-fase); E-08: R14/R15/R16 desde bus, U3/UE sin conectar"
+  },
+  "entradas_binarias": [
+    {
+      "numero": 1,
+      "senal": "Contactor M cerrado (contacto NA M6-M7)",
+      "fuente": "E-08 F14/F15"
+    },
+    {
+      "numero": 2,
+      "senal": "Contactor M abierto (contacto NC M8-M9)",
+      "fuente": "E-08 F15/F16"
+    },
+    {
+      "numero": 3,
+      "senal": "Partidor listo (S1 13-14)",
+      "fuente": "E-08 F17/F18"
+    },
+    {
+      "numero": 7,
+      "senal": "Contactor banco de condensadores MXA cerrado (NA M6-M7)",
+      "fuente": "E-08 R11"
+    },
+    {
+      "numero": 8,
+      "senal": "Contactor banco de condensadores MXA abierto (NC M8-M9)",
+      "fuente": "E-08 R12"
+    }
+  ],
+  "salidas_binarias": [
+    {
+      "numero": 1,
+      "senal": "Disparo: contacto NC en serie con el circuito de control de partida (abre R1 / contactor M)",
+      "fuente": "E-08/E-09 F6/F7"
+    },
+    {
+      "numero": 2,
+      "senal": "Partida/cierre: contacto NA en paralelo con pulsador P2; programar como pulso",
+      "fuente": "E-08/E-09 F8/F9 y nota del plano"
+    },
+    {
+      "numero": 3,
+      "senal": "Hacia otra lámina (F10/F11)",
+      "fuente": "E-09"
+    }
+  ],
+  "reservas": {
+    "entradas_binarias": [
+      4,
+      5,
+      6
+    ],
+    "salidas_binarias": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "fuente": "E-09: a regleta X2"
+  },
+  "rtd": [
+    {
+      "caja": "7XV5662 (RTD 1-6)",
+      "detalle": "RS-485 a interfaz C (Thermo-box)"
+    },
+    {
+      "caja": "7XV5662 (RTD 7-8)",
+      "detalle": "PT 7 y PT 8"
+    }
+  ],
+  "motor": {
+    "potencia_kw": 1790,
+    "tension_v": 3300,
+    "arranque": "directo (FVNR), contactor M3 SJ33 800 A, fusible E3 650 A"
+  },
+  "funciones_en_plano": [
+    "49",
+    "27",
+    "59",
+    "37",
+    "50",
+    "50N",
+    "51",
+    "51N",
+    "46",
+    "47",
+    "87N"
+  ],
+  "comunicaciones": [
+    "RS-485 a cajas RTD 7XV5662 (interfaz C)",
+    "Profibus DP / IEC 61850 hacia PCS (unifilar)"
+  ],
+  "observaciones": [
+    "El plano de control E-08 es un típico de partidores; la relación de TC es específica de E-02.",
+    "TC de tierra: el .dex dice 10/1 A (0217/0218); el plano dice 50/5 A."
+  ],
+  "notas_plano": [
+    "El banco de condensadores se debe conectar a través del relé de protección cuando la bomba alcance su corriente nominal (E-02/E-04)",
+    "Banco de condensadores 305 kVAR con relé propio (MPR) y TC 100/5 A; contactor MXA (estado en BI7/BI8) (E-04/E-08)",
+    "Nota E-08: el contacto F8-F9 del relé debe programarse como pulso y no como contacto sostenido (cierre/partida)"
+  ],
+  "contactor": {
+    "tag": "M3",
+    "tipo": "SJ33",
+    "tension_kv": 3.3,
+    "corriente_a": 800,
+    "fusible": "E3 CLS 650A-36R 7.2 kV"
+  },
+  "_revision": {
+    "tc_fases": "Confirmado 600/5 A, 742-SP-004 / 721-PP-012-M en E-02 y E-04",
+    "tc_neutro": "Confirmado 50/5 A en E-02 y E-04",
+    "tp": "TP1/2 3.3/0.1 kV en E-02. No confundir con CPT 3300/110 Vac de control en E-08. Conflicto con 110 V en S4 y S5: pendiente verificar placa/conexión antes de cambiar umbrales.",
+    "contactor": "FVNR 800 A y 1790 kW en E-01; M3 SJ33 800 A en E-02",
+    "rtd": "E-09: dos 7XV5662 por RS-485, PT1-PT8 conectadas",
+    "ue": "E-08/E-09: R14/R15/R16 conectados, R17/R18 sin cable externo dibujado. Revisar suministro real antes de inferir V0."
+  },
+  "_sha256_planos": {
+    "78080-8-E-01.pdf": "0ed87cda8fb090896c4348cc63af257556b95d02fe15bae5e98adfa12f91b5ca",
+    "78080-8-E-02.pdf": "7544f97b77ad4f5ff6e7694ebedc24a2c2fdb6e5d044354f35012336c2550dce",
+    "78080-8-E-04.pdf": "83ee154c0ade5a9c8240c328622848e194cbe49546c7447da8e6814be0aab4ad",
+    "78080-8-E-08.pdf": "0692394d99308d74a00ad82baf59c9d93747ff73e1c859f33e39589d12867b93",
+    "78080-8-E-09.pdf": "24956d53efde4252ee5b257b251e85d36cc7e5231bebaf20145cf13cd6546388"
+  }
+}

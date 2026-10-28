@@ -1,0 +1,1201 @@
+Device: ;721-PP-010-M;
+
+Monday, October 19, 2026 at 17:44:11 O'Clock.
+
+;No.;Description;Value
+Device Configuration
+;0103;Setting Group Change Option;Disabled
+;0104;Oscillographic Fault Records;Enabled
+;0112;DMT / IDMT Phase;Time Overcurrent Curve  IEC
+;0113;DMT / IDMT Earth;Definite Time only
+;0115;DMT / IDMT Directional Phase;Disabled
+;0116;DMT / IDMT Directional Earth;Disabled
+;0127;DMT 1Phase;Enabled
+;0117;Cold Load Pickup;Disabled
+;0122;2nd Harmonic Inrush Restraint;Disabled
+;0131;(sensitive) Earth fault;Definite Time only
+;0130;(sens.) Earth fault dir. characteristic;cos phi / sin phi measurement (standard)
+;0140;Unbalance Load (Negative Sequence);Disabled
+;0141;Startup Time Supervision for Motors;Enabled
+;0142;Thermal Overload Protection;Without ambient temperature measurement
+;0143;Startup Counter for Motors;Enabled
+;0144;Load Jam Protection;Enabled
+;0150;Under / Overvoltage Protection;Enabled
+;0154;Over / Underfrequency Protection;Enabled
+;0170;Breaker Failure Protection;Disabled
+;0172;Circuit Breaker Wear Monitoring;Disabled
+;0182;Trip Circuit Supervision;Disabled
+;0190;External Temperature Input;Port C
+;0191;Ext. Temperature Input Connection Type;12 RTD half duplex operation
+
+Masking I/O (Configuration Matrix)
+Binary inputs
+;       ;INOpen;H1
+;       ;INClose;H2
+;       ;PartOK;H3
+;       ;B.Con.Cerr;H7
+;       ;B.Con.Abie;H8
+
+Masking I/O (Configuration Matrix)
+Binary outputs
+;       ;trip;U1
+;       ;Trip RTD 1;U1
+;       ;Trip RTD2;U1
+;       ;Trip RTD 3;U1
+;       ;Trip RTD 4;U1
+;       ;Trip RTD 5;U1
+;       ;Trip RTD 6;U1
+;       ;Trip RTD 7;U1
+;       ;Trip RTD 8;U1
+;01521;Thermal Overload TRIP;U2
+;       ;bloqueo;U2
+;       ;Part.Condensado;U3
+
+Masking I/O (Configuration Matrix)
+LEDs
+;00501;Relay PICKUP;U1
+;00511;Relay GENERAL TRIP command;L2
+;04827;Motor Startup Counter TRIP;U3
+;01521;Thermal Overload TRIP;U3
+;05232;F1 picked up;L4
+;235.2121.01;Flx01 picked up;L4
+;05236;F1 TRIP;L5
+;14112;RTD 1 Temperature stage 1 picked up;L6
+;14122;RTD 2 Temperature stage 1 picked up;L6
+;14132;RTD 3 Temperature stage 1 picked up;L6
+;14142;RTD 4 Temperature stage 1 picked up;L6
+;14152;RTD 5 Temperature stage 1 picked up;L6
+;14162;RTD 6 Temperature stage 1 picked up;L6
+;14172;RTD 7 Temperature stage 1 picked up;L6
+;14182;RTD 8 Temperature stage 1 picked up;L6
+;14113;RTD 1 Temperature stage 2 picked up;L7
+;14123;RTD 2 Temperature stage 2 picked up;L7
+;14133;RTD 3 Temperature stage 2 picked up;L7
+;14143;RTD 4 Temperature stage 2 picked up;L7
+;14153;RTD 5 Temperature stage 2 picked up;L7
+;14163;RTD 6 Temperature stage 2 picked up;L7
+;14173;RTD 7 Temperature stage 2 picked up;L7
+;14183;RTD 8 Temperature stage 2 picked up;L7
+
+Masking I/O (Configuration Matrix)
+System interface:   IEC 61850-Source
+;00052;At Least 1 Protection Funct. is Active;X
+;       ;Reset LED;X
+;       ;Breaker;X
+;       ;Disconnect Switch;X
+;       ;Earth Switch;X
+;       ;Q2 Open/Close;X
+;       ;Q9 Open/Close;X
+
+Masking I/O (Configuration Matrix)
+System interface:   IEC 61850-Destination
+;00051;Device is Operational and Protecting;X
+;00052;At Least 1 Protection Funct. is Active;X
+;00055;Reset Device;X
+;00056;Initial Start of Device;X
+;       ;Reset LED;X
+;00067;Resume;X
+;00140;Error with a summary alarm;X
+;00160;Alarm Summary Event;X
+;       ;Stop data transmission;X
+;       ;Test mode;X
+;30053;Fault recording is running;X
+;00501;Relay PICKUP;X
+;00511;Relay GENERAL TRIP command;X
+;04601;>Breaker contact (OPEN, if bkr is open);X
+;04602;>Breaker contact(OPEN, if bkr is closed);X
+;01761;Time Overcurrent picked up;X
+;01791;Time Overcurrent TRIP;X
+;01751;Time Overcurrent Phase is OFF;X
+;01752;Time Overcurrent Phase is BLOCKED;X
+;01753;Time Overcurrent Phase  is ACTIVE;X
+;01762;Time Overcurrent Phase L1 picked up;X
+;01763;Time Overcurrent Phase L2 picked up;X
+;01764;Time Overcurrent Phase L3 picked up;X
+;01767;I>>> picked up;X
+;01769;I>>> TRIP;X
+;01800;I>> picked up;X
+;01805;I>> TRIP;X
+;01810;I> picked up;X
+;01815;I> TRIP;X
+;01820;Ip picked up;X
+;01825;Ip TRIP;X
+;01756;Time Overcurrent Earth is OFF;X
+;01757;Time Overcurrent Earth is BLOCKED;X
+;01758;Time Overcurrent Earth is ACTIVE;X
+;01765;Time Overcurrent Earth picked up;X
+;01831;IE>> picked up;X
+;01833;IE>> TRIP;X
+;01834;IE> picked up;X
+;01836;IE> TRIP;X
+;05961;Time Overcurrent 1Phase is OFF;X
+;05962;Time Overcurrent 1Phase is BLOCKED;X
+;05963;Time Overcurrent 1Phase  is ACTIVE;X
+;05974;Time Overcurrent 1Phase I> picked up;X
+;05975;Time Overcurrent 1Phase I> TRIP;X
+;05977;Time Overcurrent 1Phase I>> picked up;X
+;05979;Time Overcurrent 1Phase I>> TRIP;X
+;06530;Undervoltage protection switched OFF;X
+;06531;Undervoltage protection is BLOCKED;X
+;06532;Undervoltage protection is ACTIVE;X
+;06533;U< Undervoltage  picked up;X
+;06534;U< Undervoltage  PICKUP w/curr. superv;X
+;06537;U<< Undervoltage  picked up;X
+;06538;U<< Undervoltage PICKUP  w/curr. superv;X
+;06539;U< Undervoltage  TRIP;X
+;06540;U<< Undervoltage  TRIP;X
+;06565;U>-Overvoltage protection switched OFF;X
+;06566;U>-Overvoltage protection is BLOCKED;X
+;06567;U>-Overvoltage protection is ACTIVE;X
+;06568;U>  picked up;X
+;06570;U> TRIP;X
+;06571;U>> picked up;X
+;06573;U>> TRIP;X
+;06811;Motor Startup Time Supervision OFF;X
+;06812;Motor Startup Time Supervision BLOCKED;X
+;06813;Motor Startup Time Supervision ACTIVE;X
+;06821;Motor Startup Time Supervision TRIP;X
+;06823;Motor Startup Time Superv. pickup;X
+;04824;Motor Startup Counter OFF;X
+;04825;Motor Startup Counter BLOCKED;X
+;04826;Motor Startup Counter ACTIVE;X
+;04827;Motor Startup Counter TRIP;X
+;05206;>BLOCK F1;X
+;05207;>BLOCK F2;X
+;05208;>BLOCK F3;X
+;05209;>BLOCK F4;X
+;05211;Frequency Protection is OFF;X
+;05212;Frequency Protection is BLOCKED;X
+;05213;Frequency Protection is  ACTIVE;X
+;05214;Frequency Protection Under Voltage Blk;X
+;05232;F1 picked up;X
+;05233;F2 picked up;X
+;05234;F3 picked up;X
+;05235;F4 picked up;X
+;05236;F1 TRIP;X
+;05237;F2 TRIP;X
+;05238;F3 TRIP;X
+;05239;F4 TRIP;X
+;01511;Thermal Overload Protection OFF;X
+;01512;Thermal Overload Protection BLOCKED;X
+;01513;Thermal Overload Protection ACTIVE;X
+;01516;Overload Alarm! Near Thermal Trip;X
+;01517;Winding Overload;X
+;01521;Thermal Overload TRIP;X
+;06509;>Failure: Feeder VT;X
+;06510;>Failure: Busbar VT;X
+;01211;Sensitive Earth fault protection is OFF;X
+;01212;Sensitive Earth fault prot. is ACTIVE;X
+;01215;Ue>/3U0 Earth displacement voltage PU;X
+;01217;Ue>/3U0 Earth displacement voltage TRIP;X
+;01221;IEE>> Pickup;X
+;01223;IEE>> TRIP;X
+;01224;IEE> Pickup;X
+;01226;IEE> TRIP;X
+;01230;Sensitive Earth fault detection BLOCKED;X
+;01272;Sensitive Earth fault picked up in Ph L1;X
+;01273;Sensitive Earth fault picked up in Ph L2;X
+;01274;Sensitive Earth fault picked up in Ph L3;X
+;01276;Sensitive E fault in forward direction;X
+;01277;Sensitive E fault in reverse direction;X
+;01278;Sensitive E fault direction undefined;X
+;       ;Control Authority;X
+;       ;Breaker;X
+;       ;Disconnect Switch;X
+;       ;Earth Switch;X
+;       ;Q2 Open/Close;X
+;       ;Q9 Open/Close;X
+;       ;INClose;X
+;       ;INOpen;X
+;00601;I L1;X
+;00602;I L2;X
+;00603;I L3;X
+;00604;IN;X
+;00605;I1   (positive sequence);X
+;00606;I2   (negative sequence);X
+;00831;3I0 (zero sequence);X
+;00621;U L1-E;X
+;00622;U L2-E;X
+;00623;U L3-E;X
+;00624;U L12;X
+;00625;U L23;X
+;00626;U L31;X
+;00627;Uen;X
+;00629;U1  (positive sequence);X
+;00630;U2  (negative sequence);X
+;00641;P (active power);X
+;00642;Q (reactive power);X
+;00645;S (apparent power);X
+;00644;Frequency;X
+;00832;U0 (zero sequence);X
+;00901;Power Factor;X
+;00809;Time untill release of reclose-blocking;X
+;00924;Wp Forward;X
+;00925;Wq Forward;X
+;00928;Wp Reverse;X
+;00929;Wq Reverse;X
+;       ;Number of TRIPs=;X
+;01020;Counter of operating hours;X
+;01021;Accumulation of interrupted current L1;X
+;01022;Accumulation of interrupted current L2;X
+;01023;Accumulation of interrupted current L3;X
+
+Masking I/O (Configuration Matrix)
+CFC-Source
+;       ;Feeder EARTHED;X
+;       ;Breaker OPENED;X
+;       ;Clock Synchronization;X
+;00004;>Trigger Waveform Capture;X
+;       ;Fault Recording Start;X
+;01724;>BLOCK IE>>;X
+;01725;>BLOCK IE>;X
+;       ;EDAC_Trip;X
+;       ;Interlocking: Breaker Open;X
+;       ;Interlocking: Breaker Close;X
+;       ;Interlocking: Disconnect switch Open;X
+;       ;Interlocking: Disconnect switch Close;X
+;       ;Interlocking: Earth switch Open;X
+;       ;Interlocking: Earth switch Close;X
+;       ;Unlock data transmission via BI;X
+;       ;PARTIR;X
+;       ;PARAR;X
+;       ;COMSTP;X
+;00273;Set Point Phase L1 dmd>;X
+;00274;Set Point Phase L2 dmd>;X
+;00275;Set Point Phase L3 dmd>;X
+;00276;Set Point positive sequence I1dmd>;X
+;00277;Set Point |Pdmd|>;X
+;00278;Set Point |Qdmd|>;X
+;00279;Set Point |Sdmd|>;X
+;00284;Set Point I< alarm;X
+;00285;Set Point 55 Power factor alarm;X
+;       ;trip;X
+;       ;bloqueo;X
+;       ;Trip RTD 1;X
+;       ;Trip RTD2;X
+;       ;Trip RTD 3;X
+;       ;Trip RTD 4;X
+;       ;Trip RTD 5;X
+;       ;Trip RTD 6;X
+;       ;Trip RTD 7;X
+;       ;Trip RTD 8;X
+;       ;Part.Condensado;X
+
+Masking I/O (Configuration Matrix)
+CFC-Destination
+;       ;Reset LED;X
+;00016;>Stop data transmission;X
+;00004;>Trigger Waveform Capture;X
+;00511;Relay GENERAL TRIP command;X
+;01854;IE>> BLOCKED;X
+;01853;IE> BLOCKED;X
+;04822;>BLOCK Motor Startup counter;X
+;04825;Motor Startup Counter BLOCKED;X
+;04826;Motor Startup Counter ACTIVE;X
+;04827;Motor Startup Counter TRIP;X
+;04834;Rotor thermal overload TRIP;X
+;04835;Rotor thermal overload alarm;X
+;10020;>BLOCK Load Jam Protection;X
+;10021;Load Jam Protection is BLOCKED;X
+;10022;Load Jam Protection is OFF;X
+;10023;Load Jam Protection is ACTIVE;X
+;10024;Load Jam Protection alarm;X
+;10025;Load Jam Protection picked up;X
+;10026;Load Jam Protection TRIP;X
+;       ;EDAC_Trip;X
+;05232;F1 picked up;X
+;01521;Thermal Overload TRIP;X
+;14113;RTD 1 Temperature stage 2 picked up;X
+;14123;RTD 2 Temperature stage 2 picked up;X
+;14133;RTD 3 Temperature stage 2 picked up;X
+;14143;RTD 4 Temperature stage 2 picked up;X
+;14153;RTD 5 Temperature stage 2 picked up;X
+;14163;RTD 6 Temperature stage 2 picked up;X
+;14173;RTD 7 Temperature stage 2 picked up;X
+;14183;RTD 8 Temperature stage 2 picked up;X
+;       ;Breaker;X
+;       ;Breaker;X
+;       ;Disconnect Switch;X
+;       ;Disconnect Switch;X
+;       ;Earth Switch;X
+;       ;Earth Switch;X
+;       ;PARAR;X
+;       ;COMARR;X
+;       ;INClose;X
+;       ;INOpen;X
+;       ;>CB ready  Spring is charged;X
+;       ;>Door closed;X
+;       ;>Cabinet door open;X
+;       ;>CB waiting for Spring charged;X
+;       ;>No Voltage (Fuse blown);X
+;00601;I L1;X
+;00602;I L2;X
+;00603;I L3;X
+;00604;IN;X
+;00605;I1   (positive sequence);X
+;00606;I2   (negative sequence);X
+;00831;3I0 (zero sequence);X
+;00621;U L1-E;X
+;00622;U L2-E;X
+;00623;U L3-E;X
+;00624;U L12;X
+;00625;U L23;X
+;00626;U L31;X
+;00627;Uen;X
+;00629;U1  (positive sequence);X
+;00630;U2  (negative sequence);X
+;00641;P (active power);X
+;00642;Q (reactive power);X
+;00645;S (apparent power);X
+;00644;Frequency;X
+;00832;U0 (zero sequence);X
+;00901;Power Factor;X
+;00830;Senstive Earth Fault Current;X
+;00701;Resistive Earth current in isol systems;X
+;00702;Reactive Earth current in isol systems;X
+;16031;Angle between 3U0 and INsens.;X
+;00807;Thermal Overload;X
+;00805;Temperature of Rotor;X
+;30701;P, L1 (active power, phase L1);X
+;30702;P, L2 (active power, phase L2);X
+;30703;P, L3 (active power, phase L3);X
+;30704;Q, L1 (reactive power, phase L1);X
+;30705;Q, L2 (reactive power, phase L2);X
+;30706;Q, L3 (reactive power, phase L3);X
+;30707;Power Factor, phase L1;X
+;30708;Power Factor, phase L2;X
+;30709;Power Factor, phase L3;X
+;00963;I L1 demand;X
+;00964;I L2 demand;X
+;00965;I L3 demand;X
+;00833;I1 (positive sequence) Demand;X
+;00834;Active Power Demand;X
+;00835;Reactive Power Demand;X
+;00836;Apparent Power Demand;X
+;       ;I L1 dmd>;X
+;       ;I L2 dmd>;X
+;       ;I L3 dmd>;X
+;       ;I1dmd>;X
+;       ;|Pdmd|>;X
+;       ;|Qdmd|>;X
+;       ;|Sdmd|>;X
+;00277;Set Point |Pdmd|>;X
+;00278;Set Point |Qdmd|>;X
+;00279;Set Point |Sdmd|>;X
+;00284;Set Point I< alarm;X
+;       ;IL< under current;X
+;       ;|Power Factor|<;X
+;00285;Set Point 55 Power factor alarm;X
+;       ;B.Con.Cerr;X
+;       ;B.Con.Abie;X
+;       ;Part.Condensado;X
+;235.2121.01;Flx01 picked up;X
+
+Masking I/O (Configuration Matrix)
+Operational indication buffer
+;       ;>Back Light on;IO
+;00051;Device is Operational and Protecting;IO
+;00052;At Least 1 Protection Funct. is Active;IO
+;00055;Reset Device;I
+;00056;Initial Start of Device;I
+;       ;Reset LED;I
+;00067;Resume;I
+;00068;Clock Synchronization Error;IO
+;00069;Daylight Saving Time;IO
+;00110;Event lost;I
+;00113;Flag Lost;I
+;00125;Chatter ON;IO
+;00140;Error with a summary alarm;IO
+;00160;Alarm Summary Event;IO
+;00144;Error 5V;IO
+;00145;Error 0V;IO
+;00146;Error -5V;IO
+;00147;Error Power Supply;IO
+;00177;Failure: Battery empty;IO
+;00070;Setting calculation is running;IO
+;00072;Level-2 change;IO
+;00183;Error Board 1;IO
+;00184;Error Board 2;IO
+;00185;Error Board 3;IO
+;00186;Error Board 4;IO
+;00187;Error Board 5;IO
+;00188;Error Board 6;IO
+;00189;Error Board 7;IO
+;       ;Stop data transmission;IO
+;       ;Test mode;IO
+;       ;Hardware Test Mode;IO
+;00193;Alarm: NO calibration data available;IO
+;00191;Error: Offset;IO
+;00320;Warn: Limit of Memory Data exceeded;IO
+;00321;Warn: Limit of Memory Parameter exceeded;IO
+;00322;Warn: Limit of Memory Operation exceeded;IO
+;00323;Warn: Limit of Memory New exceeded;IO
+;       ;Disturbance CFC;IO
+;236.2127.01;BLOCK Flexible Function;IO
+;009.0100.01;Failure EN100 Modul;IO
+;009.0101.01;Failure EN100 Link Channel 1 (Ch1);IO
+;009.0102.01;Failure EN100 Link Channel 2 (Ch2);IO
+;05145;>Reverse Phase Rotation;IO
+;05147;Phase Rotation L1L2L3;IO
+;05148;Phase Rotation L1L3L2;IO
+;00203;Waveform data deleted;I
+;       ;Fault Recording Start;IO
+;02720;>Enable 50/67-(N)-2 (override 79 blk);IO
+;00561;Manual close signal detected;IO
+;04601;>Breaker contact (OPEN, if bkr is open);IO
+;04602;>Breaker contact(OPEN, if bkr is closed);IO
+;00126;Protection ON/OFF (via system port);IO
+;01751;Time Overcurrent Phase is OFF;IO
+;01752;Time Overcurrent Phase is BLOCKED;IO
+;01753;Time Overcurrent Phase  is ACTIVE;IO
+;10034;I>>> BLOCKED;IO
+;01852;I>> BLOCKED;IO
+;01851;I> BLOCKED;IO
+;01855;Ip BLOCKED;IO
+;01756;Time Overcurrent Earth is OFF;IO
+;01757;Time Overcurrent Earth is BLOCKED;IO
+;01758;Time Overcurrent Earth is ACTIVE;IO
+;10035;IE>>> BLOCKED;IO
+;01854;IE>> BLOCKED;IO
+;01853;IE> BLOCKED;IO
+;05961;Time Overcurrent 1Phase is OFF;IO
+;05962;Time Overcurrent 1Phase is BLOCKED;IO
+;05963;Time Overcurrent 1Phase  is ACTIVE;IO
+;05966;Time Overcurrent 1Phase I> BLOCKED;IO
+;05967;Time Overcurrent 1Phase I>> BLOCKED;IO
+;06505;>Under volt-Switch current superv. ON;IO
+;06506;>BLOCK Undervoltage protection U<;IO
+;06508;>BLOCK Undervoltage protection U<<;IO
+;06530;Undervoltage protection switched OFF;IO
+;06531;Undervoltage protection is BLOCKED;IO
+;06532;Undervoltage protection is ACTIVE;IO
+;06565;U>-Overvoltage protection switched OFF;IO
+;06566;U>-Overvoltage protection is BLOCKED;IO
+;06567;U>-Overvoltage protection is ACTIVE;IO
+;234.2100.01;U<, U> blocked via operation;IO
+;06811;Motor Startup Time Supervision OFF;IO
+;06812;Motor Startup Time Supervision BLOCKED;IO
+;06813;Motor Startup Time Supervision ACTIVE;IO
+;06823;Motor Startup Time Superv. pickup;IO
+;04823;>Mot.St.Counter: Emergency start;IO
+;04828;>Mot.St.Cnt: Reset thermal memory rotor;IO
+;04824;Motor Startup Counter OFF;IO
+;04825;Motor Startup Counter BLOCKED;IO
+;04826;Motor Startup Counter ACTIVE;IO
+;04827;Motor Startup Counter TRIP;IO
+;04829;Mot.St.Cnt: thermal memory rotor reset;IO
+;04834;Rotor thermal overload TRIP;I
+;04835;Rotor thermal overload alarm;IO
+;10020;>BLOCK Load Jam Protection;IO
+;10021;Load Jam Protection is BLOCKED;IO
+;10022;Load Jam Protection is OFF;IO
+;10023;Load Jam Protection is ACTIVE;IO
+;10024;Load Jam Protection alarm;IO
+;       ;EDAC_Trip;IO
+;05203;>BLOCK Frequency Protection;IO
+;05206;>BLOCK F1;IO
+;05207;>BLOCK F2;IO
+;05208;>BLOCK F3;IO
+;05209;>BLOCK F4;IO
+;05211;Frequency Protection is OFF;IO
+;05212;Frequency Protection is BLOCKED;IO
+;05213;Frequency Protection is  ACTIVE;IO
+;05214;Frequency Protection Under Voltage Blk;IO
+;01507;>Emergency start of motors;IO
+;01580;>Reset of Thermal Overload Image;IO
+;01511;Thermal Overload Protection OFF;IO
+;01512;Thermal Overload Protection BLOCKED;IO
+;01513;Thermal Overload Protection ACTIVE;IO
+;01515;Overload Current Alarm (I alarm);IO
+;01516;Overload Alarm! Near Thermal Trip;IO
+;01517;Winding Overload;IO
+;01581;Thermal Overload Image reset;IO
+;00162;Failure: Current Summation;IO
+;00163;Failure: Current Balance;IO
+;00167;Failure: Voltage Balance;IO
+;00161;Failure: General Current Supervision;IO
+;00171;Failure: Phase Sequence;IO
+;00176;Failure: Phase Sequence Voltage;IO
+;00175;Failure: Phase Sequence Current;IO
+;00197;Measurement Supervision is switched OFF;IO
+;06509;>Failure: Feeder VT;IO
+;06510;>Failure: Busbar VT;IO
+;01201;>BLOCK Ue>;IO
+;01202;>BLOCK IEE>>;IO
+;01203;>BLOCK IEE>;IO
+;01207;>BLOCK Sensitive Earth fault protection;IO
+;01211;Sensitive Earth fault protection is OFF;IO
+;01212;Sensitive Earth fault prot. is ACTIVE;IO
+;01230;Sensitive Earth fault detection BLOCKED;IO
+;01271;Sensitive Earth fault pick up;IO
+;01272;Sensitive Earth fault picked up in Ph L1;IO
+;01273;Sensitive Earth fault picked up in Ph L2;IO
+;01274;Sensitive Earth fault picked up in Ph L3;IO
+;01276;Sensitive E fault in forward direction;IO
+;01277;Sensitive E fault in reverse direction;IO
+;01278;Sensitive E fault direction undefined;IO
+;00264;Failure: RTD-Box 1;IO
+;14101;Fail: RTD (broken wire/shorted);IO
+;14111;Fail: RTD 1 (broken wire/shorted);IO
+;14112;RTD 1 Temperature stage 1 picked up;IO
+;14113;RTD 1 Temperature stage 2 picked up;IO
+;14121;Fail: RTD 2 (broken wire/shorted);IO
+;14122;RTD 2 Temperature stage 1 picked up;IO
+;14123;RTD 2 Temperature stage 2 picked up;IO
+;14131;Fail: RTD 3 (broken wire/shorted);IO
+;14132;RTD 3 Temperature stage 1 picked up;IO
+;14133;RTD 3 Temperature stage 2 picked up;IO
+;14141;Fail: RTD 4 (broken wire/shorted);IO
+;14142;RTD 4 Temperature stage 1 picked up;IO
+;14143;RTD 4 Temperature stage 2 picked up;IO
+;14151;Fail: RTD 5 (broken wire/shorted);IO
+;14152;RTD 5 Temperature stage 1 picked up;IO
+;14153;RTD 5 Temperature stage 2 picked up;IO
+;14161;Fail: RTD 6 (broken wire/shorted);IO
+;14162;RTD 6 Temperature stage 1 picked up;IO
+;14163;RTD 6 Temperature stage 2 picked up;IO
+;00267;Failure: RTD-Box 2;IO
+;14171;Fail: RTD 7 (broken wire/shorted);IO
+;14172;RTD 7 Temperature stage 1 picked up;IO
+;14173;RTD 7 Temperature stage 2 picked up;IO
+;14181;Fail: RTD 8 (broken wire/shorted);IO
+;14182;RTD 8 Temperature stage 1 picked up;IO
+;14183;RTD 8 Temperature stage 2 picked up;IO
+;14191;Fail: RTD 9 (broken wire/shorted);IO
+;14192;RTD 9 Temperature stage 1 picked up;IO
+;14193;RTD 9 Temperature stage 2 picked up;IO
+;14201;Fail: RTD10 (broken wire/shorted);IO
+;14202;RTD10 Temperature stage 1 picked up;IO
+;14203;RTD10 Temperature stage 2 picked up;IO
+;14211;Fail: RTD11 (broken wire/shorted);IO
+;14212;RTD11 Temperature stage 1 picked up;IO
+;14213;RTD11 Temperature stage 2 picked up;IO
+;14221;Fail: RTD12 (broken wire/shorted);IO
+;14222;RTD12 Temperature stage 1 picked up;IO
+;14223;RTD12 Temperature stage 2 picked up;IO
+;       ;Controlmode REMOTE;IO
+;       ;Control Authority;IO
+;       ;Controlmode LOCAL;IO
+;       ;Breaker;IO
+;       ;Disconnect Switch;IO
+;       ;Earth Switch;IO
+;       ;Q2 Open/Close;IO
+;       ;Q9 Open/Close;IO
+;       ;Fan ON/OFF;IO
+;       ;PARTIR;IO
+;       ;PARAR;IO
+;       ;COMSTP;IO
+;       ;COMARR;IO
+;       ;INClose;IO
+;       ;INOpen;IO
+;       ;>Cabinet door open;IO
+;       ;>CB waiting for Spring charged;IO
+;       ;>No Voltage (Fuse blown);IO
+;       ;>Error Motor Voltage;IO
+;       ;>Error Control Voltage;IO
+;       ;>SF6-Loss;IO
+;       ;>Error Meter;IO
+;       ;>Transformer Temperature;IO
+;       ;>Transformer Danger;IO
+;       ;PartOK;IO
+;00395;>I MIN/MAX Buffer Reset;I
+;00396;>I1 MIN/MAX Buffer Reset;I
+;00403;>Idmd MIN/MAX Buffer Reset;I
+;00412;>Theta MIN/MAX Buffer Reset;I
+;00397;>U MIN/MAX Buffer Reset;I
+;00398;>Uphph MIN/MAX Buffer Reset;I
+;00399;>U1 MIN/MAX Buffer Reset;I
+;00400;>P MIN/MAX Buffer Reset;I
+;00401;>S MIN/MAX Buffer Reset;I
+;00402;>Q MIN/MAX Buffer Reset;I
+;00404;>Pdmd MIN/MAX Buffer Reset;I
+;00405;>Qdmd MIN/MAX Buffer Reset;I
+;00406;>Sdmd MIN/MAX Buffer Reset;I
+;00407;>Frq. MIN/MAX Buffer Reset;I
+;00408;>Power Factor  MIN/MAX Buffer Reset;I
+;00273;Set Point Phase L1 dmd>;IO
+;00274;Set Point Phase L2 dmd>;IO
+;00275;Set Point Phase L3 dmd>;IO
+;00276;Set Point positive sequence I1dmd>;IO
+;00277;Set Point |Pdmd|>;IO
+;00278;Set Point |Qdmd|>;IO
+;00279;Set Point |Sdmd|>;IO
+;00284;Set Point I< alarm;IO
+;00285;Set Point 55 Power factor alarm;IO
+;00409;>BLOCK Op Counter;IO
+;00272;Set Point Operating Hours;IO
+;       ;Threshold Value 1;IO
+;       ;trip;IO
+;       ;bloqueo;IO
+;       ;Trip RTD 1;IO
+;       ;Trip RTD2;IO
+;       ;Trip RTD 3;IO
+;       ;Trip RTD 4;IO
+;       ;Trip RTD 5;IO
+;       ;Trip RTD 6;IO
+;       ;Trip RTD 7;IO
+;       ;Trip RTD 8;IO
+;       ;B.Con.Cerr;IO
+;       ;B.Con.Abie;IO
+;       ;Part.Condensado;IO
+;235.2110.01;>BLOCK Flx01;IO
+;235.2111.01;>Flx01 instant.;IO
+;235.2113.01;>Flx01 BLK.TDly;IO
+;235.2114.01;>Flx01 BLK.TRIP;IO
+;235.2118.01;Flx01 BLOCKED;IO
+;235.2119.01;Flx01 OFF;IO
+;235.2120.01;Flx01 ACTIVE;IO
+;235.2121.01;Flx01 picked up;IO
+;235.2125.01;Flx01 Time Out;IO
+;235.2126.01;Flx01 TRIP;IO
+;235.2128.01;Flx01 inval.set;IO
+
+Masking I/O (Configuration Matrix)
+Sensitive ground fault indication buffer
+;01215;Ue>/3U0 Earth displacement voltage PU;IO
+;01217;Ue>/3U0 Earth displacement voltage TRIP;IO
+;01221;IEE>> Pickup;IO
+;01223;IEE>> TRIP;IO
+;01224;IEE> Pickup;IO
+;01226;IEE> TRIP;IO
+;01272;Sensitive Earth fault picked up in Ph L1;IO
+;01273;Sensitive Earth fault picked up in Ph L2;IO
+;01274;Sensitive Earth fault picked up in Ph L3;IO
+;01276;Sensitive E fault in forward direction;IO
+;01277;Sensitive E fault in reverse direction;IO
+;01278;Sensitive E fault direction undefined;IO
+;01264;Corr. Resistive Earth current;IO
+;01265;Corr. Reactive Earth current;IO
+;01266;Earth current, absolute Value;IO
+;01267;Displacement Voltage Uen/3U0;IO
+;16030;Angle between 3U0 and INsens.;IO
+
+Masking I/O (Configuration Matrix)
+Trip log:
+;00533;Primary fault current IL1;IO
+;00534;Primary fault current IL2;IO
+;00535;Primary fault current IL3;IO
+;00501;Relay PICKUP;I
+;00511;Relay GENERAL TRIP command;I
+;01761;Time Overcurrent picked up;IO
+;01791;Time Overcurrent TRIP;I
+;01752;Time Overcurrent Phase is BLOCKED;IO
+;01762;Time Overcurrent Phase L1 picked up;IO
+;01763;Time Overcurrent Phase L2 picked up;IO
+;01764;Time Overcurrent Phase L3 picked up;IO
+;01767;I>>> picked up;IO
+;01769;I>>> TRIP;I
+;01800;I>> picked up;IO
+;01805;I>> TRIP;I
+;01810;I> picked up;IO
+;01815;I> TRIP;I
+;01820;Ip picked up;IO
+;01825;Ip TRIP;I
+;10034;I>>> BLOCKED;IO
+;01852;I>> BLOCKED;IO
+;01851;I> BLOCKED;IO
+;01855;Ip BLOCKED;IO
+;01757;Time Overcurrent Earth is BLOCKED;IO
+;01765;Time Overcurrent Earth picked up;IO
+;01768;IE>>> picked up;IO
+;01770;IE>>> TRIP;I
+;01831;IE>> picked up;IO
+;01833;IE>> TRIP;I
+;01834;IE> picked up;IO
+;01836;IE> TRIP;I
+;10035;IE>>> BLOCKED;IO
+;01854;IE>> BLOCKED;IO
+;01853;IE> BLOCKED;IO
+;05962;Time Overcurrent 1Phase is BLOCKED;IO
+;05966;Time Overcurrent 1Phase I> BLOCKED;IO
+;05967;Time Overcurrent 1Phase I>> BLOCKED;IO
+;05971;Time Overcurrent 1Phase picked up;IO
+;05972;Time Overcurrent 1Phase TRIP;I
+;05974;Time Overcurrent 1Phase I> picked up;IO
+;05975;Time Overcurrent 1Phase I> TRIP;I
+;05977;Time Overcurrent 1Phase I>> picked up;IO
+;05979;Time Overcurrent 1Phase I>> TRIP;I
+;05980;Time Overcurrent 1Phase: I at pick up;IO
+;06531;Undervoltage protection is BLOCKED;IO
+;06533;U< Undervoltage  picked up;IO
+;06534;U< Undervoltage  PICKUP w/curr. superv;IO
+;06537;U<< Undervoltage  picked up;IO
+;06538;U<< Undervoltage PICKUP  w/curr. superv;IO
+;06539;U< Undervoltage  TRIP;I
+;06540;U<< Undervoltage  TRIP;I
+;06566;U>-Overvoltage protection is BLOCKED;IO
+;06568;U>  picked up;IO
+;06570;U> TRIP;I
+;06571;U>> picked up;IO
+;06573;U>> TRIP;I
+;06812;Motor Startup Time Supervision BLOCKED;IO
+;06821;Motor Startup Time Supervision TRIP;I
+;06822;Motor Startup Time Superv. Rotor locked;I
+;04825;Motor Startup Counter BLOCKED;IO
+;04834;Rotor thermal overload TRIP;I
+;10025;Load Jam Protection picked up;IO
+;10026;Load Jam Protection TRIP;IO
+;       ;EDAC_Trip;IO
+;05212;Frequency Protection is BLOCKED;IO
+;05214;Frequency Protection Under Voltage Blk;IO
+;05232;F1 picked up;IO
+;05233;F2 picked up;IO
+;05234;F3 picked up;IO
+;05235;F4 picked up;IO
+;05236;F1 TRIP;I
+;05237;F2 TRIP;I
+;05238;F3 TRIP;I
+;05239;F4 TRIP;I
+;01512;Thermal Overload Protection BLOCKED;IO
+;01521;Thermal Overload TRIP;I
+;01215;Ue>/3U0 Earth displacement voltage PU;IO
+;01217;Ue>/3U0 Earth displacement voltage TRIP;I
+;01221;IEE>> Pickup;IO
+;01223;IEE>> TRIP;I
+;01224;IEE> Pickup;IO
+;01226;IEE> TRIP;I
+;01230;Sensitive Earth fault detection BLOCKED;IO
+;01271;Sensitive Earth fault pick up;IO
+;01272;Sensitive Earth fault picked up in Ph L1;I
+;01273;Sensitive Earth fault picked up in Ph L2;I
+;01274;Sensitive Earth fault picked up in Ph L3;I
+;01276;Sensitive E fault in forward direction;I
+;01277;Sensitive E fault in reverse direction;I
+;01278;Sensitive E fault direction undefined;I
+;       ;INClose;IO
+;       ;INOpen;IO
+;       ;B.Con.Cerr;IO
+;       ;B.Con.Abie;IO
+;       ;Part.Condensado;IO
+;235.2110.01;>BLOCK Flx01;IO
+;235.2111.01;>Flx01 instant.;IO
+;235.2113.01;>Flx01 BLK.TDly;IO
+;235.2114.01;>Flx01 BLK.TRIP;IO
+;235.2118.01;Flx01 BLOCKED;IO
+;235.2121.01;Flx01 picked up;IO
+;235.2125.01;Flx01 Time Out;IO
+;235.2126.01;Flx01 TRIP;I
+;235.2128.01;Flx01 inval.set;IO
+
+Masking I/O (Configuration Matrix)
+Control Menu
+;236.2127.01;BLOCK Flexible Function;X
+;234.2100.01;U<, U> blocked via operation;X
+;       ;Breaker;X
+;       ;Disconnect Switch;X
+;       ;Earth Switch;X
+;       ;INClose;X
+;       ;INOpen;X
+;       ;Threshold Value 1;X
+;       ;B.Con.Cerr;X
+;       ;B.Con.Abie;X
+
+Masking I/O (Configuration Matrix)
+Function keys
+;       ;COMARR;2
+
+Masking I/O (Configuration Matrix)
+Measured value window
+;       ;I L1 dmd>;Set Points(MV)
+;       ;I L2 dmd>;Set Points(MV)
+;       ;I L3 dmd>;Set Points(MV)
+;       ;I1dmd>;Set Points(MV)
+;       ;|Pdmd|>;Set Points(MV)
+;       ;|Qdmd|>;Set Points(MV)
+;       ;|Sdmd|>;Set Points(MV)
+;       ;IL< under current;Set Points(MV)
+;       ;|Power Factor|<;Set Points(MV)
+
+Masking I/O (Configuration Matrix)
+Metered value window
+;00924;Wp Forward;X
+;00925;Wq Forward;X
+;00928;Wp Reverse;X
+;00929;Wq Reverse;X
+;00888;Pulsed Energy Wp (active);X
+;00889;Pulsed Energy Wq (reactive);X
+
+Masking I/O (Configuration Matrix)
+Measured value
+;       ;Valmed.núm;-
+;00924;Wp Forward;WpDelta=
+;00925;Wq Forward;WqDelta=
+;00928;Wp Reverse;WpDelta=
+;00929;Wq Reverse;WqDelta=
+
+Power System Data 1 (Secondary Values)
+;0214;Rated Frequency;50 Hz
+;0209;Phase Sequence;L1 L2 L3
+;0276;Unit of temperature measurement;Degree Celsius
+;0201;CT Starpoint;towards Line
+;0280;Holmgreen-conn. (for fast sum-i-monit.);NO
+;0251A;CT Connection;IL1, IL2, IL3, (IE)
+;0213;VT Connection, three-phase;U12, U23, UE
+;0240;VT Connection, single-phase;NO
+;0235A;Storage of th. Replicas w/o Power Supply;NO
+;0250A;Time Overcurrent with 2 phase prot.;OFF
+;0204;CT Rated Primary Current;600 A
+;0205;CT Rated Secondary Current;5A
+;0217;IE-CT rated primary current;10 A
+;0218;IE-CT rated secondary current;1A
+;0202;Rated Primary Voltage;3,30 kV
+;0203;Rated Secondary Voltage (L-L);110 V
+;0206A;Matching ratio Phase-VT To Open-Delta-VT;1,73 
+;0210A;Minimum TRIP Command Duration;0,15 sec
+;0211A;Maximum Close Command Duration;1,00 sec
+;0212;Closed Breaker Min. Current Threshold;0,20 A
+;0614A;Operating Quantity for Overvolt. Prot.;Uph-ph
+;0615A;Operating Quantity for Undervolt. Prot.;Uph-ph
+
+Setting Group A
+;0004;Power System Data 2;
+;0005;DMT / IDMT Phase/Earth Overcurrent;
+;0031;Time overcurrent 1Phase;
+;0008;Over / Under Voltage;
+;0010;Motorprotection;
+;0011;Frequency Protection;
+;0012;Thermal Overload;
+;0013;Measurement Supervision;
+;0015;(Sensitive) Earth Fault;
+;0090;RTD-Box;
+;0023;Demand Measurement Setup;
+;0024;Min/Max Measurement Setup;
+;0026;Energy;
+
+Setting Group A
+Power System Data 2 (Secondary Values)
+;1101;Measurement: Full Scale Voltage (100%);3,30 kV
+;1102;Measurement: Full Scale Current (100%);600 A
+;1107;Motor Start Current (BLK OVL,Start Mon.);11,36 A
+;1108;P,Q operational measured values sign;not reversed
+
+Setting Group A
+DMT / IDMT Phase/Earth Overcurrent (Secondary Values)
+;1201;Phase Time Overcurrent;ON
+;1213A;Manual Close Mode;I> instantaneously
+;1215A;Dropout Time Delay DMT Phase;0,00 sec
+;1301;Earth Time Overcurrent;OFF
+;1313A;Manual Close Mode;IE> instantaneously
+;1315A;Dropout Time Delay DMT Earth;0,00 sec
+;1219A;I>>> measurement of;Fundamental component
+;1216A;I>>> active;Always
+;1217;I>>> Pickup;oo A
+;1218;T I>>> Time Delay;0,00 sec
+;1220A;I>> measurement of;Fundamental component
+;1214A;I>> active;Always
+;1202;I>> Pickup;oo A
+;1203;T I>> Time Delay;0,00 sec
+;1221A;I> measurement of;Fundamental component
+;1204;I> Pickup;28,90 A
+;1205;T I> Time Delay;0,10 sec
+;1222A;Ip measurement of;Fundamental component
+;1207;Ip Pickup;3,16 A
+;1208;T Ip Time Dial;2,00 sec
+;1210;Drop-Out Characteristic;Instantaneous
+;1211;IEC Curve;Extremely Inverse
+;1223;Voltage Influence;NO
+;1224;U< Threshold for Release Ip;75,0 V
+;1319A;IE>>> measurement of;Fundamental component
+;1316A;IE>>> active;Always
+;1317;IE>>> Pickup;oo A
+;1318;T IE>>> Time Delay;0,00 sec
+;1320A;IE>> measurement of;Fundamental component
+;1314A;IE>> active;Always
+;1302;IE>> Pickup;oo A
+;1303;T IE>> Time Delay;0,00 sec
+;1321A;IE> measurement of;Fundamental component
+;1304;IE> Pickup;0,25 A
+;1305;T IE> Time Delay;0,00 sec
+
+Setting Group A
+Time overcurrent 1Phase (Secondary Values)
+;2701;1Phase Time Overcurrent;ON
+;2703;1Phase O/C I>> Pickup;oo A
+;2704;T 1Phase O/C I>> Time Delay;0,00 sec
+;2706;1Phase O/C I> Pickup;0,100 A
+;2707;T 1Phase O/C I> Time Delay;0,10 sec
+
+Setting Group A
+Over / Under Voltage (Secondary Values)
+;5101;Undervoltage Protection;OFF
+;5001;Overvoltage Protection;ON
+;5103;U< Pickup;75 V
+;5106;T U< Time Delay;1,50 sec
+;5111;U<< Pickup;70 V
+;5112;T U<< Time Delay;0,50 sec
+;5113A;Dropout Ratio U<;1,20 
+;5114A;Dropout Ratio U<<;1,20 
+;5120A;Current Supervision;ON
+;5003;U> Pickup;127 V
+;5004;T U> Time Delay;60,00 sec
+;5006;U>> Pickup;132 V
+;5007;T U>> Time Delay;5,00 sec
+;5017A;Dropout Ratio U>;0,95 
+;5018A;Dropout Ratio U>>;0,95 
+
+Setting Group A
+Motorprotection (Secondary Values)
+;4101;Startup Time Supervision for Motors;ON
+;4301;Startup Counter for Motors;ON
+;4401;Load Jam Protection;ON
+;4102;Startup Current;19,56 A
+;4103;Startup Time;3,0 sec
+;4104;Permissible Locked Rotor Time;20,0 sec
+;4105;Startup Time for warm motor;2,5 sec
+;4106;Temperature limit for cold motor;50 %
+;4302;I Start /  I Motor nominal;6,50 
+;4303;Maximum Permissible Starting Time;2 sec
+;4304;Temperature Equalizaton Time;1,0 min
+;4305;Rated Motor Current;3,01 A
+;4306;Maximum Number of Warm Starts;1 
+;4307;Number of Cold Starts - Warm Starts;1 
+;4308;Extension of Time Constant at Stop;5,0 
+;4309;Extension of Time Constant at Running;2,0 
+;4310;Minimum Restart Inhibit Time;6,0 min
+;4311;Rotor Overload Protection;ON
+;4406;Load Jam Blocking after motor start;2,00 sec
+;4402;Load Jam Tripping Threshold;4,51 A
+;4403;Load Jam Trip Delay;3,00 sec
+;4404;Load Jam Alarm Threshold;4,51 A
+;4405;Load Jam Alarm Delay;3,00 sec
+
+Setting Group A
+Frequency Protection (Secondary Values)
+;5401;Over / Under Frequency Protection;ON
+;5421;Over / Under Frequency Protection F1;ON - underfrequency stage
+;5422;Over / Under Frequency Protection F2;OFF
+;5423;Over / Under Frequency Protection F3;OFF
+;5424;Over / Under Frequency Protection F4;OFF
+;5402;Minimum required voltage for operation;65 V
+;5415A;Dropout differential;0,02 Hz
+;5403;F1 Pickup;49,00 Hz
+;5405;T F1 Time Delay;oo sec
+;5406;F2 Pickup;48,90 Hz
+;5408;T F2 Time Delay;0,00 sec
+;5409;F3 Pickup;48,80 Hz
+;5411;T F3 Time delay;0,00 sec
+;5412;F4 Pickup;51,00 Hz
+;5414;T F4 Time delay;30,00 sec
+
+Setting Group A
+Thermal Overload (Secondary Values)
+;4201;Thermal overload protection;ON
+;4202;K-Factor;0,63 
+;4203;Time Constant;5,0 min
+;4204;Thermal Alarm Stage;90 %
+;4205;Current Overload Alarm Setpoint;2,84 A
+;4207A;Kt-FACTOR when motor stops;1,0 
+;4208A;Emergency time;100 sec
+
+Setting Group A
+Measurement Supervision (Secondary Values)
+;8101;Measurement Supervision;ON
+;8102;Voltage Threshold for Balance Monitoring;50 V
+;8103;Balance Factor for Voltage Monitor;0,75 
+;8104;Current Balance Monitor;2,50 A
+;8105;Balance Factor for Current Monitor;0,50 
+
+Setting Group A
+(Sensitive) Earth Fault (Secondary Values)
+;3101;(Sensitive) Earth Fault;ON
+;3111;Time Delay Pickup;0,50 sec
+;3130;Sensitive Earth Fault PICKUP criteria;Uen/3U0 OR  IEE
+;3121A;Dropout Time Delay DMT;0,00 sec
+;3113;IEE>> Pickup;0,300 A
+;3114;T IEE>> Time Delay;0,05 sec
+;3117;IEE> Pickup;0,100 A
+;3118;T IEE> Time delay;oo sec
+;3106;L-E Voltage of Faulted Phase  Uph Min;40 V
+;3107;L-E Voltage of Unfaulted Phase Uph Max;75 V
+;3109;Uen> Earth Displacement Voltage;40,0 V
+;3112;T-DELAY TRIP Uen/3U0;10,00 sec
+;3115;Direction IEE>>;Forward
+;3122;Direction IEE> / IEEp;Forward
+;3123;Release directional element;0,010 A
+;3124;Correction Angle for Dir. Determination;0,0 °
+;3125;Measurement method for Direction;COS phi
+;3126;Reset Delay;1 sec
+;3102;Current I1 for CT Angle Error;0,050 A
+;3103;CT Angle Error at I1;0,0 °
+;3104;Current I2 for CT Angle Error;1,000 A
+;3105;CT Angle Error at I2;0,0 °
+
+Setting Group A
+RTD-Box (Secondary Values)
+;9011A;RTD 1: Type;Pt 100 Ohm
+;9012A;RTD 1: Location;Winding
+;9013;RTD 1: Temperature Stage 1 Pickup;95 °C
+;9015;RTD 1: Temperature Stage 2 Pickup;115 °C
+;9021A;RTD 2: Type;Pt 100 Ohm
+;9022A;RTD 2: Location;Winding
+;9023;RTD 2: Temperature Stage 1 Pickup;95 °C
+;9025;RTD 2: Temperature Stage 2 Pickup;115 °C
+;9031A;RTD 3: Type;Pt 100 Ohm
+;9032A;RTD 3: Location;Winding
+;9033;RTD 3: Temperature Stage 1 Pickup;95 °C
+;9035;RTD 3: Temperature Stage 2 Pickup;115 °C
+;9041A;RTD 4: Type;Pt 100 Ohm
+;9042A;RTD 4: Location;Winding
+;9043;RTD 4: Temperature Stage 1 Pickup;95 °C
+;9045;RTD 4: Temperature Stage 2 Pickup;115 °C
+;9051A;RTD 5: Type;Pt 100 Ohm
+;9052A;RTD 5: Location;Winding
+;9053;RTD 5: Temperature Stage 1 Pickup;95 °C
+;9055;RTD 5: Temperature Stage 2 Pickup;115 °C
+;9061A;RTD 6: Type;Pt 100 Ohm
+;9062A;RTD 6: Location;Winding
+;9063;RTD 6: Temperature Stage 1 Pickup;95 °C
+;9065;RTD 6: Temperature Stage 2 Pickup;115 °C
+;9071A;RTD 7: Type;Pt 100 Ohm
+;9072A;RTD 7: Location;Bearing
+;9073;RTD 7: Temperature Stage 1 Pickup;80 °C
+;9075;RTD 7: Temperature Stage 2 Pickup;100 °C
+;9081A;RTD 8: Type;Pt 100 Ohm
+;9082A;RTD 8: Location;Bearing
+;9083;RTD 8: Temperature Stage 1 Pickup;80 °C
+;9085;RTD 8: Temperature Stage 2 Pickup;100 °C
+;9091A;RTD 9: Type;not connected
+;9092A;RTD 9: Location;Other
+;9093;RTD 9: Temperature Stage 1 Pickup;100 °C
+;9095;RTD 9: Temperature Stage 2 Pickup;120 °C
+;9101A;RTD10: Type;not connected
+;9102A;RTD10: Location;Other
+;9103;RTD10: Temperature Stage 1 Pickup;100 °C
+;9105;RTD10: Temperature Stage 2 Pickup;120 °C
+;9111A;RTD11: Type;not connected
+;9112A;RTD11: Location;Other
+;9113;RTD11: Temperature Stage 1 Pickup;100 °C
+;9115;RTD11: Temperature Stage 2 Pickup;120 °C
+;9121A;RTD12: Type;not connected
+;9122A;RTD12: Location;Other
+;9123;RTD12: Temperature Stage 1 Pickup;100 °C
+;9125;RTD12: Temperature Stage 2 Pickup;120 °C
+
+Setting Group A
+Demand Measurement Setup (Secondary Values)
+;8301;Demand Calculation Intervals;60 Min per., 1 Sub.
+;8302;Demand Synchronization Time;On the Hour
+
+Setting Group A
+Min/Max Measurement Setup (Secondary Values)
+;8311;Automatic Cyclic Reset Function;YES
+;8312;MinMax Reset Timer;0 min
+;8313;MinMax Reset Cycle Period;7 day(s)
+;8314;MinMax Start Reset Cycle in;1 Days
+
+Setting Group A
+Energy (Secondary Values)
+;8315;Meter resolution;Standard
+
+Oscillographic Fault Records (Secondary Values)
+;0401;Waveform Capture;Save with TRIP
+;0402;Scope of Waveform Data;Power System fault
+;0403;Max. length of a Waveform Capture Record;5,00 sec
+;0404;Captured Waveform Prior to Trigger;0,25 sec
+;0405;Captured Waveform after Event;0,10 sec
+;0406;Capture Time via Binary Input;0,50 sec
+
+Device (Secondary Values)
+;0610;Fault Display on LED / LCD;Display Targets on every Pickup
+;0640;Start image Default Display;image 1
+
+Time Synchronization
+;;Source of time synchronization:;Ethernet NTP
+;;Pulse via binary input:;Not configured
+;;Fault indication after:;10 Min.
+;;Time format for display;German
+;;Offset to time signal;00:00
+No daylight saving time switchover
+;;Time zone offset to GMT:;-03:00
+;;Daylight saving time offset to GMT:;+02:00
+;;Start of daylight saving time:;Last Sunday in March at 02:00 o'clock
+;;End of daylight saving time:;Last Sunday in October at 03:00 o'clock
+
+Interfaces
+Serial interface on PC:
+;;Address (operator interface device):;1
+;;Frame:;8 E(ven) 1
+;;Baud rate:;115200
+;;COM interface:;4
+;;Frame, Baud Rate and Address settings:; -> Apply from "Operator Interface" tab
+Interfaces
+PC PROFIBUS:
+;;Access point:;Kein Eintrag vorhanden
+;;VFD name:;VFD <1>
+;;Com. reference (CR):;0
+;;            Write index    Read index    Length;
+;;-----------------------------------------------------------;
+;;Variable 1:                    100           101        44;
+;;Variable 2:                    102           103       232;
+;;Master ready:    104;
+Interfaces
+VD addresses
+;;VD address:;3
+;;SIPROTEC SYS VD address:;10116
+;;Proxy VD address:;4
+;;SIPROTEC T103 VD address:;0
+Interfaces
+Operator Interface
+;;DIGSI link address:;1
+;;Frame:;8 E(ven) 1
+;;Baud rate:;115200
+;;Max. telegram gap (0...50):;0
+;;IP address:;192.168.1.1
+;;Subnet mask:;255.255.255.0
+;;Link layer:;PPP (point-to-point, serial)
+;;Access authorization at interface for;
+;;; -> parameter settings
+;;; -> and test and diagnostics
+;;Access rights:;Full access
+Interfaces
+Service interface
+;;DIGSI link address:;1
+;;Frame:;8 E(ven) 1
+;;Baud rate:;9600
+;;Max. telegram gap (0...50):;0
+;;IP address:;192.168.2.1
+;;Subnet mask:;255.255.255.0
+;;Link layer:;PPP (point-to-point, serial)
+;;Access authorization at interface for;
+;;; -> parameter settings
+;;; -> and test and diagnostics
+;;Access rights:;Reading
+Interfaces
+Ethernet on device
+;;IP address:;192.168.86.102
+;;Subnet mask:;255.255.255.0
+;;Standard gateway:;0.0.0.0
+;;Link layer:;Ethernet
+;;Access authorization at interface for;
+;; -> ;parameter settings
+;; -> ;and test and diagnostics
+;;Access rights:;Full access
+;;Full access;
+;;;Parameters for optical module:
+;;Operating mode:;Line
+Interfaces
+Ethernet on PC
+;;IP address:;
+;;Subnet mask:;
+
+Additional Functions
+;;Flx 01;
+
+Additional Functions
+Flx 01 (Secondary Values)
+;Flx 01;Flexible Function;ON
+;Flx 01;Mode of Operation;Without Phase Reference
+;Flx 01;Selection of Measured Quantity;Rate of Frequency Change (df/dt) falling
+;Flx 01;Pickup Threshold;0,60 Hz/s
+;Flx 01;Trip Time Delay;3600,00 sec
+;Flx 01A;Pickup Time Delay;0,00 sec
+;Flx 01A;Dropout Time Delay;0,00 sec
+
+Device properties
+;;MLFB;7SJ62155EE923HH0----0S----------
+;;VD address:;3
+;;Com. reference (CR):;0
+;;VFD name:;VFD <1>
+;;Access point:;Kein Eintrag vorhanden
+
+%;%;%
