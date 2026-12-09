@@ -2,6 +2,18 @@
 
 App local (se abre en el navegador; todo se procesa en el PC salvo la opción Gemini).
 
+## Academia interactiva
+
+En Windows, abre **`Iniciar_Academia.bat`** con doble clic. También puedes abrir directamente
+[`academia/index.html`](academia/index.html) en un navegador moderno. La academia funciona sin servidor,
+sin instalar dependencias y sin conexión, salvo para consultar los manuales externos.
+
+La ruta parte de conceptos eléctricos básicos e incluye seis lecciones con ejercicios, cuatro casos
+del proyecto, un glosario con búsqueda, un laboratorio de relaciones de TC y una lista de revisión
+descargable. El avance se guarda localmente cuando el navegador lo permite. La sección **Fuentes**
+reúne las referencias de Siemens y remite a las revisiones técnicas del repositorio.
+La [guía de buenas prácticas](docs/BUENAS_PRACTICAS_MIGRACION_DIGSI.md) describe el flujo de ingeniería y revisión.
+
 ## Uso
 Doble clic en **`Iniciar_App.bat`**:
 - La primera vez crea el entorno virtual (`.venv`) e instala las dependencias.
