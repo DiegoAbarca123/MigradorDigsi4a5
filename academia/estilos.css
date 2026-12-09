@@ -7,3 +7,42 @@
 @media(max-width:1100px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.sidebar{position:static;width:auto;padding:14px;border-right:0;border-bottom:1px solid var(--linea)}.marca{margin:0 0 9px}.sidebar nav{display:flex;flex-wrap:wrap;gap:1px 5px}.nav-titulo{display:none}.sidebar nav a{font-size:.82rem;padding:5px 7px}.sidebar nav a span{display:none}.progreso{padding:5px 0 0;max-width:250px}.progreso small{display:none}.espacio{margin:0}.topbar{height:auto;min-height:45px;gap:10px;padding:8px 14px}main{padding-top:18px}}
 @media(max-width:480px){.grid,.grid.dos{grid-template-columns:1fr}.hero{padding:20px}.circuito{grid-template-columns:1fr 12px 1fr 12px 1fr}.entorno{font-size:.73rem}}
+
+.pasos-plano button[aria-current]{background:#eaf2fd;color:#164991;border-color:#9ebde4}
+.plano-taller{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.plano-taller .panel{margin:0;min-width:0}
+.plano-taller .plano{background-color:#102542;color:white;border-color:#43617d;padding:22px}
+.plano-taller .plano h2{margin-top:.5rem}
+.plano-taller .plano p{color:#d0dcec}
+.nodos-plano{display:grid;gap:13px;margin:18px 0;position:relative}
+.nodos-plano::before{content:"";width:2px;background:#6499aa;position:absolute;top:8px;bottom:8px;left:15px}
+.nodos-plano button{position:relative;margin-left:25px;text-align:left;border:1px solid #7494b6;border-radius:8px;background:#173652;color:#fff;cursor:pointer;padding:9px 14px;overflow-wrap:anywhere}
+.nodos-plano button::before{content:"";position:absolute;top:50%;left:-11px;width:10px;height:2px;background:#6499aa}
+.nodos-plano strong{display:block;font:700 1rem/1.5 var(--mono);color:var(--senal)}
+.nodos-plano small{color:#ebf2f8}
+.nodos-plano button[aria-pressed="true"]{background:#24516a;border-color:var(--senal)}
+.nodos-plano button:focus-visible{outline-color:var(--senal)}
+.lectura-plano{font-size:.94rem;background:#10223c;border-left:3px solid var(--senal);padding:11px 14px;min-height:70px}
+.seleccionar-planos{margin-top:15px}
+#seguir-plano[hidden]{display:none}
+@media(max-width:990px){.plano-taller{grid-template-columns:minmax(0,1fr)}}
+
+.lectura-tecnica,.panel:has(.tabla){min-width:0}
+.lectura-tecnica th,.lectura-tecnica td,#inventario td{overflow-wrap:anywhere}
+.lectura-tecnica table{min-width:490px}
+#inventario table{min-width:680px}
+#inventario td:last-child{min-width:230px}
+#paginas-ajustes{font-size:.9rem}
+#paginas-ajustes button:disabled{color:#5a6b80;background:#f1f5f9}
+.respaldo{margin-top:20px}
+.respaldo summary,.tabla-desplegable summary{font-weight:650;color:var(--azul);cursor:pointer}
+.tabla-desplegable{margin-top:12px;border-top:1px solid var(--linea);padding-top:12px}
+.tabla-desplegable table{min-width:790px}
+.salto-seccion{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.salto-seccion button{color:var(--azul);font-size:.88rem}
+
+#donde-leer table{min-width:890px}
+#registro-entrega table{min-width:900px}
+.elegir-revision{max-width:32rem;margin-top:16px}
+.evidencias-revision{margin:16px 0 22px}
+.evidencias-revision details p{margin:.6em 0 0;max-width:78ch}

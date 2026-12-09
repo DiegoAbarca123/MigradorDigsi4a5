@@ -4,15 +4,30 @@ App local (se abre en el navegador; todo se procesa en el PC salvo la opción Ge
 
 ## Academia interactiva
 
-En Windows, abre **`Iniciar_Academia.bat`** con doble clic. También puedes abrir directamente
-[`academia/index.html`](academia/index.html) en un navegador moderno. La academia funciona sin servidor,
-sin instalar dependencias y sin conexión, salvo para consultar los manuales externos.
+En Windows, [descarga la Academia DIGSI](https://github.com/DiegoAbarca123/MigradorDigsi4a5/raw/refs/heads/main/distribucion/Academia-DIGSI-Windows.zip),
+extrae el ZIP completo y abre **`Academia DIGSI.exe`**. El ejecutable abre la Academia en el navegador
+predeterminado. Si descargaste el repositorio completo, puedes usar **`Iniciar_Academia.bat`**
+o abrir [`academia/index.html`](academia/index.html) directamente. Las lecciones, el manual, los casos
+y los ejercicios funcionan sin servidor y sin conexión.
 
-La ruta parte de conceptos eléctricos básicos e incluye seis lecciones con ejercicios, cuatro casos
-del proyecto, un glosario con búsqueda, un laboratorio de relaciones de TC y una lista de revisión
-descargable. El avance se guarda localmente cuando el navegador lo permite. La sección **Fuentes**
-reúne las referencias de Siemens y remite a las revisiones técnicas del repositorio.
+La ruta incluye seis lecciones con ejercicios, un manual de migración paso a paso, un glosario
+con búsqueda, un laboratorio de TC y una lista de revisión descargable. Hay cinco expedientes
+con inventarios consultables por dirección y estado. El avance se guarda localmente y la sección
+**Fuentes** reúne las referencias opcionales para ampliar el estudio.
+
+La **Guía de buenas prácticas** cubre la preparación, equivalencias, auditoría y validación.
+En **Revisar una entrega** encuentras las rutas para leer ajustes y señales en DIGSI 4, DIGSI 5,
+planos y estudio de protecciones. Puedes practicar con evidencias del 721-PP-012-M y descargar
+una plantilla CSV para documentar tus propias revisiones.
+
+En **Taller de planos**, sigue las láminas del motor 721-PP-012-M desde la identificación de la
+partida hasta la revisión de medidas y señales. Dentro del taller están las lecturas documentadas,
+el inventario y las equivalencias de la migración. También puedes abrir tus copias locales de los PDF
+y descargar un registro de las lecturas realizadas.
 La [guía de buenas prácticas](docs/BUENAS_PRACTICAS_MIGRACION_DIGSI.md) describe el flujo de ingeniería y revisión.
+
+Para volver a crear el ZIP en Windows, ejecuta `py academia/windows/crear_paquete.py` desde la raíz del repositorio.
+La compilación usa Python y el compilador de .NET Framework de Windows.
 
 ## Uso
 Doble clic en **`Iniciar_App.bat`**:
