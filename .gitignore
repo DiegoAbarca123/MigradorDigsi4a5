@@ -6,3 +6,7 @@ cache/
 trabajos/
 .pytest_cache/
 tmp/
+
+# Capturas propias de DIGSI y manuales de Siemens: no se versionan
+academia/capturas/
+*.pdf.local

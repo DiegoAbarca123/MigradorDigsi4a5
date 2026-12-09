@@ -36,7 +36,7 @@ const pasosPlano721 = [
       ["M3", "Contactor · 800 A", "800 A identifica la capacidad del contactor en el plano. Busca las relaciones impresas junto a los TC."]],
     evidencia: 1, pregunta: "¿Qué relaciones anotarías y dónde las revisarías en S5?",
     opciones: ["800/5 A en todos los canales", "600/5 A de fase y 50/5 A del toroidal en sus puntos de medida correspondientes", "50/5 A para los tres TC de fase"], correcta: 1,
-    razon: "En el CSV S4 revisa 0204/0205 para fases y 0217/0218 para tierra. En DIGSI 5, busca ambos puntos de medida en Datos de planta y comprueba qué función recibe cada señal.",
+    razon: "En el CSV S4 revisa 0204/0205 para fases y 0217/0218 para tierra. En DIGSI 5, busca ambos puntos de medida en Datos de red (Power system) y comprueba qué función recibe cada señal.",
     registro: ["Relaciones de TC", "E-02 / E-04 · fases 600/5 A, toroidal 50/5 A", "Contrastar S4 0204/0205 y 0217/0218. Revisar los puntos S5 de fase y tierra por separado."]
   },
   {

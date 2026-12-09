@@ -10,7 +10,7 @@ predeterminado. Si descargaste el repositorio completo, puedes usar **`Iniciar_A
 o abrir [`academia/index.html`](academia/index.html) directamente. Las lecciones, el manual, los casos
 y los ejercicios funcionan sin servidor y sin conexión.
 
-La ruta incluye seis lecciones con ejercicios, un manual de migración paso a paso, un glosario
+La ruta incluye diez lecciones con ejercicios (cuatro de ellas para quien empieza de cero: qué es un relé y SIPROTEC/DIGSI, grupos de ajustes, asignación de señales e IEC 61850/CFC), un manual de migración paso a paso, un glosario
 con búsqueda, un laboratorio de TC y una lista de revisión descargable. Hay cinco expedientes
 con inventarios consultables por dirección y estado. El avance se guarda localmente y la sección
 **Fuentes** reúne las referencias opcionales para ampliar el estudio.
@@ -19,6 +19,22 @@ La **Guía de buenas prácticas** cubre la preparación, equivalencias, auditor�
 En **Revisar una entrega** encuentras las rutas para leer ajustes y señales en DIGSI 4, DIGSI 5,
 planos y estudio de protecciones. Puedes practicar con evidencias del 721-PP-012-M y descargar
 una plantilla CSV para documentar tus propias revisiones.
+En **Validar un archivo migrado** un asistente de ocho etapas guía la validación de un TEA-X contra el
+CSV de DIGSI 4: evidencias, identidad, bases de medida (TC/TP), ajuste por ajuste, funciones sin destino,
+señales y lógica, comprobaciones dentro de DIGSI 5 e informe firmado por dos personas. La comparación
+automática ([`academia/validacion.js`](academia/validacion.js)) aplica las mismas reglas que el migrador en Python
+(`tests/test_paridad_academia.py` lo comprueba con Node) y propone un estado por regla: coincide, coincide al paso,
+difiere, fuera de rango, equivalencia funcional, no aplica o revisar. El veredicto sigue siendo humano. La sesión
+se guarda en el navegador y se exporta a CSV o a un informe imprimible. **Qué archivos se pueden leer**
+resume cada formato y qué herramienta lo abre.
+
+**Mis manuales** guarda en el navegador (IndexedDB) los PDF oficiales de Siemens que descargues una vez
+(enlaces en la propia página). Cada procedimiento tiene botones «Ver en el manual» que abren la página exacta
+con la zona marcada, usando pdf.js incluido en `academia/vendor/pdfjs/` (Apache 2.0). Las páginas y zonas
+se miden con `academia/generar_referencias_manual.py <carpeta con los PDF>`, que regenera
+`academia/referencias-manual.js`. Los PDF de Siemens no se versionan ni se empaquetan.
+Si quieres capturas propias de DIGSI, guárdalas en `academia/capturas/` con los nombres de
+[`academia/capturas.js`](academia/capturas.js); esa carpeta está en `.gitignore`.
 
 En **Taller de planos**, sigue las láminas del motor 721-PP-012-M desde la identificación de la
 partida hasta la revisión de medidas y señales. Dentro del taller están las lecturas documentadas,
