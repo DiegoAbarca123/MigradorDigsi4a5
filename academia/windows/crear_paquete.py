@@ -29,7 +29,7 @@ def main() -> None:
         archivos = (
             "index.html", "estilos.css", "app.js", "contenido.js",
             "manual.js", "inventarios.js", "taller-planos.js", "guia-revision.js",
-            "perfiles-revision.js", "lectura-revision.js", "lectura-printout.js", "diccionario-s5.js", "sugerir-ruta.js", "recorrido-revision.js", "recorrido.js", "equivalencias-d4-d5.js", "equivalencias.js", "calculo-diferencial.js", "revision-archivos.js",
+            "perfiles-revision.js", "lectura-revision.js", "lectura-printout.js", "diccionario-s5.js", "sugerir-ruta.js", "recorrido-revision.js", "recorrido.js", "equivalencias-d4-d5.js", "equivalencias.js", "calculo-diferencial.js", "pruebas.js", "revision-archivos.js",
             "contenido-principiantes.js", "manuales.js", "referencias-manual.js",
             "capturas.js", "visor-manual.js", "validacion.js", "asistente-validacion.js", "ejemplo-validacion.js",
             "vendor/pdfjs/pdf.min.js", "vendor/pdfjs/pdf.worker.min.js", "vendor/pdfjs/LICENSE",

@@ -4,7 +4,7 @@
 // {equipo, modelo, ajustes:[{linea, direccion, nombre, valor, grupo, seccion, base, clave}], idioma, origen:"printout"}.
 // Las tablas del printout tienen columnas No. / Settings / Value / Group; se reconstruyen por la posición de cada palabra.
 
-const gruposPrintoutS4 = new Set(["All","Todos","A","B","C","D"]);
+const gruposPrintoutS4 = new Set(["All","Todos","todos","Todo","todo","A","B","C","D"]);
 
 async function lineasPrintoutS4(doc) {
   const paginas = [];
@@ -47,13 +47,21 @@ async function leerPrintoutS4Revision(datos) {
   const todas = paginas.flat();
   const inicio = todas.slice(0,60).map(l=>l.texto);
   const iMlfb = inicio.findIndex(t=>/^MLFB:/.test(t));
-  if (iMlfb<0 || !inicio.some(t=>/^Parameter-set version:/.test(t))) {
+  if (iMlfb<0 || !inicio.some(t=>/^(Parameter-set version|Versión del juego de parámetros):/.test(t))) {
     throw new Error("El PDF no parece un printout de DIGSI 4 (falta la cabecera con MLFB y versión de parámetros).");
   }
-  const tras = etiqueta=>(inicio.find(t=>t.startsWith(etiqueta+":")) || "").slice(etiqueta.length+1).trim();
+  // En inglés el valor va en la misma línea; en el printout en español, en la línea siguiente.
+  const tras = (...etiquetas)=>{
+    for (const etiqueta of etiquetas) {
+      const i = inicio.findIndex(t=>t.startsWith(etiqueta+":"));
+      if (i<0) continue;
+      return inicio[i].slice(etiqueta.length+1).trim() || (inicio[i+1] || "").trim();
+    }
+    return "";
+  };
   const modelo = tras("MLFB").replace(/\s+/g,"");
   const equipo = (inicio[iMlfb-1] || "").split("/").at(-1).trim();
-  const base = /primar/i.test(tras("Setting values in")) ? "Primary Values" : "Secondary Values";
+  const base = /primar/i.test(tras("Setting values in","Valores de ajuste en")) ? "Primary Values" : "Secondary Values";
   const ajustes = [];
   let tabla = null, seccion = "", capitulo = "", fila = null, numero = 0;
 
@@ -77,20 +85,20 @@ async function leerPrintoutS4Revision(datos) {
     for (const linea of lineasPagina) {
       const t = linea.texto;
       const cabecera = linea.palabras.map(p=>p.t);
-      if (cabecera[0]==="No." && (cabecera.includes("Value") || cabecera.includes("Scope") || cabecera.includes("Valor"))) {
+      if (/^(No\.|Nº|N°|No)$/.test(cabecera[0]) && (cabecera.includes("Value") || cabecera.includes("Scope") || cabecera.includes("Valor"))) {
         cerrarFila();
         const x = nombre=>linea.palabras.find(p=>p.t===nombre)?.x;
         tabla = {grupoX:x("Group") ?? x("Grupo") ?? Infinity,valorX:Infinity,conGrupo:cabecera.includes("Group") || cabecera.includes("Grupo"),
           valorCabecera:x("Value") ?? x("Scope") ?? x("Valor"),filas:[]};
         continue;
       }
-      if (/^Group .*; ?Group /.test(t)) { cerrarFila(); seccion = t.replace(/^Group /,"").replace(/; ?Group /," → "); tabla = null; continue; }
+      if (/^(Group|Grupo) .*; ?(Group|Grupo) /.test(t)) { cerrarFila(); seccion = t.replace(/^(Group|Grupo) /,"").replace(/; ?(Group|Grupo) /," → "); tabla = null; continue; }
       // Título numerado ("7.3 Group …", "9 Settings groups"): cierra la tabla; sus líneas partidas se ignoran hasta la próxima cabecera.
       if (/^\d{1,2}(\.\d+)*$/.test(cabecera[0]) && linea.palabras[0].x<100) {
         cerrarFila(); tabla = null;
         const resto = cabecera.slice(1).join(" ");
         if (!cabecera[0].includes(".")) capitulo = resto;
-        if (/^Group .*; ?Group /.test(resto)) seccion = resto.replace(/^Group /,"").replace(/; ?Group /," → ");
+        if (/^(Group|Grupo) .*; ?(Group|Grupo) /.test(resto)) seccion = resto.replace(/^(Group|Grupo) /,"").replace(/; ?(Group|Grupo) /," → ");
         continue;
       }
       if (!tabla) continue;
@@ -99,7 +107,7 @@ async function leerPrintoutS4Revision(datos) {
       let grupo = "";
       const ultima = palabras.at(-1);
       if (tabla.conGrupo && ultima && gruposPrintoutS4.has(ultima.t) && ultima.x >= tabla.grupoX-25) {
-        grupo = /^(All|Todos)$/.test(ultima.t) ? "" : ultima.t;
+        grupo = /^(All|todos?)$/i.test(ultima.t) ? "" : ultima.t;
         palabras.pop();
       }
       if (dir) {

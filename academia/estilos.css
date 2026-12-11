@@ -131,3 +131,6 @@
 .grafico-diferencial figcaption{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:.9rem}
 .ley::before{content:"";display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
 .ley.c-s4::before{border-color:#8a6d3b;border-top-style:dashed}.ley.c-s5::before{border-color:#178477}.ley.c-actual::before{border-color:#33408f;border-top-style:dotted}.ley.falla::before{border-color:#b0b6be;border-top-width:1px;border-top-style:dashed}
+
+.ok-dif{color:#13745e}.no-dif{color:#b3261e}#memoria-diferencial{border-top:4px solid var(--azul)}.firmas-memoria p{border-top:1px solid var(--linea);padding-top:8px}
+@media print{body.imprimir-memoria main>:not(#resultado-diferencial),body.imprimir-memoria #resultado-diferencial>:not(#memoria-diferencial){display:none}body.imprimir-memoria #resultado-diferencial{border:0;padding:0}}

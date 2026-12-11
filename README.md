@@ -41,6 +41,15 @@ Slope 1 y 2) con las reglas de las notas de ajuste del manual: rango del cambiad
 posición y las condiciones para usar umbral 0,3. Dibuja la curva del 7UT6x llevada a los mismos ejes (SIPROTEC 4
 estabiliza con la suma de corrientes, SIPROTEC 5 con la mayor) y, si se ingresan, los valores que ya tiene el archivo
 de DIGSI 5. Es la recomendación general del manual; el estudio de protecciones manda.
+La calculadora puede leer los valores del CSV o printout de DIGSI 4 (también printouts en español) y del TEA-X o
+printout de DIGSI 5, y anota de dónde salió cada dato. Comprueba la curva propuesta con criterios numéricos (estabilidad
+ante falla externa con el error de los TC y el cambiador, saturación según el ALF, sensibilidad ante falla interna) y
+arma una memoria de cálculo imprimible con datos, fórmulas, comprobaciones, conclusión y espacio para firmas.
+**Probar el equipo homologado** ordena las pruebas después de revisar el archivo: preparación, prueba sin riesgo en
+SIPROTEC DigitalTwin (archivo SIM exportado de DIGSI 5), seguridad y pruebas con maleta OMICRON CMC 500 en Test Universe,
+y registro final. Marca qué partes puede hacer un principiante y cuáles necesitan un supervisor, y genera los puntos de
+prueba de la 87T (en × IrObj y en amperes secundarios) a partir de la calculadora de la diferencial. Los checks quedan
+en el navegador y la página se puede imprimir.
 Lo anotado queda en el navegador. Los datos de cada paso salen de `academia/generar_recorrido.py`, que resuelve las
 reglas de cada perfil contra un TEA-X de referencia y toma los nombres en español de printouts de DIGSI 5; solo guarda
 estructura y textos de Siemens, sin valores. Probado con el printout del 741-TF-003 (7UT86): 92 de 95 ajustes del
