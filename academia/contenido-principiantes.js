@@ -83,10 +83,12 @@ function archivosLegibles() {
     ["TEA-X (.teax, .xml)","DIGSI 5 → clic derecho en el dispositivo → Export → TEA-X","Academia y Migrador","Destino: ajustes de SIPROTEC 5 con rangos y pasos."],
     ["DEX de DIGSI 4 (.dex)","DIGSI 4 → exportación de dispositivo","Migrador (solo metadatos)","Identidad: MLFB, versión. Los ajustes binarios no se leen."],
     ["XRIO / XML / TXT","Software de pruebas o exportaciones","Migrador","Referencia de ajustes en formatos alternativos."],
-    ["PDF de planos, estudio o printout","Ingeniería del proyecto","Academia (se ven junto a cada ajuste)","Evidencia para el veredicto. No se leen como datos."],
+    ["Printout PDF de DIGSI 4 (impresión de ajustes)","DIGSI 4 → equipo abierto → Archivo → Imprimir (Print) → ajustes, con texto (no escaneado)","Academia","Alternativa al CSV como origen: se leen dirección, valor y grupo de cada tabla. Solo trae lo que se imprimió (por ejemplo, puede faltar la función flexible)."],
+    ["Printout PDF de DIGSI 5 (impresión del equipo)","DIGSI 5 → dispositivo → Imprimir, con la sección «Parámetros» (en español o inglés)","Academia","Alternativa al TEA-X como destino: se lee el número, el nombre y el valor de cada parámetro y se traduce a la estructura del TEA-X con un diccionario aprendido de equipos de la obra. Trae solo las funciones instanciadas, sin rangos ni pasos; lo que no se pueda traducir queda «Sin destino»."],
+    ["PDF de planos o estudio","Ingeniería del proyecto","Academia (se ven junto a cada ajuste)","Evidencia para el veredicto. No se leen como datos."],
     ["DXF / DWG","CAD de ingeniería","Migrador","Planos en formato CAD."],
     ["Imágenes (fotos de placas, capturas)","Terreno o pantalla","Migrador con IA","Lectura asistida de placas o pantallas; siempre se revisa a mano."],
-    ["Proyecto DIGSI 5 (.dig5, archivo)","DIGSI 5","Nadie","Formato cerrado: exporta un TEA-X."],
+    ["Proyecto DIGSI 5 (.dp5v110 y carpeta System/PEData.plf)","DIGSI 5","Nadie","Base de datos cerrada: los valores de ajuste no se pueden extraer. Exporta un TEA-X o imprime el printout. Sus Logs (.log) sí se leen como texto: muestran desde qué TEA-X se creó y qué se cambió a mano."],
     ["SCD / ICD / IID","Ingeniería IEC 61850","Nadie (como datos)","Se revisan en la herramienta IEC 61850."],
   ];
   main.innerHTML = intro("Referencia","Qué archivos se pueden leer",
@@ -99,7 +101,7 @@ function archivosLegibles() {
     <li>Exporta el TEA-X de <strong>un solo dispositivo</strong>. Un proyecto completo pesa mucho y mezcla equipos.</li>
     <li>Nombra los archivos con TAG y fecha, por ejemplo <code>721-PP-012-M_2026-12-09.csv</code>.</li>
     <li>Nunca valides contra el mismo archivo que se usó como plantilla: compara siempre contra el origen.</li></ul>
-    <div class="acciones"><a class="btn" href="#mis-archivos">Validar un archivo migrado →</a></div></section>`;
+    <div class="acciones"><a class="btn" href="#recorrido">Revisar un equipo paso a paso →</a></div></section>`;
 }
 
 function manualMigracion() {
@@ -110,7 +112,7 @@ function manualMigracion() {
     ["Traslada las funciones","Para cada dirección S4, ubica función, etapa y ajuste en S5. Convierte unidades y desactiva con Mode = Off lo que estaba en ∞.",["sj62-tabla","sk82-50-51","sk82-umbral","sk82-modo","sk82-49"],"#ruta/mapeo"],
     ["Señales y lógica","Rehace la matriz en Information routing y revisa el CFC importado.",["d4-matriz","d5-routing","d5-routing-bo","d5-cfc-d4"],"#ruta/senales"],
     ["Importa y comprueba","Importa el TEA-X en una copia, revisa la consistencia y compara dispositivos.",["teax-importar","d5-modo-edicion","d5-consistencia","d5-comparar","d5-comparar-menu"],"#ruta/validacion"],
-    ["Valida y prueba","Usa el asistente de validación, firma con un segundo revisor y prueba con inyección.",["d5-secuencias","op-secundarias","op-primarias"],"#mis-archivos"],
+    ["Valida y prueba","Usa el asistente de validación, firma con un segundo revisor y prueba con inyección.",["d5-secuencias","op-secundarias","op-primarias"],"#recorrido"],
   ];
   main.innerHTML = intro("Material de consulta","Manual de migración",
     "El proceso completo en siete fases. Cada fase indica qué hacer, qué lección la explica y dónde está en el manual oficial (la página exacta, con la zona marcada). Carga los manuales una vez en «Mis manuales».") +

@@ -3,8 +3,8 @@
 const main = document.querySelector("main");
 const paginas = {inicio:"Inicio", ruta:"Ruta de aprendizaje", glosario:"Glosario", casos:"Casos guiados",
   manual:"Manual de migración", "buenas-practicas":"Guía de buenas prácticas", planos:"Taller de planos",
-  "revisar-entrega":"Revisar una entrega", "mis-archivos":"Validar un archivo migrado",
-  archivos:"Qué archivos se pueden leer", manuales:"Mis manuales",
+  "revisar-entrega":"Revisar una entrega", "mis-archivos":"Comparación automática (opcional)", recorrido:"Revisar un equipo paso a paso",
+  archivos:"Qué archivos se pueden leer", equivalencias:"Lo que cambia de DIGSI 4 a DIGSI 5", diferencial:"Calcular la diferencial 7UT6x → 7UT8x", manuales:"Mis manuales",
   simulador:"Laboratorio de TC", revision:"Lista de revisión", fuentes:"Fuentes"};
 const clave = "academia-digsi-avance-v1";
 let estado = {completados:[], revision:[]};
@@ -345,7 +345,7 @@ function navegar() {
   if (pagina === "ruta" || pagina === "casos") material(pagina,id);
   else ({
     inicio,glosario:diccionario,manual:manualMigracion,"buenas-practicas":guiaBuenasPracticas,
-    planos:tallerPlanos,"revisar-entrega":revisarEntrega,"mis-archivos":revisarArchivosPropios,archivos:archivosLegibles,manuales:misManuales,
+    planos:tallerPlanos,"revisar-entrega":revisarEntrega,"mis-archivos":revisarArchivosPropios,recorrido:revisarPasoAPaso,archivos:archivosLegibles,equivalencias:paginaEquivalencias,diferencial:paginaDiferencial,manuales:misManuales,
     simulador:laboratorio,revision:checklist,fuentes:bibliografia
   })[pagina]();
   progreso();

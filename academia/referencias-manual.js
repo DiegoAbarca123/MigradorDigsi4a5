@@ -430,5 +430,343 @@ const referenciasManual = {
   "pie": "7SK82: protección térmica 49 (réplica térmica del motor).",
   "ancla": "Thermal overload protection, 3-phase - advanced",
   "medida": "medida"
+ },
+ "sj80-tc": {
+  "manual": "sj80",
+  "pagina": 42,
+  "caja": [
+   0.04,
+   0.073,
+   0.92,
+   0.3
+  ],
+  "pie": "7SJ80: direcciones 0204/0205 = corriente nominal primaria y secundaria del TC de fases.",
+  "ancla": "At addresses 204 CT PRIMARY",
+  "medida": "medida"
+ },
+ "sj80-tp": {
+  "manual": "sj80",
+  "pagina": 40,
+  "caja": [
+   0.04,
+   0.625,
+   0.92,
+   0.3
+  ],
+  "pie": "7SJ80: dirección 0213 = cómo están conectados los TP.",
+  "ancla": "Address 213 specifies how the voltage",
+  "medida": "medida"
+ },
+ "sj80-tabla": {
+  "manual": "sj80",
+  "pagina": 44,
+  "caja": [
+   0.04,
+   0.126,
+   0.92,
+   0.45
+  ],
+  "pie": "7SJ80: tabla de Power System Data 1 con rango y valor por defecto de cada dirección.",
+  "ancla": "^Addr.$",
+  "medida": "medida"
+ },
+ "sj80-grupos": {
+  "manual": "sj80",
+  "pagina": 49,
+  "caja": [
+   0.04,
+   0.563,
+   0.92,
+   0.3
+  ],
+  "pie": "7SJ80: si no se usa el cambio de grupo, el grupo A es el que actúa.",
+  "ancla": "Group A is the default",
+  "medida": "medida"
+ },
+ "ut6-topologia": {
+  "manual": "ut6",
+  "pagina": 40,
+  "caja": [
+   0.04,
+   0.463,
+   0.92,
+   0.4
+  ],
+  "pie": "7UT6x: topología del objeto protegido (lados, puntos de medida). Se define antes que los TC.",
+  "ancla": "Topology of the Protected Object",
+  "medida": "medida"
+ },
+ "ut6-grupo-vectorial": {
+  "manual": "ut6",
+  "pagina": 57,
+  "caja": [
+   0.04,
+   0.446,
+   0.92,
+   0.3
+  ],
+  "pie": "7UT6x: conexión y grupo vectorial de cada lado (direcciones 324/325…).",
+  "ancla": "VECTOR GRP S2 (address 325)",
+  "medida": "medida"
+ },
+ "ut6-tc": {
+  "manual": "ut6",
+  "pagina": 61,
+  "caja": [
+   0.04,
+   0.222,
+   0.92,
+   0.3
+  ],
+  "pie": "7UT6x: 512/513 = corriente nominal primaria y secundaria del TC de cada punto de medida.",
+  "ancla": "In address 512 IN-PRI CT M1",
+  "medida": "medida"
+ },
+ "ut6-tabla": {
+  "manual": "ut6",
+  "pagina": 81,
+  "caja": [
+   0.04,
+   0.476,
+   0.92,
+   0.4
+  ],
+  "pie": "7UT6x: tabla de Power System Data 1 con los TC de cada punto de medida.",
+  "ancla": "IN-PRI CT M1",
+  "medida": "medida"
+ },
+ "ut6-diferencial": {
+  "manual": "ut6",
+  "pagina": 117,
+  "caja": [
+   0.04,
+   0.209,
+   0.92,
+   0.35
+  ],
+  "pie": "7UT6x: 1221 I-DIFF> = umbral de la diferencial, referido a la corriente nominal del objeto.",
+  "ancla": "I-DIFF> (address 1221) is the pickup value",
+  "medida": "medida"
+ },
+ "ut6-grupos": {
+  "manual": "ut6",
+  "pagina": 85,
+  "caja": [
+   0.04,
+   0.255,
+   0.92,
+   0.3
+  ],
+  "pie": "7UT6x: si no se usa el cambio de grupo, el grupo A es el que actúa.",
+  "ancla": "Group A is the default",
+  "medida": "medida"
+ },
+ "sx800-tc": {
+  "manual": "sx800",
+  "pagina": 379,
+  "caja": [
+   0.04,
+   0.231,
+   0.92,
+   0.25
+  ],
+  "pie": "7SX800: Power-system data → CT 3-phase: corriente nominal secundaria (1 A o 5 A).",
+  "ancla": "Parameter: Rated secondary current",
+  "medida": "medida"
+ },
+ "sx800-tabla": {
+  "manual": "sx800",
+  "pagina": 392,
+  "caja": [
+   0.04,
+   0.053,
+   0.92,
+   0.25
+  ],
+  "pie": "7SX800: tabla de datos del TC trifásico (primario y secundario).",
+  "ancla": "^Addr.$",
+  "medida": "medida"
+ },
+ "sx800-modo": {
+  "manual": "sx800",
+  "pagina": 58,
+  "caja": [
+   0.04,
+   0.664,
+   0.92,
+   0.3
+  ],
+  "pie": "7SX800: cada función o etapa tiene Mode = On, Off o Test. Off equivale a «no usar».",
+  "ancla": "function mode to On, Off, Test",
+  "medida": "medida"
+ },
+ "sx800-50-51": {
+  "manual": "sx800",
+  "pagina": 404,
+  "caja": [
+   0.04,
+   0.096,
+   0.92,
+   0.35
+  ],
+  "pie": "7SX800: sobrecorriente de fases (50/51), descripción de la función.",
+  "ancla": "Overview of Functions",
+  "medida": "medida"
+ },
+ "sx800-umbral": {
+  "manual": "sx800",
+  "pagina": 414,
+  "caja": [
+   0.04,
+   0.47,
+   0.92,
+   0.35
+  ],
+  "pie": "7SX800: cómo se ajustan Threshold (umbral) y Operate delay (retardo) de una etapa.",
+  "ancla": "Parameter: Threshold, Operate delay",
+  "medida": "medida"
+ },
+ "sj82-tc": {
+  "manual": "sj82",
+  "pagina": 548,
+  "caja": [
+   0.04,
+   0.54,
+   0.92,
+   0.25
+  ],
+  "pie": "7SJ85: Power-system data → CT 3-phase: corriente nominal secundaria (1 A o 5 A).",
+  "ancla": "Parameter: Rated secondary current",
+  "medida": "medida"
+ },
+ "sj82-tabla": {
+  "manual": "sj82",
+  "pagina": 561,
+  "caja": [
+   0.04,
+   0.053,
+   0.92,
+   0.2
+  ],
+  "pie": "7SJ85: tabla de datos del TC trifásico (primario y secundario).",
+  "ancla": "^Addr.$",
+  "medida": "medida"
+ },
+ "sj82-modo": {
+  "manual": "sj82",
+  "pagina": 65,
+  "caja": [
+   0.04,
+   0.664,
+   0.92,
+   0.3
+  ],
+  "pie": "7SJ85: cada función o etapa tiene Mode = On, Off o Test. Off equivale a «no usar».",
+  "ancla": "function mode to On, Off, Test",
+  "medida": "medida"
+ },
+ "sj82-50-51": {
+  "manual": "sj82",
+  "pagina": 572,
+  "caja": [
+   0.04,
+   0.096,
+   0.92,
+   0.35
+  ],
+  "pie": "7SJ85: sobrecorriente de fases (50/51), descripción de la función.",
+  "ancla": "Overview of Functions",
+  "medida": "medida"
+ },
+ "sj82-umbral": {
+  "manual": "sj82",
+  "pagina": 582,
+  "caja": [
+   0.04,
+   0.47,
+   0.92,
+   0.35
+  ],
+  "pie": "7SJ85: cómo se ajustan Threshold (umbral) y Operate delay (retardo) de una etapa.",
+  "ancla": "Parameter: Threshold, Operate delay",
+  "medida": "medida"
+ },
+ "ut8-tc": {
+  "manual": "ut8",
+  "pagina": 601,
+  "caja": [
+   0.04,
+   0.682,
+   0.92,
+   0.25
+  ],
+  "pie": "7UT8x: Power-system data → CT 3-phase: corriente nominal secundaria (1 A o 5 A).",
+  "ancla": "Parameter: Rated secondary current",
+  "medida": "medida"
+ },
+ "ut8-tabla": {
+  "manual": "ut8",
+  "pagina": 611,
+  "caja": [
+   0.04,
+   0.846,
+   0.92,
+   0.12
+  ],
+  "pie": "7UT8x: tabla de datos del TC trifásico (primario y secundario).",
+  "ancla": "_:8881:101",
+  "medida": "medida"
+ },
+ "ut8-grupo-vectorial": {
+  "manual": "ut8",
+  "pagina": 333,
+  "caja": [
+   0.04,
+   0.732,
+   0.92,
+   0.248
+  ],
+  "pie": "7UT8x: grupo vectorial del lado del transformador (Vector group numeral).",
+  "ancla": "Parameter: Vector group numeral",
+  "medida": "medida"
+ },
+ "ut8-modo": {
+  "manual": "ut8",
+  "pagina": 75,
+  "caja": [
+   0.04,
+   0.664,
+   0.92,
+   0.3
+  ],
+  "pie": "7UT8x: cada función o etapa tiene Mode = On, Off o Test. Off equivale a «no usar».",
+  "ancla": "function mode to On, Off, Test",
+  "medida": "medida"
+ },
+ "ut8-diferencial": {
+  "manual": "ut8",
+  "pagina": 674,
+  "caja": [
+   0.04,
+   0.02,
+   0.92,
+   0.35
+  ],
+  "pie": "7UT8x: protección diferencial de transformador (87T), descripción de la función.",
+  "ancla": "Transformer differential protection",
+  "medida": "medida"
+ },
+ "ut8-umbral": {
+  "manual": "ut8",
+  "pagina": 721,
+  "caja": [
+   0.04,
+   0.564,
+   0.92,
+   0.35
+  ],
+  "pie": "7UT8x: Threshold de la etapa I-DIFF, en I/IrObj (como 1221 I-DIFF> del 7UT6x).",
+  "ancla": "Setting the Characteristic Curve",
+  "medida": "medida"
  }
 };

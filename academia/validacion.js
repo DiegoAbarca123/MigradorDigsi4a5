@@ -13,7 +13,7 @@ const estadosAutomaticos = {
   rango: "Fuera de rango",
   funcional: "Equivalencia funcional",
   noAplica: "No aplica en el origen",
-  sinDato: "Sin dato en el CSV",
+  sinDato: "Sin dato en el origen",
   sinDestino: "Campo no encontrado en el TEA-X",
   revisar: "Revisar manualmente",
 };
@@ -55,6 +55,7 @@ function modeloS4Validacion(s4) {
   for (const a of s4.ajustes) {
     let [valor,unidad] = normalizarValorS4(a.valor);
     if (traducir && !unidad && Object.hasOwn(aliasRevisionS4.valor || {},valor)) valor = aliasRevisionS4.valor[valor];
+    if (traducir && unidad && Object.hasOwn(aliasRevisionS4.unidad || {},unidad)) unidad = aliasRevisionS4.unidad[unidad];
     const direccion = /^Flx/i.test(a.direccion) ? a.clave : a.direccion;
     params.push({direccion,base:direccion.replace(/[A-Z]$/,"").replace(/^0+/,"") || "0",valor,unidad,grupo:a.grupo,crudo:a.valor,ajuste:a});
   }
@@ -215,6 +216,17 @@ function aplicarReglaValidacion(regla, v) {
   throw new Error("regla desconocida: "+regla);
 }
 
+// TC de tierra: 7SJ 0217/0218; 7UT el transformador anexo IXn (07n2/07n3) que 0424 asigna a la tierra (24xx).
+function tcTierraValidacion(s4) {
+  if (s4.param("0217") || !s4.param("0712")) return ["0217","0218","TC de tierra"];
+  const n = (s4.value("0424") || "").match(/IX\s*([123])/i)?.[1] || "1";
+  return [`07${n}2`,`07${n}3`,`TC de tierra IX${n}`];
+}
+
+function esTierraValidacion(d, s4) {
+  return tierraS4.test(d) || (/^24\d\d$/.test(d) && !!s4.param("0712"));
+}
+
 function factorPrimarioValidacion(origen, unidad, s4, ajuste="") {
   if (!["A","V"].includes(unidad) || origen.startsWith("lit:") || origen.startsWith("plano:") || ajuste.startsWith("Rated")) return [1,""];
   const dirs = (origen.match(/\b\d{4}\b/g) || []).filter(d=>s4.param(d)).map(d=>d.replace(/^0+/,""));
@@ -227,7 +239,10 @@ function factorPrimarioValidacion(origen, unidad, s4, ajuste="") {
   };
   try {
     if (unidad==="A" && unidades.has("A")) {
-      if (dirs.some(d=>tierraS4.test(d))) return [f("0217")/f("0218"),`× ${s4.value("0217")}/${s4.value("0218")} (TC de tierra)`];
+      if (dirs.some(d=>esTierraValidacion(d,s4))) {
+        const [p,sec,nombre] = tcTierraValidacion(s4);
+        return [f(p)/f(sec),`× ${s4.value(p)}/${s4.value(sec)} (${nombre})`];
+      }
       return [f("0204")/f("0205"),`× ${s4.value("0204")}/${s4.value("0205")} (TC de fases)`];
     }
     if (unidad==="V" && unidades.has("V")) {
@@ -253,7 +268,7 @@ function esperadoValidacion(fila, s4, modo, unidad, perfil) {
     const p = s4.param(origen);
     valorOrigen = `${p.valor} ${p.unidad}`;
   }
-  if (valorOrigen===null) return {estado:"sinDato",detalle:fuente==="plano" ? "La regla toma el dato de los planos." : "El CSV no trae este dato ("+fuente+").",origen:""};
+  if (valorOrigen===null) return {estado:"sinDato",detalle:fuente==="plano" ? "La regla toma el dato de los planos." : "El archivo de DIGSI 4 (CSV o printout) no trae este dato ("+fuente+").",origen:""};
   let valor;
   try { valor = aplicarReglaValidacion(regla,valorOrigen); }
   catch (e) { return {estado:"revisar",detalle:e.message,origen:valorOrigen}; }
@@ -342,6 +357,9 @@ function compararValidacion(esperado, destino) {
   if (!destino) return "sinDestino";
   const obs = destino.valor, e = esperado.valor;
   if (mismoValorValidacion(e,obs) || (destino.valorTexto && mismoValorValidacion(e,destino.valorTexto))) return "coincide";
+  // El printout de DIGSI 5 redondea al mostrar (9,24 A): basta con caer dentro de la última cifra.
+  if (destino.resolucion && Number.isFinite(Number(e)) && Number.isFinite(Number(obs)) && e.trim()!=="" &&
+      Math.abs(Number(e)-Number(obs)) < destino.resolucion*(1-1e-9)) return "coincide";
   if (e==="MAX" && destino.meta.maxValue && mismoValorValidacion(destino.meta.maxValue,obs)) return "coincide";
   const [x,y] = [Number(e),Number(obs)];
   if (e.trim()!=="" && obs.trim()!=="" && Number.isFinite(x) && Number.isFinite(y)) {
@@ -373,7 +391,7 @@ function refinarSelectorValidacion(tipo, origen, ajustes, perfil) {
 
 function validarEntrega(s4csv, s5, perfil) {
   const s4 = modeloS4Validacion(s4csv);
-  const {modo,evidencia} = modoValoresTeax(s5.ajustes);
+  const {modo,evidencia} = s5.modo ? {modo:s5.modo,evidencia:"según el printout de DIGSI 5, Ajustes del equipo → Modo"} : modoValoresTeax(s5.ajustes);
   const filas = [];
   for (const fila of perfilesRevision[perfil]?.reglas || []) {
     const [direcciones,origen,regla,tipoPerfil,bloque,ajuste,n] = fila;

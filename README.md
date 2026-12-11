@@ -19,14 +19,67 @@ La **Guía de buenas prácticas** cubre la preparación, equivalencias, auditor�
 En **Revisar una entrega** encuentras las rutas para leer ajustes y señales en DIGSI 4, DIGSI 5,
 planos y estudio de protecciones. Puedes practicar con evidencias del 721-PP-012-M y descargar
 una plantilla CSV para documentar tus propias revisiones.
-En **Validar un archivo migrado** un asistente de ocho etapas guía la validación de un TEA-X contra el
-CSV de DIGSI 4: evidencias, identidad, bases de medida (TC/TP), ajuste por ajuste, funciones sin destino,
+En **Revisar un equipo paso a paso** la revisión de un equipo homologado se hace a mano, con DIGSI 4 y DIGSI 5
+abiertos: el recorrido va parámetro por parámetro y dice qué es (en palabras simples), dónde abrirlo en DIGSI 4
+(cuadro y dirección, parámetros adicionales), dónde está en DIGSI 5 (grupo de funciones → función → etapa → ajuste,
+en español y en inglés, con su número `_:bloque:ajuste`, rango y opciones) y cómo compararlo. Cada paso trae visuales: un esquema de las pantallas de DIGSI 4 y DIGSI 5 con
+los clics numerados y la fila a revisar resaltada, y botones que abren el manual oficial de cada equipo en la página
+exacta del parámetro con la zona marcada (en DIGSI 4, 545 de 551 direcciones; en DIGSI 5, 315 de 501 ajustes, en sus
+notas de ajuste o en la tabla «Settings»; `academia/ubicar_en_manual.py`, con `--manuales` en el generador). Con el valor que anotas
+de DIGSI 4 calcula lo que deberías ver en DIGSI 5 (kV↔V, MVA↔VA, ∞ → etapa en Off, textos de listas). Tú decides
+cada resultado (coincide, distinto, no aplica, no lo encuentro) y al final sale un CSV y un informe imprimible con firmas.
+**Lo que cambia de DIGSI 4 a DIGSI 5** es un diccionario de unos 35 conceptos de DIGSI 4 que no tienen un ajuste
+con el mismo nombre en DIGSI 5: capacidad de función, ∞, parámetros adicionales, grupos A–D, puntos de medida 7UT,
+cierre manual, inrush, cold load, FFM, funciones flexibles, 0250A y otros. Para cada uno dice qué significa, qué lo
+reemplaza, qué revisar y su estado (confirmado, deducido o sin equivalente directo), con botones al manual oficial en
+la página donde está escrito. Los conceptos que aparecen en el equipo de referencia de cada perfil se agregan también
+como pasos del recorrido («Lo que cambia de DIGSI 4 a DIGSI 5»). Lo genera `academia/generar_equivalencias.py`, que
+mide cada página en los PDF y falla si una frase de referencia no está:
+`.venv\Scripts\python academia\generar_equivalencias.py "Información Proyecto\Manuales pedidos por Claude"`.
+**Calcular la diferencial 7UT** calcula la característica de la 87T para el 7UT8x (Threshold, Intersection 1 y 2,
+Slope 1 y 2) con las reglas de las notas de ajuste del manual: rango del cambiador de tomas, si DIGSI 5 sigue su
+posición y las condiciones para usar umbral 0,3. Dibuja la curva del 7UT6x llevada a los mismos ejes (SIPROTEC 4
+estabiliza con la suma de corrientes, SIPROTEC 5 con la mayor) y, si se ingresan, los valores que ya tiene el archivo
+de DIGSI 5. Es la recomendación general del manual; el estudio de protecciones manda.
+Lo anotado queda en el navegador. Los datos de cada paso salen de `academia/generar_recorrido.py`, que resuelve las
+reglas de cada perfil contra un TEA-X de referencia y toma los nombres en español de printouts de DIGSI 5; solo guarda
+estructura y textos de Siemens, sin valores. Probado con el printout del 741-TF-003 (7UT86): 92 de 95 ajustes del
+recorrido están en ese equipo (19 en otro lado del transformador, cosa que el paso advierte; 3 funciones no las usa).
+La **Comparación automática (opcional)** es el asistente de ocho etapas que compara un TEA-X contra el
+CSV (o el printout PDF) de DIGSI 4: evidencias, identidad, bases de medida (TC/TP), ajuste por ajuste, funciones sin destino,
 señales y lógica, comprobaciones dentro de DIGSI 5 e informe firmado por dos personas. La comparación
 automática ([`academia/validacion.js`](academia/validacion.js)) aplica las mismas reglas que el migrador en Python
 (`tests/test_paridad_academia.py` lo comprueba con Node) y propone un estado por regla: coincide, coincide al paso,
 difiere, fuera de rango, equivalencia funcional, no aplica o revisar. El veredicto sigue siendo humano. La sesión
 se guarda en el navegador y se exporta a CSV o a un informe imprimible. **Qué archivos se pueden leer**
 resume cada formato y qué herramienta lo abre.
+En la etapa 1 hay un **ejemplo para practicar** que se carga con un clic: el CSV del motor 721-PP-012-M con
+el TEA-X migrado (sin diferencias) o con el TEA-X de otra revisión (con diferencias reales). Se genera con
+`academia/generar_ejemplo_validacion.py <carpeta del caso>`, que quita el bloque «Extensions» de los TEA-X
+(la Academia no lo usa) y los guarda comprimidos en `academia/ejemplo-validacion.js` (~0,5 MB).
+Si no tienes el CSV, el origen puede ser el **printout PDF de DIGSI 4** (impresión de ajustes con texto, como
+los de los antecedentes de cada homologación). [`academia/lectura-printout.js`](academia/lectura-printout.js)
+reconstruye las tablas «No. / Settings / Value / Group» por la posición de cada palabra con pdf.js, quita la
+cabecera y el pie de página y traduce los textos en español con `mappings/digsi4_textos_es.csv`. Con el printout
+del 721-PP-012-M la validación da lo mismo que con el CSV, salvo los ajustes de la función flexible, que ese
+printout no imprime y quedan «Sin dato en el origen». Un printout de unas 170 páginas se lee en 2 a 4 segundos.
+
+Si no tienes el TEA-X, el destino puede ser el **printout PDF de DIGSI 5** (Anexo III de cada homologación).
+Su sección «Parámetros» trae el número completo de cada ajuste (el `visibleUniqueId` del TEA-X), el nombre y el
+valor en el idioma de DIGSI. [`academia/diccionario-s5.js`](academia/diccionario-s5.js) traduce número, nombres y
+valores a la estructura en inglés del TEA-X; lo genera
+[`academia/generar_diccionario_s5.py`](academia/generar_diccionario_s5.py) a partir de TEA-X de referencia y de pares
+«printout DIGSI 5 + TEA-X del mismo equipo» (no copia valores del cliente, solo estructura de Siemens y textos).
+El printout no trae rangos ni pasos, solo las funciones instanciadas, y DIGSI redondea al imprimir: la comparación
+acepta la última cifra mostrada. El proyecto DIGSI 5 (`.dp5v110`, `System/PEData.plf`) no se puede leer: es una base de
+datos cerrada; solo sus `Logs` son texto.
+
+Las direcciones de DIGSI 4 que el perfil no cubre (etapa 5) llevan una sugerencia de **dónde buscar en DIGSI 5**
+([`academia/sugerir-ruta.js`](academia/sugerir-ruta.js)). No es una regla: compara conceptos del nombre en español o
+inglés (umbral, retardo, reposición, tierra…), el tema de la función (50/51, 59, 87…), el número de lado, puesto de
+medida o etapa (I> = Definite-T 1, I>> = Definite-T 2) y el valor convertido a la unidad de DIGSI 5. Medida contra
+las reglas de los perfiles en 5 casos (319 direcciones con destino conocido): la primera opción acierta el 57 %, una
+de las tres mostradas el 75 %, y la marcada «probable» el 98 % (55 de 56).
 
 **Mis manuales** guarda en el navegador (IndexedDB) los PDF oficiales de Siemens que descargues una vez
 (enlaces en la propia página). Cada procedimiento tiene botones «Ver en el manual» que abren la página exacta

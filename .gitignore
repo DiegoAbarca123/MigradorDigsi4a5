@@ -10,3 +10,6 @@ tmp/
 # Capturas propias de DIGSI y manuales de Siemens: no se versionan
 academia/capturas/
 *.pdf.local
+
+# Información del proyecto del cliente (planos, respaldos, homologaciones): nunca al repositorio
+Información Proyecto/

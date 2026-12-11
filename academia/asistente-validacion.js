@@ -9,13 +9,13 @@ const etapasValidacion = [
   {id:"evidencias", titulo:"Reúne las evidencias",
     objetivo:"Tener en la mesa todo lo necesario antes de empezar. Validar sin el origen es imposible: solo se puede comparar contra algo.",
     pasos:[
-      "<strong>Origen (DIGSI 4):</strong> en DIGSI 4 Manager, clic derecho sobre el equipo → <em>Export device</em>. Elige el formato <strong>CSV</strong>. Es un texto con todas las direcciones (0204, 1202…) y sus valores.",
+      "<strong>Origen (DIGSI 4):</strong> en DIGSI 4 Manager, clic derecho sobre el equipo → <em>Export device</em>. Elige el formato <strong>CSV</strong>. Es un texto con todas las direcciones (0204, 1202…) y sus valores. Si solo tienes el <strong>printout PDF de DIGSI 4</strong> (por ejemplo, en los antecedentes de la homologación), también sirve: la Academia lee sus tablas de ajustes.",
       "<strong>Destino (DIGSI 5):</strong> en el proyecto, clic derecho sobre el dispositivo migrado → <em>Export</em> → <strong>TEA-X</strong>. Exporta <strong>un solo dispositivo</strong>. El TEA-X es un XML con todos los ajustes de SIPROTEC 5.",
       "<strong>Ingeniería:</strong> unifilar y trifilar de la partida, estudio de protecciones (tabla de ajustes y curvas) y, si existe, el printout de DIGSI 5 o el informe de homologación.",
       "Anota en un papel o en la nota de abajo: TAG del equipo, revisión de cada plano y fecha del estudio. Sin versión, una evidencia no sirve.",
     ],
     refs:["d4-exportar-menu","d4-exportar","teax-exportar","teax-exportar-figura"],
-    checklist:["Tengo el CSV exportado desde DIGSI 4 del equipo correcto","Tengo el TEA-X de un único dispositivo exportado desde DIGSI 5","Tengo planos y estudio con su revisión anotada","Trabajo sobre una copia, no sobre el proyecto que va al equipo"]},
+    checklist:["Tengo el CSV o el printout PDF de DIGSI 4 del equipo correcto","Tengo el TEA-X de un único dispositivo exportado desde DIGSI 5","Tengo planos y estudio con su revisión anotada","Trabajo sobre una copia, no sobre el proyecto que va al equipo"]},
   {id:"identidad", titulo:"Comprueba la identidad",
     objetivo:"Asegurar que comparas el equipo correcto con su reemplazo correcto. Un 7SJ62 de otra celda puede tener ajustes parecidos y llevarte a aprobar algo equivocado.",
     pasos:[
@@ -122,7 +122,7 @@ function etiquetaEstado(estado) {
 
 function revisarArchivosPropios() {
   const actual = Math.min(Math.max(Number(sesionValidacion.etapa) || 0,0),etapasValidacion.length-1);
-  main.innerHTML = intro("Procedimiento guiado","Validar un archivo migrado",
+  main.innerHTML = intro("Opcional","Comparación automática de archivos",
     "Ocho etapas para comprobar un TEA-X de DIGSI 5 contra la exportación de DIGSI 4, aunque nunca hayas trabajado con protecciones. Cada paso indica qué leer y dónde está en el manual. Los archivos se procesan solo en este navegador.") +
     `<nav class="etapas-validacion" aria-label="Etapas de la validación"><ol>${etapasValidacion.map((e,i)=>`<li><button type="button" data-etapa="${i}">
       <span class="num">${i+1}</span><span>${e.titulo}</span><span class="hecho" data-etapa-hecha="${i}"></span></button></li>`).join("")}</ol></nav>
@@ -148,6 +148,25 @@ function pintarAvanceEtapas() {
   });
 }
 
+// Páginas del manual propias de cada pareja de equipos. Sin entrega cargada se muestran las del caso motor.
+const refsEquipoValidacion = {
+  motor: {identidad:["sj62-grupos"], bases:["sj62-tc","sj62-tp","sj62-tabla","sk82-tc","sk82-tc-ejemplo"],
+    ajustes:["sk82-umbral","sk82-modo","sk82-50-51","sk82-49"], "sin-destino":["sk82-modo"]},
+  alimentador: {identidad:["sj62-grupos"], bases:["sj62-tc","sj62-tp","sj62-tabla","sj82-tc","sj82-tabla"],
+    ajustes:["sj82-umbral","sj82-modo","sj82-50-51"], "sin-destino":["sj82-modo"]},
+  compacto: {identidad:["sj80-grupos"], bases:["sj80-tc","sj80-tp","sj80-tabla","sx800-tc","sx800-tabla"],
+    ajustes:["sx800-umbral","sx800-modo","sx800-50-51"], "sin-destino":["sx800-modo"]},
+  transformador: {identidad:["ut6-grupos"], bases:["ut6-topologia","ut6-tc","ut6-tabla","ut6-grupo-vectorial","ut8-tc","ut8-tabla","ut8-grupo-vectorial"],
+    ajustes:["ut6-diferencial","ut8-diferencial","ut8-umbral","ut8-modo"], "sin-destino":["ut8-modo"]},
+};
+
+function refsDeEtapa(e) {
+  const propios = refsEquipoValidacion[entregaCargada?.perfil]?.[e.id];
+  if (!propios) return e.refs;
+  const deEquipo = /^(sj62|sk82)-/;
+  return [...new Set([...propios,...e.refs.filter(r=>!deEquipo.test(r))])];
+}
+
 function mostrarEtapa(i,enfocar) {
   sesionValidacion.etapa = i;
   guardarSesionValidacion(sesionValidacion);
@@ -155,12 +174,17 @@ function mostrarEtapa(i,enfocar) {
   main.querySelectorAll("[data-etapa]").forEach(b=>b.toggleAttribute("aria-current",Number(b.dataset.etapa)===i));
   const contenedor = main.querySelector("#etapa-validacion");
   const checks = sesionValidacion.checks[e.id] || {};
-  const capturas = e.refs.map(capturaPropia).filter(Boolean).join("");
+  const refs = refsDeEtapa(e);
+  const capturas = refs.map(capturaPropia).filter(Boolean).join("");
+  const perfil = entregaCargada?.perfil && perfilesRevision[entregaCargada.perfil];
+  const avisoEquipo = refsEquipoValidacion.motor[e.id] ? (perfil ?
+    `Páginas de los manuales de tu entrega (${escaparTexto(perfil.nombre)}).` :
+    "Mientras no cargues una entrega, se muestran las del caso motor (7SJ62 → 7SK82).") : "";
   contenedor.innerHTML = `<section class="panel etapa" aria-labelledby="titulo-etapa">
     <span class="etiqueta">Etapa ${i+1} de ${etapasValidacion.length}</span><h2 id="titulo-etapa" tabindex="-1">${e.titulo}</h2>
     <p class="objetivo"><strong>Para qué sirve:</strong> ${e.objetivo}</p>
     <ol class="pasos-etapa">${e.pasos.map(p=>`<li>${p}</li>`).join("")}</ol>
-    ${e.refs.length ? `<h3>Dónde está en el manual</h3><p class="ayuda-archivos">Cada botón abre la página exacta con la zona marcada. Si aún no cargaste el manual, te indica cómo descargarlo (<a href="#manuales">Mis manuales</a>).</p>${botonesManual(e.refs)}` : ""}
+    ${refs.length ? `<h3>Dónde está en el manual</h3><p class="ayuda-archivos">${avisoEquipo} Cada botón abre la página exacta con la zona marcada. Si aún no cargaste el manual, te indica cómo descargarlo (<a href="#manuales">Mis manuales</a>).</p>${botonesManual(refs)}` : ""}
     ${capturas ? `<details class="tabla-desplegable"><summary>Capturas propias de DIGSI (opcionales)</summary><div class="grid dos">${capturas}</div></details>` : ""}
     </section>
     <div id="auto-etapa"></div>
@@ -188,19 +212,40 @@ function mostrarEtapa(i,enfocar) {
 }
 
 function pintarCargaEntrega(panel) {
-  panel.innerHTML = `<form id="cargar-revision-archivos" class="panel">
+  panel.innerHTML = `<section class="panel ejemplo-validacion"><h2>¿Primera vez? Practica con un ejemplo</h2>
+    <p>Carga con un clic los archivos reales del motor 721-PP-012-M (7SJ62 → 7SK82): el CSV de DIGSI 4 y uno de estos TEA-X. Recorre las 8 etapas como si fuera tu entrega.</p>
+    <div class="grid dos"><button type="button" class="btn sec ejemplo-boton" data-ejemplo="migrado"><strong>TEA-X migrado</strong><span>Debería coincidir: así luce una validación limpia.</span></button>
+    <button type="button" class="btn sec ejemplo-boton" data-ejemplo="referencia"><strong>TEA-X de otra revisión</strong><span>Tiene diferencias reales para investigar (TC de tierra, TP, umbrales).</span></button></div>
+    <p class="ayuda-archivos">Los TEA-X del ejemplo no traen el bloque interno «Extensions» de DIGSI, que la Academia no usa. Tus archivos se cargan completos.</p></section>
+    <form id="cargar-revision-archivos" class="panel">
     <h2>Carga los archivos de la entrega</h2>
     ${entregaCargada ? `<p class="respuesta ok">Entrega cargada: ${escaparTexto(entregaCargada.csv)} y ${escaparTexto(entregaCargada.teax)}. Puedes seguir a la etapa 2 o cargar otra.</p>` : ""}
     ${!entregaCargada && sesionValidacion.firma ? `<p class="nota">Hay una revisión guardada de <strong>${escaparTexto(sesionValidacion.firma.split("|")[0])}</strong> y <strong>${escaparTexto(sesionValidacion.firma.split("|")[2])}</strong>. Vuelve a seleccionar los mismos archivos para continuarla.</p>` : ""}
     <div class="grid dos">
-    <label class="control">CSV de DIGSI 4 (.csv o .txt) <input type="file" name="csv" accept=".csv,.txt" required></label>
-    <label class="control">TEA-X de DIGSI 5 (.teax o .xml) <input type="file" name="teax" accept=".teax,.xml" required></label>
+    <label class="control">DIGSI 4: CSV (.csv, .txt) o printout PDF <input type="file" name="csv" accept=".csv,.txt,.pdf,application/pdf" required></label>
+    <label class="control">DIGSI 5: TEA-X (.teax, .xml) o printout PDF <input type="file" name="teax" accept=".teax,.xml,.pdf,application/pdf" required></label>
     <label class="control">Planos, estudio o printout (PDF, opcional) <input type="file" name="planos" accept="application/pdf,.pdf" multiple></label></div>
-    <p class="ayuda-archivos">¿Qué archivos sirven? Consulta la tabla de <a href="#archivos">archivos que se pueden leer</a>. Los PDF se abren junto a cada ajuste, pero no se leen como datos.</p>
+    <p class="ayuda-archivos">¿Qué archivos sirven? Consulta la tabla de <a href="#archivos">archivos que se pueden leer</a>. Los printouts PDF de DIGSI 4 (origen) y de DIGSI 5 (destino, sección «Parámetros») se leen como datos; los demás PDF se abren junto a cada ajuste.</p>
     <div class="acciones"><button class="btn" type="submit">Preparar la validación</button></div>
     <p class="respuesta" id="estado-carga-revision" role="status" hidden></p></form>`;
   const formulario = panel.querySelector("form");
   const aviso = panel.querySelector("#estado-carga-revision");
+  panel.querySelectorAll("[data-ejemplo]").forEach(b=>b.onclick = async ()=>{
+    aviso.hidden = false;
+    aviso.classList.remove("ok");
+    aviso.textContent = "Preparando el ejemplo…";
+    try {
+      const {csv,teax} = await archivosEjemploValidacion(b.dataset.ejemplo);
+      for (const [nombre,archivo] of [["csv",csv],["teax",teax]]) {
+        const lista = new DataTransfer();
+        lista.items.add(archivo);
+        formulario.elements[nombre].files = lista.files;
+      }
+      formulario.requestSubmit();
+    } catch (error) {
+      aviso.textContent = "No se pudo cargar el ejemplo: "+(error.message || error)+". Selecciona los archivos a mano.";
+    }
+  });
   formulario.onsubmit = async evento=>{
     evento.preventDefault();
     const boton = formulario.querySelector("button");
@@ -212,16 +257,18 @@ function pintarCargaEntrega(panel) {
     boton.disabled = true;
     aviso.hidden = false;
     aviso.classList.remove("ok");
-    aviso.textContent = "Leyendo y comparando los archivos…";
+    aviso.textContent = "Leyendo y comparando los archivos… (un printout de 150 páginas tarda unos segundos)";
     try {
-      if (csv.size > 10*1024**2 || teax.size > 50*1024**2) throw new Error("El CSV debe pesar hasta 10 MB y el TEA-X hasta 50 MB. Exporta solo el dispositivo que vas a revisar.");
+      const esPdf = (await csv.slice(0,1024).text()).includes("%PDF-");
+      const esPdf5 = (await teax.slice(0,1024).text()).includes("%PDF-");
+      if (csv.size > (esPdf ? 60 : 10)*1024**2 || teax.size > (esPdf5 ? 60 : 50)*1024**2) throw new Error("El CSV debe pesar hasta 10 MB, el TEA-X hasta 50 MB y cada printout PDF hasta 60 MB. Exporta solo el dispositivo que vas a revisar.");
       const planos = [...formulario.elements.planos.files];
       for (const plano of planos) {
         if (!(await plano.slice(0,1024).text()).includes("%PDF-")) throw new Error(`${plano.name} no es un PDF.`);
       }
       const [origen,destino] = await Promise.all([csv.arrayBuffer(),teax.arrayBuffer()]);
-      const s4 = leerCsvRevision(leerTextoRevision(origen));
-      const s5 = leerTeaxRevision(leerTextoRevision(destino));
+      const s4 = esPdf ? await leerPrintoutS4Revision(origen) : leerCsvRevision(leerTextoRevision(origen));
+      const s5 = esPdf5 ? await leerPrintoutS5Revision(destino) : leerTeaxRevision(leerTextoRevision(destino));
       const perfil = perfilDeEntrega(s4,s5);
       const validacion = perfil ? validarEntrega(s4,s5,perfil) : null;
       const anterior = sesionValidacion.firma===firma ? sesionValidacion.registros || {} : {};
@@ -231,7 +278,7 @@ function pintarCargaEntrega(panel) {
       persistirEntrega();
       aviso.classList.add("ok");
       aviso.textContent = perfil ?
-        `Listo. ${s4.ajustes.length} ajustes en el CSV, ${s5.ajustes.length} en el TEA-X. Perfil ${perfilesRevision[perfil].nombre}.${Object.keys(anterior).length ? " Se recuperaron "+Object.keys(anterior).length+" filas revisadas." : ""} Sigue a la etapa 2.` :
+        `Listo. ${s4.ajustes.length} ajustes en ${s4.origen==="printout" ? "el printout ("+s4.paginas+" páginas)" : "el CSV"}, ${s5.ajustes.length} en ${s5.origen==="printout" ? "el printout de DIGSI 5 ("+s5.paginas+" páginas)" : "el TEA-X"}. Perfil ${perfilesRevision[perfil].nombre}.${Object.keys(anterior).length ? " Se recuperaron "+Object.keys(anterior).length+" filas revisadas." : ""} Sigue a la etapa 2.` :
         `Archivos leídos, pero no hay un perfil para ${s4.modelo || "este origen"} → ${s5.modelo || "este destino"}. Podrás revisar a mano; no habrá comparación automática.`;
     } catch (error) {
       aviso.textContent = error.message || "No se pudieron leer los archivos.";
@@ -241,8 +288,21 @@ function pintarCargaEntrega(panel) {
   };
 }
 
+// El ejemplo (ejemplo-validacion.js, ~0,5 MB) se carga solo cuando se pide. Sus archivos van en gzip + base64.
+async function archivosEjemploValidacion(caso) {
+  if (typeof ejemploValidacion==="undefined") await cargarScriptAcademia("ejemplo-validacion.js");
+  if (typeof DecompressionStream==="undefined") throw new Error("este navegador no puede descomprimir el ejemplo");
+  const abrir = async ({nombre,gzip})=>{
+    const bytes = Uint8Array.from(atob(gzip),c=>c.charCodeAt(0));
+    const flujo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return new File([await new Response(flujo).blob()],nombre);
+  };
+  const {csv,casos} = ejemploValidacion;
+  return {csv:await abrir(csv),teax:await abrir(casos[caso].teax)};
+}
+
 function tablaChequeos(filas) {
-  return tablaAcademia(["Comprobación","DIGSI 4 (CSV)","DIGSI 5 (TEA-X)","Resultado"],filas.map(([a,b,c,d])=>[escaparTexto(a),escaparTexto(b),escaparTexto(c),d]));
+  return tablaAcademia(["Comprobación","DIGSI 4","DIGSI 5","Resultado"],filas.map(([a,b,c,d])=>[escaparTexto(a),escaparTexto(b),escaparTexto(c),d]));
 }
 
 function pintarIdentidad(panel) {
@@ -252,7 +312,10 @@ function pintarIdentidad(panel) {
   const otros = validacion?.gruposNoComparables || [...new Set(s4.ajustes.map(a=>a.grupo).filter(g=>g && g!=="A"))];
   const gruposS5 = Math.max(0,...s5.ajustes.map(a=>a.grupos || 1));
   panel.innerHTML = `<section class="panel"><h2>Chequeo automático de identidad</h2>${tablaChequeos([
-    ["Equipo / TAG",s4.equipo || "sin TAG en el CSV",s5.nombre || "—",s4.equipo && s5.nombre && normalizarRevision(s5.nombre).includes(normalizarRevision(s4.equipo)) ? ok("Coincide") : alerta("Compara a mano")],
+    ["Archivo de origen",s4.origen==="printout" ? `Printout PDF (${s4.paginas} páginas)` : "CSV","—",s4.origen==="printout" ? alerta("Revisa los «Sin dato»") : ok("Exportación completa")],
+    ["Archivo de destino","—",s5.origen==="printout" ? `Printout PDF de DIGSI 5 (${s5.paginas} páginas, ${s5.ajustes.length} parámetros)` : "TEA-X",
+      s5.origen==="printout" ? alerta(s5.sinTraducir ? `${s5.sinTraducir} parámetros sin equivalente en inglés: revisa los «Sin destino»` : "Traducido con el diccionario: revisa los «Sin destino»") : ok("Exportación completa")],
+    ["Equipo / TAG",s4.equipo || "sin TAG en el origen",s5.nombre || "—",s4.equipo && s5.nombre && normalizarRevision(s5.nombre).includes(normalizarRevision(s4.equipo)) ? ok("Coincide") : alerta("Compara a mano")],
     ["Modelo",s4.modelo || "sin MLFB",`${s5.modelo || "—"} · versión ${s5.version || "—"}`,perfil ? ok("Perfil "+perfilesRevision[perfil].nombre) : alerta("Sin perfil: revisión manual")],
     ["Idioma de la exportación",s4.idioma==="es" ? "Español (se traduce)" : "Inglés","—",ok("Legible")],
     ["Grupos de ajustes",[...new Set(s4.ajustes.map(a=>a.grupo).filter(Boolean))].join(", ") || "sin grupos",`${gruposS5} grupo(s) por ajuste`,otros.length ? alerta("Se compara solo A ↔ 1. Revisa "+otros.join(", ")+" aparte") : ok("Solo grupo A")],
@@ -264,7 +327,7 @@ function pintarBases(panel) {
   if (!validacion) { panel.innerHTML = `<section class="panel nota"><p>Sin perfil no hay comparación automática. Usa la tabla de la etapa para leer 0202–0218 a mano.</p></section>`; return; }
   const filas = validacion.filas.filter(f=>f.direcciones.some(d=>/^0?(20[2-5]|21[378]|251)$/.test(d)));
   panel.innerHTML = `<section class="panel"><h2>Chequeo automático de bases</h2>
-    <p><strong>Base del TEA-X:</strong> ${validacion.modo==="desconocido" ? "no se pudo deducir" : "valores "+validacion.modo+"s"} <span class="muted">(${escaparTexto(validacion.evidencia)})</span>. Los ajustes del CSV de DIGSI 4 están en secundarios; si el TEA-X está en primarios, el asistente multiplica por la relación del TC o TP.</p>
+    <p><strong>Base de DIGSI 5:</strong> ${validacion.modo==="desconocido" ? "no se pudo deducir" : "valores "+validacion.modo+"s"} <span class="muted">(${escaparTexto(validacion.evidencia)})</span>. Los ajustes del CSV de DIGSI 4 están en secundarios; si el TEA-X está en primarios, el asistente multiplica por la relación del TC o TP.</p>
     ${tablaAutomatica(filas,validacion.s4)}</section>`;
 }
 
@@ -291,7 +354,7 @@ function pintarAjustes(panel) {
     <li><strong>Fuera de rango:</strong> el valor esperado no cabe en el rango del campo de DIGSI 5.</li>
     <li><strong>Equivalencia funcional:</strong> el origen usa ∞ u otra forma de desactivar; comprueba Mode = Off.</li>
     <li><strong>No aplica en el origen:</strong> la función estaba deshabilitada en DIGSI 4.</li>
-    <li><strong>Sin dato en el CSV / Campo no encontrado / Revisar manualmente:</strong> falta información para decidir.</li></ul></details>
+    <li><strong>Sin dato en el origen / Campo no encontrado / Revisar manualmente:</strong> falta información para decidir.</li></ul></details>
     <div class="acciones"><button type="button" class="btn sec" id="aceptar-coincidencias">Registrar como «Coincide» los ajustes que coinciden en todas sus reglas</button></div>
     <p class="ayuda-archivos" id="estado-aceptar" role="status"></p></section>` : `<section class="panel nota"><p>Sin perfil para este par de equipos: revisa cada ajuste a mano con el buscador de abajo.</p></section>`}
     <div id="revision-manual-archivos"></div>`;
@@ -336,11 +399,30 @@ function reglasPorDireccion(validacion) {
 function pintarSinDestino(panel) {
   const {s4,validacion} = entregaCargada;
   const porDireccion = validacion ? reglasPorDireccion(validacion) : new Map();
-  const sinRegla = s4.ajustes.filter(a=>(!a.grupo || a.grupo==="A") && !porDireccion.has(claveDireccionRevision(a.clave)));
+  // 1205A (dirección «avanzada» del CSV o del printout) es el mismo ajuste que 1205 de la regla.
+  const conRegla = a=>{ const k = claveDireccionRevision(a.clave); return porDireccion.has(k) || porDireccion.has(k.replace(/(?<=\d)[a-z]$/,"")); };
+  const sinRegla = s4.ajustes.filter(a=>(!a.grupo || a.grupo==="A") && !conRegla(a));
   const especiales = validacion ? validacion.filas.filter(f=>["funcional","noAplica","sinDestino"].includes(f.estado)) : [];
+  // El printout de DIGSI 4 a veces pega a la sección la línea de puntos del índice: se corta ahí.
+  const seccionCorta = t=>{ const x = String(t || "").split(/\s*\.{4,}/)[0].trim(); return x.length>70 ? x.slice(0,67)+"…" : x; };
+  const usadas = new Set((validacion ? validacion.filas : []).map(f=>f.destino).filter(Boolean));
+  const confianzas = {alta:"probable",media:"posible",baja:"dudosa"};
+  const celdaRuta = a=>{
+    if (typeof sugerirRutaS5!=="function") return "—";
+    const s = sugerirRutaS5(a,entregaCargada.s5,usadas);
+    if (s.tipo==="configuracion") return `<span class="muted">${escaparTexto(s.texto)}</span>`;
+    if (!s.candidatos.length) return `<span class="muted">${escaparTexto(s.texto)}</span>`;
+    const [m,...otros] = s.candidatos;
+    const valor = c=>c.ajuste.valorTexto || c.ajuste.valor;
+    return `<strong>${escaparTexto(rutaLegibleS5(m.ajuste))}</strong> <span class="sugerencia-${s.confianza}">${confianzas[s.confianza]}</span>`+
+      `<br><span class="muted">En DIGSI 5: ${escaparTexto(String(valor(m)))}${m.ajuste.unidad ? " "+escaparTexto(m.ajuste.unidad) : ""}${m.ajuste.id ? " · ID "+escaparTexto(m.ajuste.id) : ""}</span>`+
+      (otros.length ? `<br><span class="muted">También: ${otros.map(c=>escaparTexto(rutaLegibleS5(c.ajuste))).join(" · ")}</span>` : "");
+  };
   panel.innerHTML = `<section class="panel"><h2>Direcciones del CSV sin regla en el perfil (${sinRegla.length})</h2>
     <p>Muchas son de configuración, registro o comunicación y no tienen un ajuste de protección equivalente. Anota una decisión para las que afectan a protección o disparo.</p>
-    <details class="tabla-desplegable"><summary>Ver la lista</summary>${tablaAcademia(["Dirección","Parámetro","Valor","Sección"],sinRegla.slice(0,400).map(a=>[a.direccion,a.nombre,a.valor,a.seccion].map(escaparTexto)))}</details></section>
+    <p><strong>Dónde buscar en DIGSI 5</strong> es una sugerencia, no una regla: compara el nombre, la función, el número de lado o etapa y el valor con los ajustes de tu archivo de DIGSI 5. Con casos ya revisados acierta en la primera opción algo más de la mitad de las veces y en 3 de cada 4 entre las tres que muestra; cuando dice <span class="sugerencia-alta">probable</span> casi siempre es esa. Confírmalo abriendo la ruta en DIGSI 5.</p>
+    <details class="tabla-desplegable" open><summary>Ver la lista</summary>${tablaAcademia(["Dirección","Parámetro y valor en DIGSI 4","Dónde buscar en DIGSI 5"],sinRegla.slice(0,400).map(a=>[escaparTexto(a.direccion),
+      `${escaparTexto(a.nombre)} = <strong>${escaparTexto(a.valor)}</strong><br><span class="muted">${escaparTexto(seccionCorta(a.seccion))}</span>`,celdaRuta(a)]))}</details></section>
     ${especiales.length ? `<section class="panel"><h2>Equivalencias y funciones no aplicables (${especiales.length})</h2>${tablaAutomatica(especiales,validacion.s4)}</section>` : ""}`;
 }
 
@@ -398,9 +480,9 @@ function abrirInformeValidacion(e) {
     <button onclick="print()">Imprimir o guardar como PDF</button>
     <h1>Informe de validación de migración DIGSI 4 → DIGSI 5</h1><p>Generado por la Academia DIGSI el ${t(new Date().toLocaleString("es"))}. Material de apoyo: no sustituye las pruebas del equipo.</p>
     <h2>Identificación</h2><table><tr><th>Origen (CSV)</th><td>${t(e.csv)} · ${t(e.s4.equipo)} · ${t(e.s4.modelo)}</td></tr>
-    <tr><th>Destino (TEA-X)</th><td>${t(e.teax)} · ${t(e.s5.nombre)} · ${t(e.s5.modelo)} ${t(e.s5.version)}</td></tr>
+    <tr><th>Destino (DIGSI 5)</th><td>${t(e.teax)} · ${t(e.s5.nombre)} · ${t(e.s5.modelo)} ${t(e.s5.version)}</td></tr>
     <tr><th>Perfil de comparación</th><td>${t(e.perfil ? perfilesRevision[e.perfil].nombre : "sin perfil (revisión manual)")}</td></tr>
-    <tr><th>Base del TEA-X</th><td>${t(v ? v.modo+" · "+v.evidencia : "—")}</td></tr>
+    <tr><th>Base de DIGSI 5</th><td>${t(v ? v.modo+" · "+v.evidencia : "—")}</td></tr>
     <tr><th>Revisó / verificó / fecha</th><td>${t(s.revisor)} / ${t(s.verificador)} / ${t(s.fecha)}</td></tr>
     <tr><th>Conclusión</th><td><strong>${t(s.conclusion || "Sin conclusión")}</strong>${s.observaciones ? "<br>"+t(s.observaciones) : ""}</td></tr></table>
     ${v ? `<h2>Comparación automática</h2><table><tr><th>Estado automático</th><th>Reglas</th></tr>${Object.entries(v.resumen).map(([k,n])=>`<tr><td>${t(estadosAutomaticos[k])}</td><td>${n}</td></tr>`).join("")}</table>` : ""}

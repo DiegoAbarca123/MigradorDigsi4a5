@@ -545,7 +545,31 @@ const aliasRevisionS4 = {
     "S/I: t.def. sin t.inv.": "Definite Time only",
     "Interface C": "Port C",
     "sin referencia": "Without Phase Reference",
-    "Df/dt descendente": "Rate of Frequency Change (df/dt) falling"
+    "Df/dt descendente": "Rate of Frequency Change (df/dt) falling",
+    "con arranque": "Display Targets on every Pickup",
+    "I> sin temporización": "I> instantaneously",
+    "IE> sin temporización": "IE> instantaneously",
+    "Extremadamente inversa": "Extremely Inverse",
+    "UE o IEE arranque activado": "Uen/3U0 OR  IEE",
+    "adelante": "Forward",
+    "Cos Phi": "COS phi",
+    "Transformador trifásico": "3 phase Transformer",
+    "S1:M1, S2:M2": "S1:M1,  S2:M2",
+    "Tierra lado 2": "Side 2 earth",
+    "Transformador 1A/5A": "1A/5A current input",
+    "Puesto de medida 1": "Measuring location 1",
+    "Puesto de medida 2": "Measuring location 2",
+    "Transformador Uen": "Udelta transformer",
+    "aislado": "Isolated",
+    "puesto a tierra": "Earthed",
+    "D": "D (Delta)",
+    "Y": "Y (Wye)",
+    "Transformador anexo IX1": "Auxiliary CT IX1",
+    "Borne Q7": "Terminal Q7",
+    "<ninguno>": "<none>",
+    "desactivado": "Inactive",
+    "Protección de tensión con U-FF": "Voltage protection with U-Phase-Phase",
+    "Memoriz. con arranq.": "Save with Pickup"
   },
   "flx": {
     "Función flexible": "Flexible Function",
@@ -578,5 +602,8 @@ const aliasRevisionS4 = {
     "Contador de energía": "Energy",
     "Protección de carga desequilibrada": "Unbalance Load (Negative Sequence)",
     "Supervisión del circuito de disparo": "Trip Circuit Supervision"
+  },
+  "unidad": {
+    "minutos periodo, 1 subperiodo": "Min per., 1 Sub."
   }
 };

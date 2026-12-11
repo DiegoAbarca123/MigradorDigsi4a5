@@ -123,7 +123,7 @@ function guiaBuenasPracticas() {
       ["Prueba con inyección y documenta","Los ensayos secundarios y primarios son la única prueba de comportamiento. Guarda resultado esperado y obtenido."],
       ["Conserva la evidencia firmada","El informe, el CSV de la revisión y los archivos usados permiten auditar la decisión años después."],
     ])}
-    <div class="acciones"><a class="btn" href="#mis-archivos">Abrir el asistente de validación →</a></div></section>
+    <div class="acciones"><a class="btn" href="#recorrido">Revisar un equipo paso a paso →</a></div></section>
     <div class="acciones"><a class="btn" href="#revisar-entrega">Practicar con una entrega recibida →</a><a class="btn sec" href="#revision">Abrir lista de revisión</a></div>` +
     refs(["retrofit","digsi4sistema","digsi5ayuda","teax","ingenieria","bornes","cfc","protocolos","servicio","residual","ut4","ut5"]);
 }

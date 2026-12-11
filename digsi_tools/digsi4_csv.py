@@ -25,8 +25,8 @@ TEXTOS_ES = Path(__file__).resolve().parent.parent / "mappings" / "digsi4_textos
 
 @lru_cache(maxsize=1)
 def textos_es() -> dict[str, dict[str, str]]:
-    """{'valor'|'seccion'|'flx': {texto en español: texto en inglés}}."""
-    out: dict[str, dict[str, str]] = {"valor": {}, "seccion": {}, "flx": {}}
+    """{'valor'|'seccion'|'flx'|'unidad': {texto en español: texto en inglés}}."""
+    out: dict[str, dict[str, str]] = {"valor": {}, "seccion": {}, "flx": {}, "unidad": {}}
     if TEXTOS_ES.exists():
         for line in TEXTOS_ES.read_text(encoding="utf-8-sig").splitlines()[1:]:
             if line.strip() and not line.startswith("#"):
@@ -170,6 +170,8 @@ def parse_csv(text: str) -> S4Csv:
                     val = tr["valor"][val]
                 elif val and not _NO_TRADUCIR.match(val):
                     out.sin_traducir.append((a, val))
+            elif out.idioma == "es" and unit in tr["unidad"]:  # '60 minutos periodo, 1 subperiodo' (8301)
+                unit = tr["unidad"][unit]
             if a.startswith("Flx"):  # funciones flexibles: la "dirección" se repite, la clave es la descripción
                 b = tr["flx"].get(b, b) if out.idioma == "es" else b
                 a = f"{a}:{b}"

@@ -81,3 +81,53 @@
 @media (max-width:900px){.etapas-validacion ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.etapas-validacion ol{grid-template-columns:1fr}}
 @media print{.sidebar,.topbar,footer,.etapas-validacion,.acciones{display:none}}
+.ejemplo-boton{flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px 14px}.ejemplo-boton span{font-weight:400;color:var(--texto);font-size:.9rem}
+.sugerencia-alta,.sugerencia-media,.sugerencia-baja{display:inline-block;border-radius:5px;padding:0 6px;font-size:.78rem;font-weight:650}.sugerencia-alta{background:#dcf1e6;color:#145c38}.sugerencia-media{background:#fdf1d2;color:#6b4a00}.sugerencia-baja{background:#eef0f3;color:#4c5562}
+.recorrido{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+.recorrido-indice{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:14px}.recorrido-indice ol{list-style:none;padding:0;margin:10px 0 0}.recorrido-indice li+li{margin-top:2px}
+.recorrido-indice button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:6px 8px;font:inherit;font-size:.88rem;cursor:pointer;color:inherit}.recorrido-indice button:hover{background:#f0f5fb}.recorrido-indice button[aria-current]{background:#eaf2fd;color:#164991;font-weight:650}.recorrido-indice small{color:var(--texto);white-space:nowrap}
+.barra-avance{height:6px;background:#e6ebf1;border-radius:3px;overflow:hidden;margin-top:6px}.barra-avance span{display:block;height:100%;background:#178477}
+.recorrido-paso h2{font-size:1.45rem;margin-top:4px}.recorrido-lados{margin-top:14px}.recorrido-lados .panel+.panel{margin-top:0}.lado-d4{border-top:4px solid #8a6d3b}.lado-d5{border-top:4px solid #178477}
+.direccion-d4+.direccion-d4,.destino-d5+.destino-d5{border-top:1px dashed var(--linea);margin-top:12px;padding-top:12px}.dir{font-family:var(--mono);font-size:1.1rem;color:#6b4a00}
+.ruta-digsi{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0 8px}.ruta-digsi span{background:#eaf6f3;border:1px solid #b6dcd3;border-radius:5px;padding:2px 7px;font-weight:600;font-size:.9rem}.ruta-digsi span:last-child{background:#178477;color:white;border-color:#178477}.ruta-digsi i{font-style:normal;color:var(--texto)}
+.esperado-recorrido{margin-top:10px;padding:10px 12px;background:#eaf2fd;border:1px solid #9ebde4;border-radius:6px}.nota-perfil{background:#fff4de;border:1px solid #e3c48a;border-radius:6px;padding:8px 12px;margin-top:10px}
+.veredicto-recorrido{border:0;padding:0;margin:12px 0 0}.veredicto-recorrido legend{font-weight:650}.recorrido-paso textarea,.recorrido-inicio textarea{width:100%;border:1px solid #98adc2;border-radius:6px;padding:8px;font:inherit}.recorrido-paso .control{margin-top:10px}
+@media (max-width:1150px){.recorrido{grid-template-columns:1fr}.recorrido-indice{position:static;max-height:220px}.recorrido-indice ol{columns:2;column-gap:12px}}
+@media (max-width:1000px){.recorrido-lados{grid-template-columns:1fr}.recorrido-lados .panel+.panel{margin-top:14px}}
+@media (max-width:600px){.recorrido-indice ol{columns:1}}
+.esquema{margin:12px 0 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.esquema figcaption{flex-basis:100%;font-size:.82rem;color:var(--texto)}
+.esq-ventana{border:1px solid #8f9bab;border-radius:6px;background:#fbfcfd;font-size:.8rem;min-width:0;flex:1 1 220px;overflow:hidden}.esq-ventana.ancha{flex-basis:100%}
+.esq-barra{background:#dfe5ec;border-bottom:1px solid #8f9bab;padding:3px 8px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esq-cuerpo{display:flex;gap:8px;padding:6px}.esq-cuerpo.columna{flex-direction:column}.esq-arbol,.esq-lista{list-style:none;margin:0;padding:0;min-width:0}.esq-arbol{flex:0 0 42%;border-right:1px dashed #b8c2ce;padding-right:6px}.esq-lista{flex:1}.esq-lista.ancho{flex:1 1 100%}
+.esq-arbol li,.esq-lista li{padding:2px 5px;border-radius:4px;margin:1px 0}.esq-arbol .nivel1{padding-left:12px}.esq-arbol .nivel2{padding-left:20px}.esq-arbol .nivel3{padding-left:30px}
+.esquema .marcado{background:#ffe9a8;outline:2px solid #d18a00;font-weight:650}.esquema b{color:#b25d00}
+.esq-editor{flex:1;min-width:0}.esq-migas{margin:0 0 4px;font-weight:600;overflow-wrap:anywhere}.esq-tabla{font-size:.78rem;width:100%}.esq-tabla th,.esq-tabla td{padding:3px 5px}.esq-tabla tr.marcado td{background:#ffe9a8}.esq-check{margin:4px 0 0}.esq-check.marcado{display:inline-block;padding:1px 6px;border-radius:4px}
+.esquema-desplegable{margin-top:8px}.esquema-desplegable summary{cursor:pointer;font-weight:600;color:#164991}
+.recorrido-lados .ver-manual{display:flex;width:100%;justify-content:flex-start;text-align:left;gap:6px;margin-top:10px}.recorrido-lados .ver-manual small{margin-left:auto}
+.esquemas-paso h4{margin:0 0 4px}.esquemas-paso .esq-ventana{flex-basis:100%}.esquema-desplegable>summary{cursor:pointer;font-weight:650;color:#164991}
+@media (max-width:1250px){.esquemas-paso{grid-template-columns:1fr}}
+.esquemas-paso.grid.dos{grid-template-columns:1fr}.esq-ventana.ancha .esq-arbol{flex:0 0 200px}.esq-ventana.ancha .esq-tabla td:first-child{min-width:160px}
+
+/* Diccionario DIGSI 4 → DIGSI 5 */
+.equivalencia summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700}
+.equivalencia[open] summary{margin-bottom:12px}
+.equivalencia h4{margin:16px 0 6px}
+.equivalencia-lados>div{border:1px solid var(--linea);border-radius:8px;padding:10px 12px}
+.equivalencia-lados h4{margin-top:0}
+.dirs-equivalencia{columns:2;column-gap:24px;padding-left:18px}
+.pies-equivalencia{color:var(--muted,#555);font-size:.92rem}
+@media (max-width:600px){.dirs-equivalencia{columns:1}}
+
+/* Calculadora de la diferencial */
+.grid.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.grid.tres{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.grid.tres{grid-template-columns:1fr}}
+#form-diferencial h2{font-size:1.1rem;margin:18px 0 8px}#form-diferencial h2:first-child{margin-top:0}
+.grafico-diferencial{margin:16px 0}.grafico-diferencial svg{width:100%;height:auto;max-width:760px;display:block;font:12px var(--mono,monospace);fill:#444}
+.grafico-diferencial .rejilla{stroke:#e3e6ea;stroke-width:1}
+.grafico-diferencial polyline,.grafico-diferencial .falla{fill:none;stroke-width:2.5}
+.grafico-diferencial .c-s4{stroke:#8a6d3b;stroke-dasharray:7 5}.grafico-diferencial .c-s5{stroke:#178477}.grafico-diferencial .c-actual{stroke:#33408f;stroke-dasharray:2 4}
+.grafico-diferencial .falla{stroke:#b0b6be;stroke-width:1.2;stroke-dasharray:4 4}
+.grafico-diferencial figcaption{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:.9rem}
+.ley::before{content:"";display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.ley.c-s4::before{border-color:#8a6d3b;border-top-style:dashed}.ley.c-s5::before{border-color:#178477}.ley.c-actual::before{border-color:#33408f;border-top-style:dotted}.ley.falla::before{border-color:#b0b6be;border-top-width:1px;border-top-style:dashed}

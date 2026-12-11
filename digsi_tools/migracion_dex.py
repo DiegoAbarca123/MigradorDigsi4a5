@@ -116,6 +116,21 @@ PRIMARIOS_S4 = {"204", "205", "217", "218", "202", "203", "1101", "1102"}
 TIERRA_S4 = re.compile(r"^(13\d\d|27\d\d|31\d\d)$")
 
 
+def tc_tierra_s4(s4: S4Csv) -> tuple[str, str, str]:
+    """Direcciones del TC de tierra (primario, secundario) y su nombre. 7SJ: 0217/0218. 7UT: el transformador
+    anexo IXn (07n2/07n3) al que 0424 asigna la protección de sobreintensidad de tierra (24xx)."""
+    if s4.param("0217") is not None or s4.param("0712") is None:
+        return "0217", "0218", "TC de tierra"
+    m = re.search(r"IX\s*([123])", s4.value("0424") or "", re.I)
+    n = m.group(1) if m else "1"
+    return f"07{n}2", f"07{n}3", f"TC de tierra IX{n}"
+
+
+def es_tierra_s4(d: str, s4: S4Csv) -> bool:
+    """Ajuste de corriente medido en la entrada de tierra. En el 7UT, 24xx es la sobreintensidad de tierra (IX)."""
+    return bool(TIERRA_S4.match(d)) or (d.startswith("24") and len(d) == 4 and s4.param("0712") is not None)
+
+
 def factor_primario(origen: str, unidad: str, s4: S4Csv, ajuste: str = "") -> tuple[float | None, str]:
     """Factor secundario -> primario para un valor del S4 que se escribe en un ajuste de unidad 'A' o 'V'.
     (1.0, '') si el valor ya es primario o no depende de un TC/TP; (None, motivo) si no se puede convertir con
@@ -129,8 +144,9 @@ def factor_primario(origen: str, unidad: str, s4: S4Csv, ajuste: str = "") -> tu
     f = lambda a: float(s4.value(a))
     try:
         if unidad == "A" and "A" in unidades:
-            if any(TIERRA_S4.match(d) for d in dirs):
-                return f("0217") / f("0218"), f"× {s4.value('0217')}/{s4.value('0218')} (TC de tierra)"
+            if any(es_tierra_s4(d, s4) for d in dirs):
+                p, sec, nombre = tc_tierra_s4(s4)
+                return f(p) / f(sec), f"× {s4.value(p)}/{s4.value(sec)} ({nombre})"
             return f("0204") / f("0205"), f"× {s4.value('0204')}/{s4.value('0205')} (TC de fases)"
         if unidad == "V" and "V" in unidades:
             if any(d.startswith("31") and d not in {"3106", "3107", "3109"} for d in dirs):

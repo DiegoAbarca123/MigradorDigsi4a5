@@ -68,3 +68,14 @@ def test_termica_solo_se_apaga_si_ambas_capacidades_estan_deshabilitadas():
     res = migracion_dex.migrar(s4, {}, doc.to_bytes())
     assert any(p.origen == 'estado:0142&0144' and p.estado == 'omitido' for p in res.pasos)
     assert leer(TeaxDoc(res.teax), fn, '49 Th.overl. 1', 'Mode') == 'On'
+
+
+def test_tierra_7ut_pasa_a_primario_con_el_tc_ix_asignado_en_0424():
+    s4, _ = caso()
+    p, s, nombre = migracion_dex.tc_tierra_s4(s4)
+    assert (p, s) == ('0712', '0713') and 'IX1' in nombre
+    factor, detalle = migracion_dex.factor_primario('2413', 'A', s4, 'Threshold')
+    assert factor == float(s4.value('0712')) / float(s4.value('0713'))
+    assert 'IX1' in detalle
+    s4.param('0424').value = 'Auxiliary CT IX3'
+    assert migracion_dex.tc_tierra_s4(s4)[:2] == ('0732', '0733')
