@@ -85,7 +85,7 @@ const controlesRevision = [
 
 function guiaBuenasPracticas() {
   main.innerHTML = intro("Guía de consulta", "Buenas prácticas de migración", "Aplica estos controles desde que recibes el respaldo hasta que entregas el informe de revisión.") +
-    accesosSeccion([["guia-evidencia","Reunir evidencias"],["guia-correspondencia","Construir correspondencias"],["guia-controles","Revisar y cerrar"]]) +
+    accesosSeccion([["guia-evidencia","Reunir evidencias"],["guia-correspondencia","Construir correspondencias"],["guia-controles","Revisar y cerrar"],["guia-validar","Validar un archivo"]]) +
     `<section class="panel lectura-tecnica" id="guia-evidencia"><h2>Reúne las evidencias de la misma revisión</h2>
     <p>En una sustitución se traslada el comportamiento previsto de la protección. Antes de revisar valores, identifica el equipo, qué mide, qué funciones protegen el circuito y qué señales intercambia con otros equipos.</p>
     ${tablaAcademia(["Evidencia","Qué puedes afirmar","Qué haces si discrepa"],[
@@ -110,6 +110,20 @@ function guiaBuenasPracticas() {
     <section class="panel lectura-tecnica" id="guia-controles"><h2>Revisa y cierra con evidencia</h2>
     ${tablaAcademia(["Control","Evidencia que debes conservar"],controlesRevision)}
     <div class="nota">La revisión documental deja una trazabilidad. La aceptación funcional requiere el plan de ensayo, sus resultados y la aprobación correspondiente. Las pruebas sobre equipos las ejecuta personal calificado.</div></section>
+    <section class="panel lectura-tecnica" id="guia-validar"><h2>Buenas prácticas al validar un archivo migrado</h2>
+    ${tablaAcademia(["Práctica","Por qué"],[
+      ["Cuatro ojos: quien migra no aprueba su propio trabajo","Una segunda persona con las mismas evidencias detecta errores que el autor ya no ve. Los informes de incidentes de NERC y WPRC atribuyen muchos disparos indebidos a errores de ajuste no revisados."],
+      ["Importar no es validar","DIGSI 5 acepta valores dentro de rango aunque no sean los del estudio. La consistencia solo prueba que el archivo es coherente."],
+      ["Relaciones TC/TP según placa y unifilar","Un error de relación multiplica el error en todos los umbrales. Es una de las causas más comunes de operación incorrecta."],
+      ["Declara la base: primarios o secundarios","DIGSI 4 exporta secundarios y DIGSI 5 puede mostrar primarios. Comparar sin convertir da diferencias falsas o esconde las reales."],
+      ["Un grupo de ajustes cada vez","Mezclar grupos A y B lleva a aprobar valores de otro escenario de operación."],
+      ["Lo que no tiene regla no está validado","Cada dirección sin correspondencia necesita una decisión escrita."],
+      ["Sigue cada disparo hasta la bobina","Un ajuste correcto sin salida asignada no protege."],
+      ["Compara offline contra online antes de energizar","Compare devices detecta cambios hechos en el equipo después de la revisión."],
+      ["Prueba con inyección y documenta","Los ensayos secundarios y primarios son la única prueba de comportamiento. Guarda resultado esperado y obtenido."],
+      ["Conserva la evidencia firmada","El informe, el CSV de la revisión y los archivos usados permiten auditar la decisión años después."],
+    ])}
+    <div class="acciones"><a class="btn" href="#recorrido">Revisar un equipo paso a paso →</a></div></section>
     <div class="acciones"><a class="btn" href="#revisar-entrega">Practicar con una entrega recibida →</a><a class="btn sec" href="#revision">Abrir lista de revisión</a></div>` +
     refs(["retrofit","digsi4sistema","digsi5ayuda","teax","ingenieria","bornes","cfc","protocolos","servicio","residual","ut4","ut5"]);
 }
@@ -118,6 +132,7 @@ const columnasRegistroRevision = ["Dirección S4 o señal","Valor original y uni
 
 function revisarEntrega() {
   main.innerHTML = intro("Taller de revisión · 721-PP-012-M", "Revisa una migración recibida", "Busca el valor de origen, localiza el campo de destino, contrasta la evidencia y registra tu veredicto.") +
+    `<div class="subnav"><a href="#mis-archivos">Revisar mis propios archivos →</a></div>` +
     accesosSeccion([["recepcion","Recibir y abrir"],["donde-leer","Dónde leer cada ajuste"],["practica-revision","Practicar"],["registro-entrega","Exportar registro"]]) +
     `<section class="panel lectura-tecnica" id="recepcion"><h2>Qué haces cuando te llega un TEA-X</h2>
     <ol>

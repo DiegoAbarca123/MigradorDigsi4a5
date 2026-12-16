@@ -3,7 +3,9 @@
 const main = document.querySelector("main");
 const paginas = {inicio:"Inicio", ruta:"Ruta de aprendizaje", glosario:"Glosario", casos:"Casos guiados",
   manual:"Manual de migración", "buenas-practicas":"Guía de buenas prácticas", planos:"Taller de planos",
-  "revisar-entrega":"Revisar una entrega", simulador:"Laboratorio de TC", revision:"Lista de revisión", fuentes:"Fuentes"};
+  "revisar-entrega":"Revisar una entrega", "mis-archivos":"Comparación automática (opcional)", recorrido:"Revisar un equipo paso a paso",
+  archivos:"Qué archivos se pueden leer", equivalencias:"Lo que cambia de DIGSI 4 a DIGSI 5", diferencial:"Calcular la diferencial 7UT6x → 7UT8x", pruebas:"Probar el equipo homologado", manuales:"Mis manuales",
+  simulador:"Laboratorio de TC", revision:"Lista de revisión", fuentes:"Fuentes"};
 const clave = "academia-digsi-avance-v1";
 let estado = {completados:[], revision:[]};
 try {
@@ -68,19 +70,7 @@ function explicar(id) {
     ${tabla ? tablaAcademia(tabla.columnas, tabla.filas) : ""}</section>`).join("");
 }
 
-function manualMigracion() {
-  const capitulos = [
-    ["01", "Fundamentos eléctricos", "Tensión, corriente, fases y el recorrido de una falla.", "#ruta/electricidad"],
-    ["02", "Medida y protecciones", "TC, TP, bases, polaridad, fuente de tierra y funciones ANSI.", "#ruta/medida"],
-    ["03", "Evidencia e identificación", "CSV, DEX, TEA-X, printout y revisión de planos.", "#ruta/archivos"],
-    ["04", "Correspondencias y conversiones", "Rutas completas, reglas, ajustes agrupados, estructuras y pendientes.", "#ruta/mapeo"],
-    ["05", "Validación y puesta en servicio", "Revisión offline, puntos de medida, señales, lógica y ensayos.", "#ruta/validacion"],
-    ["06", "Expedientes de los equipos", "Casos resueltos e inventarios de cada revisión.", "#casos"]
-  ];
-  main.innerHTML = intro("Material de consulta", "Manual de migración", "Lee el método completo dentro de la Academia y vuelve a cada capítulo cuando lo necesites.") +
-    `<div class="grid dos">${capitulos.map(([num,titulo,detalle,url])=>`<article class="card"><span class="etiqueta">Capítulo ${num}</span><h2>${titulo}</h2><p>${detalle}</p><a href="${url}">Leer capítulo →</a></article>`).join("")}</div>` +
-    `<div class="acciones"><a class="btn sec" href="#ruta/protecciones">Abrir tabla de funciones de protección</a><a class="btn sec" href="#planos">Taller y expediente 721-PP-012-M</a><a class="btn sec" href="#buenas-practicas">Guía de buenas prácticas</a></div>`;
-}
+// manualMigracion() está en contenido-principiantes.js.
 
 function inventarioCaso(id) {
   const filas = inventariosAcademia[id];
@@ -182,6 +172,7 @@ function material(pagina, id) {
     intro(caso ? item.equipo : `Lección ${indice+1} de ${items.length}`, item.titulo, caso ? item.evidencia : item.resumen) +
     accesosSeccion(accesos) +
     contenido.map(([titulo, texto, destino], i) => `<section class="panel"><h2>${i+1}. ${titulo}</h2><p>${texto}</p>${destino ? `<p class="ruta">${destino}</p>` : ""}</section>`).join("") +
+    (item.manual ? `<section class="panel"><h2>Dónde está en el manual</h2><p>Cada botón abre la página exacta con la zona marcada.</p>${botonesManual(item.manual)}</section>` : "") +
     `<div class="seccion" id="detalle">${explicar(item.id)}</div>` +
     (caso ? `<div class="seccion">${ejercicioMapeo(practicas[item.id]) + inventarioCaso(item.id)}</div><div class="acciones"><a class="btn sec" href="#revisar-entrega">Ver dónde leer estos ajustes</a></div>` : "") +
     (esMapeo ? simulacionTraspaso() : "") +
@@ -354,7 +345,8 @@ function navegar() {
   if (pagina === "ruta" || pagina === "casos") material(pagina,id);
   else ({
     inicio,glosario:diccionario,manual:manualMigracion,"buenas-practicas":guiaBuenasPracticas,
-    planos:tallerPlanos,"revisar-entrega":revisarEntrega,simulador:laboratorio,revision:checklist,fuentes:bibliografia
+    planos:tallerPlanos,"revisar-entrega":revisarEntrega,"mis-archivos":revisarArchivosPropios,recorrido:revisarPasoAPaso,archivos:archivosLegibles,equivalencias:paginaEquivalencias,diferencial:paginaDiferencial,pruebas:paginaPruebas,manuales:misManuales,
+    simulador:laboratorio,revision:checklist,fuentes:bibliografia
   })[pagina]();
   progreso();
   window.scrollTo(0,0);

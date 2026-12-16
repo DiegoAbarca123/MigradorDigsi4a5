@@ -4,7 +4,7 @@ Esta guía acompaña la academia. Las recomendaciones describen el método del p
 
 ## Qué se está migrando
 
-En una sustitución se trasladan la intención de protección, las medidas que alimentan cada función, sus ajustes y su interacción con el sistema. La plantilla, las etapas, los puntos de medida, el enrutamiento, CFC, HMI y las comunicaciones son partes distintas del proyecto de destino. [Guía de ingeniería SIPROTEC 5, cap. 2](https://cache.industry.siemens.com/dl/files/329/109742329/att_1089383/v1/SIP5_Engineering_V08.83_Manual_C004-4_en.pdf#page=30).
+En una sustitución se trasladan la intención de protección, las medidas que alimentan cada función, sus ajustes y su interacción con el sistema. La plantilla, las etapas, los puntos de medida, el enrutamiento, CFC, HMI y las comunicaciones son partes distintas del proyecto de destino. [Ayuda de DIGSI 5, edición 03.2026](https://support.industry.siemens.com/cs/attachments/109742461/DIGSI5_Onlinehelp_enUS.pdf).
 
 | Evidencia | Qué aporta | Qué hacer si discrepa |
 |---|---|---|
@@ -33,11 +33,29 @@ En una sustitución se trasladan la intención de protección, las medidas que a
 ## Revisar el resultado
 
 - **Ajustes.** Contrasta umbrales, temporizaciones, grupos, curvas, modos, unidades, rangos y valores heredados. La relación de TC/TP y el método de medida son parte de la comparación.
-- **Configuración offline.** Usa una copia de trabajo y la versión de DIGSI y catálogo aplicables. Confirma que el hardware configurado corresponda al equipo. Revisa las incoherencias de DIGSI y vuelve a exportar o imprimir para auditar el resultado. Al cambiar el tipo de punto de medida, revisa y reasigna las conexiones a bornes según el caso. [Importación TEA-X en DIGSI 5](https://support.industry.siemens.com/cs/attachments/109795577/APN-C.005_DIGSI5_TEA-X_Plugin_en.pdf#page=11) y [configuración de puntos de medida](https://cache.industry.siemens.com/dl/files/329/109742329/att_1089383/v1/SIP5_Engineering_V08.83_Manual_C004-4_en.pdf#page=64).
-- **Señales e integración.** Revisa las entradas y salidas relevantes, contactos, enclavamientos, bloqueos, órdenes, alarmas, indicaciones, registrador y el comportamiento de CFC. Si aplica IEC 61850, incluye identidad, datos, reportes y GOOSE en el alcance de verificación. [Guía de ingeniería, CFC](https://cache.industry.siemens.com/dl/files/329/109742329/att_1089383/v1/SIP5_Engineering_V08.83_Manual_C004-4_en.pdf#page=85) y [manual de protocolos](https://cache.industry.siemens.com/dl/files/443/109742443/att_1332027/v1/SIP5_ComProt_V10.00_Manual_C055-M_en.pdf#page=121).
-- **Ensayo y liberación.** Personal calificado ejecuta el plan autorizado en el entorno correspondiente. La evidencia debe identificar precondiciones, funciones ensayadas, resultado esperado, resultado obtenido y decisión de ingeniería. Incluye escenarios de operación y no operación, señales de extremo a extremo cuando corresponda y documentación de respaldo y reversión. [SIPROTEC 5 Operating, caps. 9 y 10](https://cache.industry.siemens.com/dl/files/321/109742321/att_1333624/v1/SIP5_Operating_V10.00_Manual_C003-Q_en.pdf).
+- **Configuración offline.** Usa una copia de trabajo y la versión de DIGSI y catálogo aplicables. Confirma que el hardware configurado corresponda al equipo. Revisa las incoherencias de DIGSI y vuelve a exportar o imprimir para auditar el resultado. Al cambiar el tipo de punto de medida, revisa y reasigna las conexiones a bornes según el caso. [Importación TEA-X en DIGSI 5](https://support.industry.siemens.com/cs/attachments/109795577/APN-C.005_DIGSI5_TEA-X_Plugin_en.pdf#page=11) y [configuración de puntos de medida](https://support.industry.siemens.com/cs/attachments/109742461/DIGSI5_Onlinehelp_enUS.pdf#page=333).
+- **Señales e integración.** Revisa las entradas y salidas relevantes, contactos, enclavamientos, bloqueos, órdenes, alarmas, indicaciones, registrador y el comportamiento de CFC. Si aplica IEC 61850, incluye identidad, datos, reportes y GOOSE en el alcance de verificación. [Ayuda de DIGSI 5, importación de CFC](https://support.industry.siemens.com/cs/attachments/109742461/DIGSI5_Onlinehelp_enUS.pdf#page=959) y [manual de protocolos V11.50](https://support.industry.siemens.com/cs/attachments/109742443/SIP5_ComProt_V11.50_Manual_C055-P_en.pdf).
+- **Ensayo y liberación.** Personal calificado ejecuta el plan autorizado en el entorno correspondiente. La evidencia debe identificar precondiciones, funciones ensayadas, resultado esperado, resultado obtenido y decisión de ingeniería. Incluye escenarios de operación y no operación, señales de extremo a extremo cuando corresponda y documentación de respaldo y reversión. [SIPROTEC 5 Operating V11.00, pruebas secundarias y primarias](https://support.industry.siemens.com/cs/attachments/109742321/SIP5_Operating_V11.00_Manual_C003-R_en.pdf#page=240).
 
 Para ampliar los ejercicios con un caso real, conviene elegir un equipo y reunir su unifilar, los esquemas de TC/TP y de mando, la matriz de señales y las revisiones concordantes de CSV, DEX, TEA-X y printout. Una copia sin datos identificables permite enseñar la misma revisión sin distribuir datos de instalación.
+
+## Validar un archivo ya migrado
+
+La Academia trae el asistente **«Validar un archivo migrado»**, que recorre este procedimiento en ocho etapas y compara de forma automática el CSV de DIGSI 4 con el TEA-X de DIGSI 5. Estas prácticas resumen lo que pide y por qué.
+
+- **Cuatro ojos.** Quien migra no aprueba su propio trabajo. Una segunda persona revisa con las mismas evidencias y firma. Los estudios de incidentes de NERC y de la WPRC muestran que muchos disparos indebidos nacen de errores de ajuste que una revisión independiente habría detectado.
+- **Importar no es validar.** Que DIGSI 5 abra el archivo sin errores solo prueba que es consistente, no que proteja como el original.
+- **Relaciones según placa y planos.** Compara las relaciones de TC y TP del CSV, del TEA-X y del unifilar. Los errores de relación, polaridad o conexión de TC/TP están entre las causas más frecuentes de operaciones incorrectas (WPRC 2021).
+- **Declara la base.** Anota si cada valor está en primarios o en secundarios. DIGSI 4 exporta secundarios y el TEA-X puede estar en primarios.
+- **Un grupo de ajustes cada vez.** Compara el grupo A con el grupo 1 y luego los demás, por separado.
+- **Versiones documentadas.** Registra el firmware, la versión de DIGSI, la revisión de cada plano y la fecha del estudio.
+- **Lo que no tiene regla no está validado.** Las direcciones sin correspondencia necesitan una decisión escrita: no aplica, falta o se resolvió con otra función.
+- **Señales y lógica a mano.** La matriz de DIGSI 4, el Information routing de DIGSI 5 y el CFC no se comparan de forma automática. Sigue cada disparo hasta la bobina del interruptor.
+- **Compara antes de cargar.** Usa *Compare devices* de DIGSI 5 contra la referencia o contra el equipo real antes de la puesta en servicio.
+- **Prueba con inyección.** Ensayos secundarios con maleta y, antes de energizar, pruebas primarias o de puesta en servicio (USBR FIST 6-4 recomienda verificar ajustes y disparos tras cada cambio).
+- **Conserva la evidencia.** Guarda el CSV de la revisión, el informe firmado, los archivos de origen y destino y los planos usados.
+
+Fuentes: [WPRC 2021, errores comunes de TC y TP](https://prorelay.tamu.edu/), [NERC, lección aprendida LL20200702 sobre errores de ajuste](https://www.nerc.com/pa/rrm/ea/Pages/Lessons-Learned.aspx), [USBR FIST 6-4, mantenimiento y pruebas de relés](https://www.usbr.gov/power/data/fist_pub.html).
 
 ## Lecturas para profundizar
 

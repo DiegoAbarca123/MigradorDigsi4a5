@@ -22,7 +22,7 @@ const manualAcademia = {
       ["Relación TC 600/5 A","600 ÷ 5","120"],
       ["2,5 A secundarios en ese TC","2,5 × 120","300 A primarios"],
       ["300 A primarios en ese TC","300 ÷ 120","2,5 A secundarios"],
-      ["2,5 A secundarios con TC de neutro 50/5 A","2,5 × (50 ÷ 5)","25 A primarios"],
+      ["2,5 A secundarios con TC de neutro 50/5 A (ejemplo didáctico; en el 721-PP-012-M lee 0217/0218 en su CSV)","2,5 × (50 ÷ 5)","25 A primarios"],
       ["TP 3,3/0,1 kV","3300 ÷ 100","Relación 33 para las magnitudes indicadas en la placa"]]}},
     {titulo:"Bases, conexión y polaridad", parrafos:[
       "Antes de calcular, identifica el punto de medida, la unidad y la base: primaria, secundaria, porcentaje o por unidad. En por unidad, valor real = valor en p.u. × base. El 80 % equivale a 0,8 p.u. solo si ambos campos usan la misma base. En una diferencial esa base puede ser la corriente nominal del objeto protegido.",
