@@ -6,7 +6,7 @@ App local (se abre en el navegador; todo se procesa en el PC salvo la opción Ge
 
 En Windows, [descarga la Academia DIGSI](https://github.com/DiegoAbarca123/MigradorDigsi4a5/raw/refs/heads/main/distribucion/Academia-DIGSI-Windows.zip),
 extrae el ZIP completo y abre **`Academia DIGSI.exe`**. El ejecutable abre la Academia en el navegador
-predeterminado. Si descargaste el repositorio completo, puedes usar **`Iniciar_Academia.bat`**
+predeterminado. Si descargaste el repositorio completo, usa **`Academia DIGSI.exe`** de la carpeta raíz, **`Iniciar_Academia.bat`**
 o abrir [`academia/index.html`](academia/index.html) directamente. Las lecciones, el manual, los casos
 y los ejercicios funcionan sin servidor y sin conexión.
 
